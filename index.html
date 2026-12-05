@@ -327,6 +327,163 @@
     }
     .aa-toast.show { opacity: 1; transform: translateY(0); }
   
+    /* === ARYAVARTA v5.0 INTERACTIVE IEC CAD STUDIO STYLES === */
+    .aa-studio-grid {
+      display: grid;
+      grid-template-columns: 235px 1fr 255px;
+      gap: 0;
+      border-top: 1px solid #334155;
+      background: #0b1220;
+      min-height: 690px;
+    }
+    @media (max-width: 1180px) {
+      .aa-studio-grid { grid-template-columns: 1fr; }
+    }
+    .aa-cad-sidebar, .aa-cad-inspector {
+      background: #0f172a;
+      padding: 12px;
+      overflow-y: auto;
+      max-height: 760px;
+    }
+    .aa-cad-sidebar { border-right: 1px solid #334155; }
+    .aa-cad-inspector { border-left: 1px solid #334155; }
+    .aa-panel-heading {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #38bdf8;
+      margin: 10px 0 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .aa-palette-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .aa-pal-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: grab;
+      transition: 0.15s;
+      line-height: 1.25;
+    }
+    .aa-pal-btn:hover { border-color: #38bdf8; background: #1e3a5f; color: #fff; }
+    .aa-pal-btn span { display: block; font-size: 9px; color: #94a3b8; font-weight: 500; }
+    .aa-io-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #111827;
+      border-bottom: 1px solid #334155;
+      font-size: 11.5px;
+      color: #cbd5e1;
+    }
+    .aa-io-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .aa-io-pill input {
+      width: 44px;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .aa-tb-readout {
+      margin-left: auto;
+      background: #082f49;
+      color: #7dd3fc;
+      border: 1px solid #0284c7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .aa-wire-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #172033;
+      border-bottom: 1px solid #334155;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .aa-wire-bar select, .aa-insp-field input, .aa-insp-field select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 11.5px;
+    }
+    .aa-insp-field { margin-bottom: 8px; }
+    .aa-insp-field label { display: block; font-size: 10.5px; color: #94a3b8; margin-bottom: 3px; font-weight: 600; }
+    .aa-insp-field input, .aa-insp-field select { width: 100%; box-sizing: border-box; }
+    .aa-insp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .aa-cad-canvas-wrap {
+      overflow: auto;
+      padding: 14px;
+      background: #070d19;
+      position: relative;
+      user-select: none;
+    }
+    .aa-cad-item { cursor: move; }
+    .aa-cad-item:hover { filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.8)); }
+    .aa-resize-handle { cursor: nwse-resize; }
+    .aa-port-dot { cursor: crosshair; transition: r 0.1s; }
+    .aa-port-dot:hover { r: 6; }
+    .aa-wire-path { cursor: pointer; }
+    .aa-wire-path:hover { stroke-width: 4.5 !important; }
+    .aa-mode-active {
+      background: #dc2626 !important;
+      border-color: #f87171 !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.45);
+    }
+    .aa-std-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 8px;
+      color: #e2e8f0;
+    }
+    .aa-std-table th, .aa-std-table td {
+      border: 1px solid #334155;
+      padding: 5px 7px;
+      text-align: left;
+    }
+    .aa-std-table th { background: #1e293b; color: #38bdf8; }
+    .aa-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid #64748b;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+  
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -648,55 +805,115 @@
             </div>
           </div>
 
-          <!-- === ARYAVARTA v4.0 MASTERPIECE SLD + OUTER GA + INNER GA STUDIO === -->
-          <div class="aa-sld-shell" id="aaSldShell">
-            <!-- View Switcher + English / Marathi / Hindi Language Toggle -->
-            <div class="aa-top-utility-bar">
-              <div class="aa-view-tabs">
-                <button type="button" class="aa-view-tab active" id="aaTabSld" onclick="AA_SLD.setView('sld')" data-i18n="tabSld">⚡ Live IEC SLD</button>
-                <button type="button" class="aa-view-tab" id="aaTabOuter" onclick="AA_SLD.setView('outer_ga')" data-i18n="tabOuter">📐 Outer GA (Front)</button>
-                <button type="button" class="aa-view-tab" id="aaTabInner" onclick="AA_SLD.setView('inner_ga')" data-i18n="tabInner">🔧 Inner GA (Internal)</button>
-              </div>
-              <div class="aa-lang-group" title="Switch App Language">
-                <button type="button" class="aa-lang-btn active" id="aaLangEn" onclick="AA_SLD.setLang('en')">EN</button>
-                <button type="button" class="aa-lang-btn" id="aaLangMr" onclick="AA_SLD.setLang('mr')">मराठी</button>
-                <button type="button" class="aa-lang-btn" id="aaLangHi" onclick="AA_SLD.setLang('hi')">हिंदी</button>
-              </div>
-            </div>
+          <!-- === ARYAVARTA v5.0 INTERACTIVE IEC/IS CAD STUDIO (SLD + OUTER GA + INNER GA) === -->
+<div class="aa-sld-shell" id="aaSldShell">
+  <!-- View Switcher + Language Bar -->
+  <div class="aa-top-utility-bar">
+    <div class="aa-view-tabs">
+      <button type="button" class="aa-view-tab active" id="aaTabSld" onclick="AA_SLD.setView('sld')" data-i18n="tabSld">⚡ Live IEC SLD</button>
+      <button type="button" class="aa-view-tab" id="aaTabOuter" onclick="AA_SLD.setView('outer_ga')" data-i18n="tabOuter">📐 Outer GA (Front)</button>
+      <button type="button" class="aa-view-tab" id="aaTabInner" onclick="AA_SLD.setView('inner_ga')" data-i18n="tabInner">🔧 Inner GA (Internal)</button>
+      <button type="button" class="aa-view-tab" id="aaTabStd" onclick="AA_SLD.setView('standards')">📘 IS/IEC Wire & TB Std</button>
+    </div>
+    <div class="aa-lang-group" title="Switch App Language">
+      <button type="button" class="aa-lang-btn active" id="aaLangEn" onclick="AA_SLD.setLang('en')">EN</button>
+      <button type="button" class="aa-lang-btn" id="aaLangMr" onclick="AA_SLD.setLang('mr')">मराठी</button>
+      <button type="button" class="aa-lang-btn" id="aaLangHi" onclick="AA_SLD.setLang('hi')">हिंदी</button>
+    </div>
+  </div>
 
-            <!-- Action Toolbar -->
-            <div class="aa-sld-toolbar">
-              <div class="aa-sld-title">
-                <span id="aaActiveDrawingTitle" data-i18n="titleSld">⚡ Live IEC / E-Plan Single Line Diagram</span>
-                <span class="aa-sld-badge" id="aaSldSummaryBadge">0 Feeders • 0 A</span>
-              </div>
-              <div class="aa-sld-actions">
-                <button type="button" class="aa-sld-btn" onclick="AA_SLD.toggleTheme()" data-i18n="btnTheme">🎨 CAD / Blueprint</button>
-                <button type="button" class="aa-sld-btn" onclick="AA_SLD.autoGenerateFeeders(true)" data-i18n="btnAuto">🔄 Auto-Grade</button>
-                <button type="button" class="aa-sld-btn aa-sld-btn-primary" onclick="AA_SLD.downloadPNG()" data-i18n="btnPng">⬇️ HD PNG</button>
-                <button type="button" class="aa-sld-btn aa-sld-btn-green" onclick="AA_SLD.downloadSVG()" data-i18n="btnSvg">📐 Vector SVG</button>
-                <button type="button" class="aa-sld-btn aa-btn-amber" onclick="AA_SLD.exportCSV()" data-i18n="btnCsv">📊 Excel BOM (.csv)</button>
-                <button type="button" class="aa-sld-btn aa-btn-purple" onclick="AA_SLD.copyShareLink()" data-i18n="btnShare">🔗 Copy Share Link</button>
-              </div>
-            </div>
+  <!-- Main CAD Toolbar -->
+  <div class="aa-sld-toolbar">
+    <div class="aa-sld-title">
+      <span id="aaActiveDrawingTitle" data-i18n="titleSld">⚡ Live IEC / E-Plan Single Line Diagram</span>
+      <span class="aa-sld-badge" id="aaSldSummaryBadge">0 Feeders • 0 A</span>
+    </div>
+    <div class="aa-sld-actions">
+      <button type="button" class="aa-sld-btn" id="aaBtnWireMode" onclick="AA_SLD.toggleWireMode()">🔌 Draw Wire: OFF</button>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.zoom(-0.15)">➖</button>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.zoom(0.15)">➕</button>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.undo()">↩️ Undo</button>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.toggleTheme()" data-i18n="btnTheme">🎨 CAD / Blueprint</button>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.autoGenerateFeeders(true)" data-i18n="btnAuto">🔄 Reset / Auto-Build</button>
+      <button type="button" class="aa-sld-btn aa-sld-btn-primary" onclick="AA_SLD.downloadPNG()" data-i18n="btnPng">⬇️ HD PNG</button>
+      <button type="button" class="aa-sld-btn aa-sld-btn-green" onclick="AA_SLD.downloadSVG()" data-i18n="btnSvg">📐 Vector SVG</button>
+      <button type="button" class="aa-sld-btn aa-btn-amber" onclick="AA_SLD.exportCSV()" data-i18n="btnCsv">📊 Excel BOM (.csv)</button>
+      <button type="button" class="aa-sld-btn aa-btn-purple" onclick="AA_SLD.copyShareLink()" data-i18n="btnShare">🔗 Share Link</button>
+    </div>
+  </div>
 
-            <!-- Scrollable Masterpiece CAD Viewport -->
-            <div class="aa-sld-viewport" id="aaSldViewport">
-              <div id="aaSldSvgHost"></div>
-            </div>
+  <!-- PLC I/O & Terminal Block (TB) Auto-Sizing Bar (1 DI=3TB, 1 DO=2TB, 1 AI=2TB, 1 AO=2TB) -->
+  <div class="aa-io-bar">
+    <strong style="color:#38bdf8;">PLC I/O & TB Auto-Engine:</strong>
+    <span class="aa-io-pill">DI <input type="number" id="aaIoDI" value="16" min="0" max="256" onchange="AA_SLD.updateIoCounts()" /> <small style="color:#94a3b8;">(×3 TB)</small></span>
+    <span class="aa-io-pill">DO <input type="number" id="aaIoDO" value="16" min="0" max="256" onchange="AA_SLD.updateIoCounts()" /> <small style="color:#94a3b8;">(×2 TB)</small></span>
+    <span class="aa-io-pill">AI <input type="number" id="aaIoAI" value="8"  min="0" max="128" onchange="AA_SLD.updateIoCounts()" /> <small style="color:#94a3b8;">(×2 TB)</small></span>
+    <span class="aa-io-pill">AO <input type="number" id="aaIoAO" value="4"  min="0" max="128" onchange="AA_SLD.updateIoCounts()" /> <small style="color:#94a3b8;">(×2 TB)</small></span>
+    <span class="aa-tb-readout" id="aaTbSummary">X7.1 DI: 48 TB (500mA) | X7.2 DO: 32 TB (1A) | X6.1 AI: 16 TB (100mA) | X6.2 AO: 8 TB (100mA)</span>
+  </div>
 
-            <!-- Live Editable Individual Feeder Schedule (Changes Symbols Instantly) -->
-            <div class="aa-feeder-drawer">
-              <div class="aa-feeder-header">
-                <span data-i18n="drawerTitle">🛠️ Customize Individual Feeders (Live SLD & GA Symbol Sync)</span>
-                <button type="button" class="aa-sld-btn" onclick="AA_SLD.addFeeder()" data-i18n="btnAdd">+ Add Feeder</button>
-              </div>
-              <div class="aa-keyword-hint" data-i18n="keywordHint">
-                💡 <b>Smart Symbol Auto-Detection:</b> Type keywords in any Feeder Name to morph its IEC symbol & internal component live — try <b>VFD</b>, <b>Pump</b>, <b>Fan / Blower</b>, <b>Compressor</b>, <b>Heater / Boiler</b>, <b>Lighting</b>, <b>Capacitor / APFC</b>, <b>PLC / HMI</b>, <b>Soft Starter</b>, <b>Sub-MCC</b>, or <b>Spare</b>.
-              </div>
-              <div class="aa-feeder-grid" id="aaFeederEditorGrid"></div>
-            </div>
-          </div>
+  <!-- Interactive Wire Colour Code Selector (IS 694:2010 — PDF Page 20) -->
+  <div class="aa-wire-bar">
+    <span><strong>Active Wire (IS 694:2010):</strong></span>
+    <select id="aaWirePreset" onchange="AA_SLD.setWirePreset(this.value)">
+      <option value="ac_r">AC Power L1 (Red • 2.5+ mm²)</option>
+      <option value="ac_y">AC Power L2 (Yellow • 2.5+ mm²)</option>
+      <option value="ac_b">AC Power L3 (Blue • 2.5+ mm²)</option>
+      <option value="ac_ctrl">AC Control Phase (Red • 0.75 mm²)</option>
+      <option value="ac_n">AC Neutral (Black • 0.75/1.5 mm²)</option>
+      <option value="dc_24">DC +24VDC Supply/Ctrl (White • 0.75/1.5 mm²)</option>
+      <option value="dc_0">DC 0VDC Return (Grey • 0.75/1.5 mm²)</option>
+      <option value="di">PLC Digital Input — DI (Violet • 0.75 mm²)</option>
+      <option value="do">PLC Digital Output — DO (Dark Blue • 0.75 mm²)</option>
+      <option value="ai">PLC Analog — AI/AO (Pink • 0.5 mm²)</option>
+      <option value="ao_vfd">VFD Analog Output (Shield Brn/Wht • 0.5 mm²)</option>
+      <option value="pot_free">Potential Free Contact (Orange • 1.0 mm²)</option>
+      <option value="pe">Protective Earth — PE (Yellow/Green)</option>
+    </select>
+    <span id="aaWireHint" style="color:#94a3b8;">Click <b>Draw Wire</b>, then click any blue port on a component and click a target port to route orthogonal CAD wires.</span>
+  </div>
+
+  <!-- 3-Column Interactive Studio: Left Palette | Center Interactive SVG | Right Inspector -->
+  <div class="aa-studio-grid" id="aaStudioWorkspace">
+    <!-- LEFT: IEC Component Library (Click to Add) -->
+    <div class="aa-cad-sidebar">
+      <div class="aa-panel-heading">Outer GA (Front Door • mm)</div>
+      <div class="aa-palette-grid" id="aaPalOuter"></div>
+
+      <div class="aa-panel-heading">Inner GA (Power & VFD • mm)</div>
+      <div class="aa-palette-grid" id="aaPalInnerPwr"></div>
+
+      <div class="aa-panel-heading">Inner GA (PLC, I/O & TB • mm)</div>
+      <div class="aa-palette-grid" id="aaPalInnerPlc"></div>
+    </div>
+
+    <!-- CENTER: Interactive Drag / Resize / Wire SVG Canvas -->
+    <div class="aa-cad-canvas-wrap" id="aaSldViewport">
+      <div id="aaSldSvgHost"></div>
+    </div>
+
+    <!-- RIGHT: Live Selected Component / Wire Property Inspector -->
+    <div class="aa-cad-inspector" id="aaCadInspector">
+      <div class="aa-panel-heading">Inspector (Drag / Resize / Wire)</div>
+      <div id="aaInspectorBody" style="font-size:11.5px;color:#94a3b8;line-height:1.5;">
+        Click any component on the drawing to move, resize (in <b>mm</b>), edit tag/rating, rotate, or delete it.<br><br>
+        Click any wire to edit its IS 694:2010 colour, ferrule label, or remove it.
+      </div>
+    </div>
+  </div>
+
+  <!-- Editable Individual Feeder Schedule (Syncs SLD, Outer GA & Inner GA) -->
+  <div class="aa-feeder-drawer">
+    <div class="aa-feeder-header">
+      <span data-i18n="drawerTitle">🛠️ Customize Individual Feeders (Live SLD + Outer GA + Inner GA Sync)</span>
+      <button type="button" class="aa-sld-btn" onclick="AA_SLD.addFeeder()" data-i18n="btnAdd">+ Add Feeder</button>
+    </div>
+    <div class="aa-keyword-hint" data-i18n="keywordHint">
+      💡 <b>Auto VFD & Symbol Intelligence:</b> VFD feeders <b>&gt; 15 kW</b> auto-select <b>MCCB + Line Filter</b>; VFD feeders <b>≤ 15 kW</b> auto-select <b>MCB + Line Filter</b>. Type keywords (<b>VFD, Pump, Fan, Compressor, Heater, Lighting, APFC, PLC, Sub-MCC, Spare</b>) to morph symbols across all views.
+    </div>
+    <div class="aa-feeder-grid" id="aaFeederEditorGrid"></div>
+  </div>
+</div>
           <div class="aa-toast" id="aaToast"></div>
           <!-- Hidden legacy hooks: keep existing JS (updateConfiguration / proposal SLD) from throwing -->
           <div id="svgBlueprintContainer" class="hidden"></div>
@@ -3371,7 +3588,7 @@ function runDailyIndustrialLeadRadar() {
       renderOutreachScripts();
     };
   
-/* === ARYAVARTA MASTERPIECE IEC SLD + OUTER GA + INNER GA ENGINE v4.0 === */
+/* === ARYAVARTA v5.0 INTERACTIVE IEC/IS CAD STUDIO (SLD + OUTER GA + INNER GA) === */
 const AA_SLD = (() => {
   const INPUT_SELECTORS = {
     panelType: ['#panelType', '#cfgPanelType', '#panel-type', 'select[name="panelType"]'],
@@ -3381,79 +3598,153 @@ const AA_SLD = (() => {
     industry:  ['#industry', '#cfgIndustry', 'select[name="industry"]'],
     company:   ['#leadCompany', '#companyName', '#clientCompany', 'input[name="company"]'],
     phone:     ['#leadPhone', '#clientPhone', '#whatsappPhone', 'input[name="phone"]'],
-    // Tab 2 APFC/VFD ROI Calculator selectors (auto-detected)
     roiBill:   ['#roiMonthlyBill', '#monthlyBill', '#elecBill', '#apfcBill', 'input[name="monthlyBill"]'],
     roiPf:     ['#roiCurrentPf', '#currentPf', '#powerFactor', '#apfcPf', 'input[name="currentPf"]'],
     roiMotor:  ['#roiVfdKw', '#motorLoad', '#vfdKw', '#apfcKw', 'input[name="motorLoad"]']
   };
 
+  // True-to-scale CAD conversion: 0.40 px = 1 mm (e.g. 2100mm panel height = 840px)
+  const MM = 0.40;
+  const GRID_MM = 10;
   const STD_BREAKERS  = [16, 25, 32, 40, 63, 80, 100, 125, 160, 200, 250, 315, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200];
-  const STD_MOTORS_KW = [1.5, 2.2, 3.7, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160];
+  const STD_MOTORS_KW = [0.37, 1.5, 2.2, 3.7, 5.5, 7.5, 9.3, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110];
   const STD_APFC_KVAR = [5, 10, 12.5, 15, 20, 25, 50];
   const STD_PCC_KW    = [15, 25, 35, 50, 75, 100, 125, 150, 200, 250, 315];
 
-  // Upgrade 4: English / Marathi / Hindi UI Dictionary
+  // IS 694:2010 Wire Colour Code (PDF Page 20 Table B)
+  const WIRE_PRESETS = {
+    ac_r:     { name: 'AC Power L1 (R)',      code: 'R',   color: '#dc2626', size: '2.5+ mm²', dash: '' },
+    ac_y:     { name: 'AC Power L2 (Y)',      code: 'Y',   color: '#eab308', size: '2.5+ mm²', dash: '' },
+    ac_b:     { name: 'AC Power L3 (B)',      code: 'B',   color: '#2563eb', size: '2.5+ mm²', dash: '' },
+    ac_ctrl:  { name: 'AC Control Phase',     code: 'RD',  color: '#ef4444', size: '0.75 mm²', dash: '' },
+    ac_n:     { name: 'AC Neutral',           code: 'LBU', color: '#111827', size: '1.5 mm²',  dash: '' },
+    dc_24:    { name: 'DC +24VDC',            code: 'WH',  color: '#cbd5e1', size: '1.5 mm²',  dash: '' },
+    dc_0:     { name: 'DC 0VDC',              code: 'GR',  color: '#64748b', size: '1.5 mm²',  dash: '' },
+    di:       { name: 'Digital Input (DI)',   code: 'VT',  color: '#8b5cf6', size: '0.75 mm²', dash: '' },
+    do:       { name: 'Digital Output (DO)',  code: 'BU',  color: '#1d4ed8', size: '0.75 mm²', dash: '' },
+    ai:       { name: 'Analog AI/AO',         code: 'PK',  color: '#ec4899', size: '0.5 mm²',  dash: '' },
+    ao_vfd:   { name: 'VFD AO (Shielded)',    code: 'SH',  color: '#92400e', size: '0.5 mm²',  dash: '5,3' },
+    pot_free: { name: 'Potential Free',       code: 'OG',  color: '#f97316', size: '1.0 mm²',  dash: '' },
+    pe:       { name: 'Earth (PE)',           code: 'Y/G', color: '#16a34a', size: 'As Req.',  dash: '8,4' }
+  };
+
+  // Real International Standard (IEC/DIN) Component Catalog (Sizes in mm)
+  const COMP_CATALOG = {
+    // OUTER GA COMPONENTS
+    fan_filter:  { group: 'outer', name: 'Fan + Filter 6"',    w: 200, h: 200, tag: 'FAN',  spec: '150x150 Cutout • 230VAC' },
+    filter_6:    { group: 'outer', name: '6" Intake Filter',   w: 200, h: 200, tag: 'FLT',  spec: '150x150 Cutout • IP54' },
+    mfm:         { group: 'outer', name: 'Multi-Func Meter',   w: 96,  h: 96,  tag: 'MFM',  spec: '92x92 Cutout • RS485' },
+    meter_a:     { group: 'outer', name: 'Digital Ammeter',    w: 96,  h: 96,  tag: 'A',    spec: '92x92 Cutout • 0-200A' },
+    meter_v:     { group: 'outer', name: 'Digital Voltmeter',  w: 96,  h: 96,  tag: 'V',    spec: '92x92 Cutout • 500VAC' },
+    sel_ass:     { group: 'outer', name: 'ASS Selector Sw',    w: 48,  h: 48,  tag: 'ASS',  spec: '48x48mm • 6A' },
+    sel_vss:     { group: 'outer', name: 'VSS Selector Sw',    w: 48,  h: 48,  tag: 'VSS',  spec: '48x48mm • 6A' },
+    key_sw:      { group: 'outer', name: 'Key Selector Sw',    w: 40,  h: 40,  tag: 'LC',   spec: 'Ø22.5mm Hole • Lockable' },
+    ind_22:      { group: 'outer', name: 'Ø22.5 Indicator',    w: 36,  h: 36,  tag: 'H1',   spec: 'Ø22.5mm Hole • LED', color: '#22c55e' },
+    pb_22:       { group: 'outer', name: 'Ø22.5 Start ILPB',   w: 36,  h: 36,  tag: 'ELPB', spec: 'Ø22.5mm Hole • Green' },
+    am_sw:       { group: 'outer', name: 'A/M Sel. Switch',    w: 36,  h: 36,  tag: 'A/M',  spec: 'Ø22.5mm Hole • 3-Pos' },
+    em_stop:     { group: 'outer', name: 'EM Stop Ø40',        w: 48,  h: 48,  tag: 'EMPB', spec: 'Ø22.5mm Hole • Mushroom' },
+    hooter:      { group: 'outer', name: 'Alarm Hooter',       w: 96,  h: 96,  tag: 'H',    spec: '92x92 Cutout • 230VAC' },
+    hmi:         { group: 'outer', name: 'HMI / VFD Cutout',   w: 220, h: 165, tag: 'HMI',  spec: '10" Touch / LCP Cutout' },
+    mccb_handle: { group: 'outer', name: 'MCCB Rotary Hdl',    w: 80,  h: 80,  tag: 'S1',   spec: 'Door Interlock Handle' },
+    nameplate:   { group: 'outer', name: 'Name Plate',         w: 300, h: 100, tag: 'PN',   spec: '300x100mm Traffolyte' },
+    pocket:      { group: 'outer', name: 'Drawing Pocket',     w: 260, h: 220, tag: 'PKT',  spec: 'A4 Sheet Pocket' },
+    // INNER GA POWER & VFD COMPONENTS
+    incomer_mccb:{ group: 'inner_pwr', name: 'Incomer MCCB',   w: 140, h: 210, tag: 'Q0',   spec: '160-630A 3P/4P MCCB' },
+    ct_bank:     { group: 'inner_pwr', name: '3x CTs + CBCT',  w: 180, h: 70,  tag: 'T1-3', spec: '200/5A 10VA + CBCT' },
+    efr:         { group: 'inner_pwr', name: 'Earth Fault Rly',w: 75,  h: 95,  tag: 'EFR',  spec: 'Minilec D2 EFR1' },
+    mccb_3p:     { group: 'inner_pwr', name: '3P MCCB (>15kW)',w: 105, h: 160, tag: 'Q',    spec: 'High-Rating VFD/Feeder' },
+    mcb_3p:      { group: 'inner_pwr', name: '3P MCB (≤15kW)', w: 54,  h: 85,  tag: 'F',    spec: 'Low-Rating VFD/Feeder' },
+    mpcb:        { group: 'inner_pwr', name: 'MPCB Starter',   w: 45,  h: 97,  tag: 'Q1',   spec: 'Siemens 3RV20 MPCB' },
+    contactor:   { group: 'inner_pwr', name: 'Contactor + OLR',w: 55,  h: 115, tag: 'K1',   spec: 'AC-3 Contactor + OLR' },
+    vfd:         { group: 'inner_pwr', name: 'VFD Drive',      w: 135, h: 265, tag: 'U1',   spec: '415V 3Ø Inverter' },
+    line_filter: { group: 'inner_pwr', name: 'EMI Line Filter',w: 70,  h: 170, tag: 'LF',   spec: '3Ø EMC/RFI Filter' },
+    spd:         { group: 'inner_pwr', name: 'Surge Arrestor', w: 72,  h: 90,  tag: 'SA',   spec: 'Type-2 40kA SPD' },
+    tubelight:   { group: 'inner_pwr', name: 'Panel Tubelight',w: 420, h: 40,  tag: 'E1',   spec: '230VAC LED 15W' },
+    limit_sw:    { group: 'inner_pwr', name: 'Door Limit Sw',  w: 40,  h: 85,  tag: 'LS',   spec: '30mm 1NO+1NC Door Sw' },
+    socket_16a:  { group: 'inner_pwr', name: '16A Utility Skt',w: 65,  h: 85,  tag: 'U/S',  spec: '230VAC 16A Service Skt' },
+    pvc_duct:    { group: 'inner_pwr', name: 'PVC Duct 60x80', w: 60,  h: 450, tag: 'DUCT', spec: '60x80mm Slotted Channel' },
+    // INNER GA PLC, I/O & TB COMPONENTS
+    plc_cpu:     { group: 'inner_plc', name: 'PLC CPU Rack',   w: 90,  h: 145, tag: 'A1',   spec: 'S7-1500 / ET200SP CPU' },
+    plc_di:      { group: 'inner_plc', name: 'DI Module 16Ch', w: 42,  h: 135, tag: 'DI',   spec: '16x24VDC • 1DI=3TB' },
+    plc_do:      { group: 'inner_plc', name: 'DO Module 16Ch', w: 42,  h: 135, tag: 'DO',   spec: '16x24VDC • 1DO=2TB' },
+    plc_ai:      { group: 'inner_plc', name: 'AI Module 8Ch',  w: 42,  h: 135, tag: 'AI',   spec: '8x4-20mA • 1AI=2TB' },
+    plc_ao:      { group: 'inner_plc', name: 'AO Module 4Ch',  w: 42,  h: 135, tag: 'AO',   spec: '4x4-20mA • 1AO=2TB' },
+    eth_hub:     { group: 'inner_plc', name: 'Ethernet Hub',   w: 65,  h: 130, tag: 'SW1',  spec: '8-Port Industrial Switch' },
+    smps:        { group: 'inner_plc', name: 'SMPS 24V/20A',   w: 90,  h: 135, tag: 'PS1',  spec: '230VAC/24VDC 480W' },
+    dbk:         { group: 'inner_plc', name: 'DBK Dist Block', w: 110, h: 55,  tag: 'DBK',  spec: '24V / 0V Dist. Block' },
+    relay_bank:  { group: 'inner_plc', name: 'Slim Relay Bank',w: 240, h: 80,  tag: 'KA',   spec: 'Finder 24VDC 1CO Bank' },
+    tb_strip:    { group: 'inner_plc', name: 'Terminal Strip', w: 55,  h: 260, tag: 'X7',   spec: 'DIN Terminal Box / TB' },
+    earth_bar:   { group: 'inner_plc', name: 'PE Earth Bar',   w: 360, h: 28,  tag: 'PE',   spec: '25x6mm Copper Earth' }
+  };
+
   const I18N = {
     en: {
       tabSld: '⚡ Live IEC SLD', tabOuter: '📐 Outer GA (Front)', tabInner: '🔧 Inner GA (Internal)',
       titleSld: '⚡ Live IEC / E-Plan Single Line Diagram',
-      titleOuter: '📐 Outer GA — Front Elevation & Dimensions (mm)',
-      titleInner: '🔧 Inner GA — Internal Mounting Plate & Busbar Layout',
-      btnTheme: '🎨 CAD / Blueprint', btnAuto: '🔄 Auto-Grade', btnPng: '⬇️ HD PNG',
-      btnSvg: '📐 Vector SVG', btnCsv: '📊 Excel BOM (.csv)', btnShare: '🔗 Copy Share Link',
-      drawerTitle: '🛠️ Customize Individual Feeders (Live SLD & GA Symbol Sync)',
-      btnAdd: '+ Add Feeder', btnAudit: '📄 Print MSEDCL Power-Penalty Audit Certificate',
-      keywordHint: '💡 <b>Smart Symbol Auto-Detection:</b> Type keywords in any Feeder Name to morph its IEC symbol & internal component live — try <b>VFD</b>, <b>Pump</b>, <b>Fan / Blower</b>, <b>Compressor</b>, <b>Heater / Boiler</b>, <b>Lighting</b>, <b>Capacitor / APFC</b>, <b>PLC / HMI</b>, <b>Soft Starter</b>, <b>Sub-MCC</b>, or <b>Spare</b>.'
+      titleOuter: '📐 Outer GA — Scaled Front Elevation (mm • Drag/Resize/Wire)',
+      titleInner: '🔧 Inner GA — Scaled Mounting Plate & I/O TB Layout (mm)',
+      btnTheme: '🎨 CAD / Blueprint', btnAuto: '🔄 Reset / Auto-Build', btnPng: '⬇️ HD PNG',
+      btnSvg: '📐 Vector SVG', btnCsv: '📊 Excel BOM (.csv)', btnShare: '🔗 Share Link',
+      drawerTitle: '🛠️ Customize Individual Feeders (Live SLD + Outer GA + Inner GA Sync)',
+      btnAdd: '+ Add Feeder', btnAudit: '📄 Print MSEDCL Power-Penalty Audit Certificate'
     },
     mr: {
       tabSld: '⚡ लाईव्ह SLD आकृती', tabOuter: '📐 बाहेरील GA (फ्रंट)', tabInner: '🔧 आतील GA (लेआउट)',
       titleSld: '⚡ लाईव्ह IEC / E-Plan सिंगल लाईन डायग्राम (SLD)',
       titleOuter: '📐 बाहेरील GA — पॅनेल फ्रंट एलिव्हेशन व मापे (mm)',
-      titleInner: '🔧 आतील GA — बसबार, स्विचगियर व केबल ॲली रचना',
-      btnTheme: '🎨 CAD / ब्ल्यूप्रिंट', btnAuto: '🔄 ऑटो-ग्रेड', btnPng: '⬇️ HD PNG डाउनलोड',
+      titleInner: '🔧 आतील GA — PLC, I/O, TB, SMPS व स्विचगियर रचना (mm)',
+      btnTheme: '🎨 CAD / ब्ल्यूप्रिंट', btnAuto: '🔄 ऑटो-बिल्ड', btnPng: '⬇️ HD PNG',
       btnSvg: '📐 SVG फाईल', btnCsv: '📊 Excel BOM (.csv)', btnShare: '🔗 लिंक कॉपी करा',
-      drawerTitle: '🛠️ प्रत्येक फीडर बदला (लाईव्ह सिम्बॉल अपडेट)',
-      btnAdd: '+ नवीन फीडर', btnAudit: '📄 MSEDCL वीज दंड ऑडिट सर्टिफिकेट प्रिंट करा',
-      keywordHint: '💡 <b>स्मार्ट सिम्बॉल बदल:</b> फीडरच्या नावात <b>VFD</b>, <b>Pump</b>, <b>Fan</b>, <b>Compressor</b>, <b>Heater</b>, <b>Lighting</b>, <b>APFC</b>, <b>PLC</b>, <b>Sub-MCC</b> किंवा <b>Spare</b> लिहिताच आकृतीतील सिम्बॉल आपोआप बदलेल.'
+      drawerTitle: '🛠️ प्रत्येक फीडर बदला (लाईव्ह सिम्बॉल व GA अपडेट)',
+      btnAdd: '+ नवीन फीडर', btnAudit: '📄 MSEDCL वीज दंड ऑडिट सर्टिफिकेट प्रिंट करा'
     },
     hi: {
       tabSld: '⚡ लाइव SLD डायग्राम', tabOuter: '📐 बाहरी GA (फ्रंट)', tabInner: '🔧 आंतरिक GA (लेआउट)',
       titleSld: '⚡ लाइव IEC / E-Plan सिंगल लाइन डायग्राम (SLD)',
       titleOuter: '📐 बाहरी GA — पैनल फ्रंट एलिवेशन व माप (mm)',
-      titleInner: '🔧 आंतरिक GA — बसबार, स्विचगियर और केबल एली लेआउट',
-      btnTheme: '🎨 CAD / ब्लूप्रिंट', btnAuto: '🔄 ऑटो-ग्रेड', btnPng: '⬇️ HD PNG डाउनलोड',
-      btnSvg: '📐 SVG फाइल', btnCsv: '📊 Excel BOM (.csv)', btnShare: '🔗 शेयर लिंक कॉपी करें',
-      drawerTitle: '🛠️ प्रत्येक फीडर कस्टमाइज़ करें (लाइव सिंबल सिंक)',
-      btnAdd: '+ फीडर जोड़ें', btnAudit: '📄 MSEDCL पावर पेनल्टी ऑडिट सर्टिफिकेट प्रिंट करें',
-      keywordHint: '💡 <b>स्मार्ट सिंबल डिटेक्शन:</b> फीडर नाम में <b>VFD</b>, <b>Pump</b>, <b>Fan</b>, <b>Compressor</b>, <b>Heater</b>, <b>Lighting</b>, <b>APFC</b>, <b>PLC</b>, <b>Sub-MCC</b> या <b>Spare</b> टाइप करते ही SLD और Inner GA का सिंबल तुरंत बदल जाएगा।'
+      titleInner: '🔧 आंतरिक GA — PLC, I/O, TB, SMPS व स्विचगियर लेआउट (mm)',
+      btnTheme: '🎨 CAD / ब्लूप्रिंट', btnAuto: '🔄 ऑटो-बिल्ड', btnPng: '⬇️ HD PNG',
+      btnSvg: '📐 SVG फाइल', btnCsv: '📊 Excel BOM (.csv)', btnShare: '🔗 शेयर लिंक',
+      drawerTitle: '🛠️ प्रत्येक फीडर कस्टमाइज़ करें (लाइव सिंबल और GA सिंक)',
+      btnAdd: '+ फीडर जोड़ें', btnAudit: '📄 MSEDCL पावर पेनल्टी ऑडिट सर्टिफिकेट प्रिंट करें'
     }
   };
 
   let state = {
-    view: 'sld',     // 'sld' | 'outer_ga' | 'inner_ga'
-    theme: 'cad',    // 'cad' | 'blueprint'
-    lang: 'en',      // 'en' | 'mr' | 'hi'
+    view: 'sld',        // 'sld' | 'outer_ga' | 'inner_ga' | 'standards'
+    theme: 'cad',       // 'cad' | 'blueprint'
+    lang: 'en',
+    zoom: 1.0,
+    wireMode: false,
+    wirePreset: 'ac_ctrl',
+    wireDraft: null,    // { x, y, fromId }
+    selectedId: null,
+    selectedKind: null, // 'item' | 'wire'
     panelType: 'MCC Panel',
     make: 'Siemens',
-    industry: 'Sugar & Ethanol',
+    industry: 'Edible Oil / Process',
     company: 'VALUED CLIENT',
-    feeders: []
+    io: { di: 16, do: 16, ai: 8, ao: 4 },
+    feeders: [],
+    scenes: {
+      sld:      { wMm: 3000, hMm: 1750, items: [], wires: [] },
+      outer_ga: { wMm: 3400, hMm: 2100, items: [], wires: [] },
+      inner_ga: { wMm: 3400, hMm: 2100, items: [], wires: [] }
+    },
+    history: []
   };
 
+  let dragAction = null; // shared across re-renders so drag/resize keeps working
+  let uidCounter = 100;
+  const nextUid = (p = 'el') => `${p}_${++uidCounter}`;
+
   function getEl(list) {
-    for (const sel of list) {
-      const el = document.querySelector(sel);
-      if (el) return el;
-    }
+    for (const sel of list) { const el = document.querySelector(sel); if (el) return el; }
     return null;
   }
-
-  function escXml(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  function escXml(s) {
+    return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
-
   function toast(msg) {
     const t = document.getElementById('aaToast');
     if (!t) return;
@@ -3462,65 +3753,61 @@ const AA_SLD = (() => {
     clearTimeout(t._timer);
     t._timer = setTimeout(() => t.classList.remove('show'), 3200);
   }
+  function nextBreaker(amps) { return STD_BREAKERS.find(b => b >= amps * 1.25) || 3200; }
+  function snapToStd(val, arr) { return arr.reduce((p, c) => Math.abs(c - val) < Math.abs(p - val) ? c : p); }
 
-  function nextBreaker(amps) {
-    return STD_BREAKERS.find(b => b >= amps * 1.25) || 3200;
+  // PDF Page 20 Table A Power Circuit Wire Size Chart
+  function getPowerWireSize(amps) {
+    if (amps <= 16) return '2.5 mm² Cu';
+    if (amps <= 25) return '4 mm² Cu';
+    if (amps <= 32) return '6 mm² Cu';
+    if (amps <= 48) return '10 mm² Cu';
+    if (amps <= 64) return '16 mm² Cu';
+    if (amps <= 85) return '25 mm² Cu';
+    if (amps <= 104) return '35 mm² Cu';
+    if (amps <= 130) return '50 mm² Cu';
+    if (amps <= 180) return '70 mm² Al';
+    return '95+ mm² Al';
   }
-
-  function snapToStd(val, arr) {
-    return arr.reduce((p, c) => Math.abs(c - val) < Math.abs(p - val) ? c : p);
-  }
-
-  function getCableSize(amps) {
-    if (amps <= 16) return '2.5 sq.mm Cu';
-    if (amps <= 25) return '4 sq.mm Cu';
-    if (amps <= 35) return '6 sq.mm Cu';
-    if (amps <= 50) return '10 sq.mm Cu';
-    if (amps <= 70) return '16 sq.mm Al';
-    if (amps <= 95) return '25 sq.mm Al';
-    if (amps <= 125) return '35 sq.mm Al';
-    if (amps <= 160) return '50 sq.mm Al';
-    if (amps <= 200) return '70 sq.mm Al';
-    if (amps <= 250) return '95 sq.mm Al';
-    if (amps <= 320) return '120 sq.mm Al';
-    if (amps <= 400) return '185 sq.mm Al';
-    return '2R x 185 sq.mm';
-  }
-
   function getBusbarSpec(amps) {
-    if (amps <= 250) return '25x6mm Cu (250A)';
-    if (amps <= 400) return '30x10mm Cu (400A)';
-    if (amps <= 630) return '50x10mm Cu (630A)';
-    if (amps <= 800) return '60x10mm Cu (800A)';
-    if (amps <= 1250) return '2x50x10mm Cu (1250A)';
-    if (amps <= 1600) return '2x60x10mm Cu (1600A)';
-    return `3x80x10mm Cu (${amps}A)`;
+    if (amps <= 200) return '25x10x1R Al (R,Y,B) | 25x5x1R (N)';
+    if (amps <= 400) return '30x10x1R Cu (R,Y,B) | 30x5x1R (N)';
+    if (amps <= 630) return '50x10x1R Cu (R,Y,B) | 50x5x1R (N)';
+    return `2x60x10mm Cu (${amps}A)`;
   }
 
-  // === LIVE SMART KEYWORD-TO-IEC SYMBOL DETECTOR ===
-  function detectFeederSymbol(feeder) {
-    const txt = `${feeder.name || ''} ${feeder.type || ''}`.toUpperCase();
+  function detectFeederSymbol(f) {
+    const txt = `${f.name || ''} ${f.type || ''}`.toUpperCase();
     const pType = state.panelType.toUpperCase();
-
-    if (/\b(SPARE|FUTURE|BLANK|EMPTY)\b/.test(txt))            return { kind: 'spare',      badge: '⬜ Spare' };
-    if (/\b(VFD|DRIVE|INVERTER|VARIABLE|FREQ)\b/.test(txt))    return { kind: 'vfd',        badge: '⚡ VFD Drive' };
-    if (/\b(SOFT|STARTER-SS|THYRISTOR)\b/.test(txt))           return { kind: 'soft',       badge: '〰️ Soft Start' };
-    if (/\b(CAP|CAPACITOR|APFC|KVAR|REACTOR|STEP)\b/.test(txt))return { kind: 'apfc',       badge: '🔋 Cap Bank' };
-    if (/\b(HEATER|OVEN|BOILER|DRYER|FURNACE|KILN)\b/.test(txt))return { kind: 'heater',    badge: '🔥 Heater' };
-    if (/\b(LIGHT|LAMP|LDB|SOCKET|OFFICE|ILLUM)\b/.test(txt))  return { kind: 'lighting',   badge: '💡 Lighting' };
-    if (/\b(PLC|SCADA|HMI|SMPS|CPU|RTU|GATEWAY|IO|I\/O|MARSHALL)\b/.test(txt)) return { kind: 'plc', badge: '🖥️ PLC / IO' };
-    if (/\b(SUB-MCC|SUB MCC|PCC|PANEL|FEEDER DB|DIST|TRANSFORMER|DB|HOUSE|WORKSHOP)\b/.test(txt)) return { kind: 'pcc', badge: '🔌 Sub-Feeder' };
-    if (/\b(PUMP|ETP|STP|WATER|SLURRY|DOSING|CIRC)\b/.test(txt))return { kind: 'pump',      badge: '💧 Pump Motor' };
-    if (/\b(FAN|BLOWER|COOLING|EXHAUST|AHU|ID|FD)\b/.test(txt))return { kind: 'fan',        badge: '🌀 Fan / Blower' };
-    if (/\b(COMPRESSOR|CHILLER|AIR COMP)\b/.test(txt))         return { kind: 'compressor', badge: '⚙️ Compressor' };
-    if (/\b(AGITATOR|MIXER|CONVEYOR|MILL|CRUSHER|CENTRIFUGE)\b/.test(txt)) return { kind: 'mech', badge: '🏭 Heavy Drive' };
-
-    // Fallback to active panel type
+    if (/\b(SPARE|FUTURE|BLANK)\b/.test(txt))            return { kind: 'spare',      badge: '⬜ Spare' };
+    if (/\b(VFD|DRIVE|INVERTER|FREQ)\b/.test(txt))       return { kind: 'vfd',        badge: Number(f.rating) > 15 ? '⚡ VFD+MCCB' : '⚡ VFD+MCB' };
+    if (/\b(SOFT|THYRISTOR)\b/.test(txt))                return { kind: 'soft',       badge: '〰️ Soft Start' };
+    if (/\b(CAP|APFC|KVAR|REACTOR)\b/.test(txt))         return { kind: 'apfc',       badge: '🔋 Cap Bank' };
+    if (/\b(HEATER|OVEN|BOILER|DRYER)\b/.test(txt))      return { kind: 'heater',     badge: '🔥 Heater' };
+    if (/\b(LIGHT|LAMP|LDB)\b/.test(txt))                return { kind: 'lighting',   badge: '💡 Lighting' };
+    if (/\b(PLC|SCADA|HMI|SMPS|IO)\b/.test(txt))         return { kind: 'plc',        badge: '🖥️ PLC/IO' };
+    if (/\b(SUB-MCC|PCC|PANEL|DIST|DB)\b/.test(txt))     return { kind: 'pcc',        badge: '🔌 Sub-Feeder' };
+    if (/\b(PUMP|ETP|STP|OIL|WATER)\b/.test(txt))        return { kind: 'pump',       badge: '💧 Pump' };
+    if (/\b(FAN|BLOWER|COOLING|EXHAUST)\b/.test(txt))    return { kind: 'fan',        badge: '🌀 Fan' };
+    if (/\b(COMPRESSOR|CHILLER)\b/.test(txt))            return { kind: 'compressor', badge: '⚙️ Comp' };
     if (pType.includes('APFC')) return { kind: 'apfc', badge: '🔋 Cap Bank' };
-    if (pType.includes('VFD'))  return { kind: 'vfd',  badge: '⚡ VFD Drive' };
+    if (pType.includes('VFD'))  return { kind: 'vfd',  badge: Number(f.rating) > 15 ? '⚡ VFD+MCCB' : '⚡ VFD+MCB' };
     if (pType.includes('PCC'))  return { kind: 'pcc',  badge: '🔌 Sub-Feeder' };
-    if (pType.includes('PLC'))  return { kind: 'plc',  badge: '🖥️ PLC / IO' };
+    if (pType.includes('PLC'))  return { kind: 'plc',  badge: '🖥️ PLC/IO' };
     return { kind: 'motor', badge: '⚙️ 3Ø Motor' };
+  }
+
+  function pushUndo() {
+    state.history.push(JSON.stringify(state.scenes));
+    if (state.history.length > 25) state.history.shift();
+  }
+  function undo() {
+    if (!state.history.length) return toast('Nothing to undo.');
+    state.scenes = JSON.parse(state.history.pop());
+    state.selectedId = null;
+    renderCanvas();
+    renderInspector();
+    toast('↩️ Undid last drawing change.');
   }
 
   function readInputs() {
@@ -3530,917 +3817,1106 @@ const AA_SLD = (() => {
     const mEl = getEl(INPUT_SELECTORS.make);
     const iEl = getEl(INPUT_SELECTORS.industry);
     const cEl = getEl(INPUT_SELECTORS.company);
-
     state.panelType = pEl ? pEl.value : 'MCC Panel';
     state.make      = mEl ? mEl.value : 'Siemens';
-    state.industry  = iEl ? iEl.value : 'Industrial Plant';
+    state.industry  = iEl ? iEl.value : 'Process Industry';
     state.company   = (cEl && cEl.value.trim()) ? cEl.value.trim().toUpperCase() : 'VALUED CLIENT';
-
     return {
       totalLoad: Math.max(15, Number(kEl ? kEl.value : 180) || 180),
-      count: Math.min(24, Math.max(2, Number(fEl ? fEl.value : 8) || 8))
+      count: Math.min(20, Math.max(2, Number(fEl ? fEl.value : 8) || 8))
     };
   }
 
-  function getElectricalTotals() {
+  function getTbStats() {
+    const di = Math.max(0, Number(state.io.di) || 0);
+    const dO = Math.max(0, Number(state.io.do) || 0);
+    const ai = Math.max(0, Number(state.io.ai) || 0);
+    const ao = Math.max(0, Number(state.io.ao) || 0);
+    return {
+      di, do: dO, ai, ao,
+      diTb: di * 3, // 1 DI = 3 TB (500mA fuse)
+      doTb: dO * 2, // 1 DO = 2 TB (1A fuse)
+      aiTb: ai * 2, // 1 AI = 2 TB (100mA fuse)
+      aoTb: ao * 2, // 1 AO = 2 TB (100mA fuse)
+      diCards: Math.ceil(di / 16),
+      doCards: Math.ceil(dO / 16),
+      aiCards: Math.ceil(ai / 8),
+      aoCards: Math.ceil(ao / 4),
+      totalIoTb: di * 3 + dO * 2 + ai * 2 + ao * 2
+    };
+  }
+
+  function updateIoCounts() {
+    state.io.di = Math.max(0, Number(document.getElementById('aaIoDI')?.value) || 0);
+    state.io.do = Math.max(0, Number(document.getElementById('aaIoDO')?.value) || 0);
+    state.io.ai = Math.max(0, Number(document.getElementById('aaIoAI')?.value) || 0);
+    state.io.ao = Math.max(0, Number(document.getElementById('aaIoAO')?.value) || 0);
+    refreshTbBanner();
+    rebuildScenesFromModel();
+    renderCanvas();
+  }
+
+  function refreshTbBanner() {
+    const tb = getTbStats();
+    const el = document.getElementById('aaTbSummary');
+    if (el) {
+      el.textContent = `X7.1 DI: ${tb.diTb} TB (500mA) | X7.2 DO: ${tb.doTb} TB (1A) | X6.1 AI: ${tb.aiTb} TB (100mA) | X6.2 AO: ${tb.aoTb} TB (100mA) • Total: ${tb.totalIoTb} TB`;
+    }
+  }
+
+  function getTotals() {
     const pType = state.panelType.toUpperCase();
-    const count = state.feeders.length;
     const totalRating = state.feeders.reduce((s, f) => s + (detectFeederSymbol(f).kind === 'spare' ? 0 : Number(f.rating)), 0);
     const totalAmps   = state.feeders.reduce((s, f) => s + (detectFeederSymbol(f).kind === 'spare' ? 0 : Number(f.amps)), 0);
-    const incomerAmps = pType.includes('PLC') ? 63 : nextBreaker(totalAmps * 0.85);
-    const incomerType = pType.includes('PLC') ? '63A 2P MCB' : (incomerAmps >= 800 ? `${incomerAmps}A 4P EDO ACB` : `${incomerAmps}A 4P MCCB`);
-    const busbarSpec  = pType.includes('PLC') ? '230V AC / 24V DC Control Bus' : `415V, 3Ø, 50Hz • ${getBusbarSpec(incomerAmps)}`;
+    const incomerAmps = pType.includes('PLC') ? 63 : Math.max(160, nextBreaker(totalAmps * 0.85));
+    const incomerType = incomerAmps >= 800 ? `${incomerAmps}A 4P ACB` : `${incomerAmps}A 3P MCCB`;
+    const busbarSpec  = getBusbarSpec(incomerAmps);
     const unitLabel   = state.feeders[0]?.unit || 'kW';
-    const feederCols  = Math.max(1, Math.ceil(count / 4));
-    const incWidthMm  = incomerAmps >= 800 ? 800 : 600;
-    const depthMm     = incomerAmps >= 800 ? 800 : 600;
-    const heightMm    = 2100;
-    const totalWidthMm = incWidthMm + (feederCols * 600) + (feederCols * 300);
-    const drgNo = `AA-${pType.slice(0, 3)}-${new Date().getFullYear()}-${String(Math.round(totalRating)).padStart(3, '0')}`;
-    return { pType, count, totalRating, totalAmps, incomerAmps, incomerType, busbarSpec, unitLabel, feederCols, incWidthMm, depthMm, heightMm, totalWidthMm, drgNo };
+    const drgNo = `AA-${pType.slice(0,3)}-${new Date().getFullYear()}-${String(Math.round(totalRating)).padStart(3,'0')}`;
+    return { pType, count: state.feeders.length, totalRating, totalAmps, incomerAmps, incomerType, busbarSpec, unitLabel, drgNo };
   }
 
-  // === REALISTIC GRADED FEEDER AUTO-GENERATOR ===
-  function autoGenerateFeeders(force = false) {
-    const { totalLoad, count } = readInputs();
-    const pType = state.panelType.toUpperCase();
-    const generated = [];
-    const weights = Array.from({ length: count }, (_, i) => Math.pow(0.76, i));
-    const weightSum = weights.reduce((a, b) => a + b, 0);
+  // =========================================================================
+  // AUTO-BUILD ALL 3 SCENES (SLD + OUTER GA + INNER GA) WITH TRUE IEC MM SIZES
+  // =========================================================================
+  function rebuildScenesFromModel() {
+    readInputs();
+    const meta = getTotals();
+    const tb = getTbStats();
 
-    const mccNames = ['Main Feed Pump', 'Process Compressor', 'Cooling Tower Fan', 'Agitator Drive', 'Process Heater', 'Transfer Pump-2', 'Conveyor Motor', 'Plant Lighting DB', 'Exhaust Blower', 'Utility Pump'];
-    const pccNames = ['Sub-MCC-1 (Process)', 'Sub-MCC-2 (Utility)', 'APFC Cap Bank Feeder', 'Boiler Heater DB', 'Main VFD Panel', 'Plant Lighting DB', 'Compressor House', 'ETP Pump Panel', 'Workshop DB', 'Future Expansion'];
-    const vfdNames = ['Main Feed Pump VFD', 'ID / FD Blower VFD', 'Process Pump VFD', 'Centrifuge Mill VFD', 'Conveyor VFD', 'Agitator VFD', 'Chiller Pump VFD', 'Dosing Pump VFD'];
-    const plcNames = ['Main PLC CPU Rack', 'Digital Input (32 DI)', 'Digital Output (32 DO)', 'Analog AI/AO Module', '10" HMI & Ethernet', '24V DC Redundant SMPS', 'Field Marshalling TB', 'SCADA / IIoT Gateway'];
-
-    for (let i = 0; i < count; i++) {
-      const isLastSpare = (count >= 6 && i === count - 1 && !pType.includes('APFC') && !pType.includes('PLC'));
-      const rawShare = (weights[i] / weightSum) * totalLoad;
-
-      if (pType.includes('APFC')) {
-        const kvar = snapToStd(rawShare, STD_APFC_KVAR);
-        const amps = Math.round(kvar * 1.39);
-        generated.push({ id: `C${i + 1}`, name: `Step-${i + 1} Cap Bank`, rating: kvar, unit: 'kVAR', amps, breaker: `${nextBreaker(amps)}A MCCB`, type: '7% Detuned', cable: getCableSize(amps) });
-      } else if (pType.includes('PCC')) {
-        const kw = isLastSpare ? 50 : snapToStd(rawShare, STD_PCC_KW);
-        const amps = Math.round(kw * 1.65);
-        const brk = nextBreaker(amps);
-        generated.push({ id: `F${i + 1}`, name: isLastSpare ? 'SPARE FEEDER' : pccNames[i % pccNames.length], rating: kw, unit: 'kW', amps, breaker: brk >= 800 ? `${brk}A ACB` : `${brk}A MCCB`, type: isLastSpare ? 'SPARE' : 'Outgoing MCCB', cable: getCableSize(amps) });
-      } else if (pType.includes('VFD')) {
-        const kw = isLastSpare ? 15 : snapToStd(rawShare, STD_MOTORS_KW);
-        const amps = Math.round(kw * 1.85);
-        generated.push({ id: `V${i + 1}`, name: isLastSpare ? 'SPARE VFD BAY' : vfdNames[i % vfdNames.length], rating: kw, unit: 'kW', amps, breaker: `${nextBreaker(amps)}A SFU/MCCB`, type: isLastSpare ? 'SPARE' : 'AC VFD + Choke', cable: getCableSize(amps) });
-      } else if (pType.includes('PLC')) {
-        generated.push({ id: `P${i + 1}`, name: plcNames[i % plcNames.length], rating: i === 5 ? 20 : 6, unit: 'A', amps: i === 5 ? 20 : 6, breaker: i === 5 ? '20A 2P MCB' : '6A 2P MCB', type: i < 4 ? 'I/O Module' : 'Control Power', cable: '1.5 sq.mm Shld' });
-      } else {
-        const kw = isLastSpare ? 11 : snapToStd(rawShare, STD_MOTORS_KW);
-        const amps = Math.round(kw * 1.75);
-        let starter = isLastSpare ? 'SPARE' : (kw > 45 ? 'Soft Starter' : (kw > 7.5 ? 'Star-Delta' : 'DOL Starter'));
-        generated.push({ id: `M${i + 1}`, name: isLastSpare ? 'SPARE FEEDER' : mccNames[i % mccNames.length], rating: kw, unit: 'kW', amps, breaker: kw <= 15 ? `${nextBreaker(amps)}A MPCB` : `${nextBreaker(amps)}A MCCB`, type: starter, cable: getCableSize(amps) });
-      }
-    }
-    state.feeders = generated;
-    renderEditor();
-    renderActiveView();
-  }
-
-  // Updates feeder live WITHOUT losing keyboard focus, morphing SLD & GA symbols instantly
-  function updateFeeder(idx, field, val) {
-    const f = state.feeders[idx];
-    if (!f) return;
-    if (field === 'rating') {
-      const num = Math.max(1, Number(val) || 1);
-      f.rating = num;
-      const mult = f.unit === 'kVAR' ? 1.39 : (f.unit === 'A' ? 1 : 1.75);
-      f.amps = Math.round(num * mult);
-      const brk = nextBreaker(f.amps);
-      f.breaker = f.unit === 'A' ? `${brk}A MCB` : (brk >= 800 ? `${brk}A ACB` : `${brk}A MCCB`);
-      f.cable = f.unit === 'A' ? '1.5 sq.mm Shld' : getCableSize(f.amps);
-    } else {
-      f[field] = val;
-    }
-    // Live update the detected symbol pill on the card
-    const pill = document.getElementById(`aaSymTag_${idx}`);
-    if (pill) pill.textContent = detectFeederSymbol(f).badge;
-    renderActiveView();
-  }
-
-  function addFeeder() {
-    if (state.feeders.length >= 24) return toast('Max 24 feeders per single drawing sheet.');
-    const last = state.feeders[state.feeders.length - 1] || { id: 'F1', name: 'New Pump', rating: 15, unit: 'kW', amps: 26, breaker: '40A MCCB', type: 'Star-Delta', cable: '6 sq.mm Cu' };
-    state.feeders.push({ ...last, id: last.id.charAt(0) + (state.feeders.length + 1), name: `Feeder ${state.feeders.length + 1}` });
-    renderEditor();
-    renderActiveView();
-  }
-
-  function removeFeeder(idx) {
-    if (state.feeders.length <= 1) return;
-    state.feeders.splice(idx, 1);
-    renderEditor();
-    renderActiveView();
-  }
-
-  function renderEditor() {
-    const grid = document.getElementById('aaFeederEditorGrid');
-    if (!grid) return;
-    grid.innerHTML = state.feeders.map((f, idx) => {
-      const sym = detectFeederSymbol(f);
-      return `
-        <div class="aa-feeder-card">
-          <div class="aa-feeder-row">
-            <input type="text" value="${escXml(f.name)}" oninput="AA_SLD.updateFeeder(${idx},'name',this.value)" placeholder="Feeder Name (e.g. Blower VFD)" />
-            <button type="button" class="aa-feeder-del" onclick="AA_SLD.removeFeeder(${idx})" title="Remove">×</button>
-          </div>
-          <div class="aa-feeder-row">
-            <input type="number" step="0.5" value="${f.rating}" oninput="AA_SLD.updateFeeder(${idx},'rating',this.value)" style="max-width:64px;" />
-            <span style="color:#94a3b8;font-size:11px;font-weight:700;">${f.unit}</span>
-            <input type="text" value="${escXml(f.type)}" oninput="AA_SLD.updateFeeder(${idx},'type',this.value)" />
-            <span class="aa-sym-pill" id="aaSymTag_${idx}">${sym.badge}</span>
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function getPalette() {
-    return state.theme === 'blueprint' ? {
-      bg: '#0a1f44', grid: 'rgba(56,189,248,0.09)', border: '#7dd3fc', ink: '#e0f2fe',
-      muted: '#93c5fd', accent: '#38bdf8', red: '#f87171', yel: '#facc15', blu: '#60a5fa',
-      grn: '#4ade80', boxFill: '#0f2d5e', titleBg: '#0c2550',
-      doorFill: '#123368', plinth: '#061530', plate: '#0d2754', duct: '#1d4ed8', dim: '#facc15'
-    } : {
-      bg: '#ffffff', grid: '#f1f5f9', border: '#0f172a', ink: '#0f172a',
-      muted: '#475569', accent: '#0369a1', red: '#dc2626', yel: '#ca8a04', blu: '#2563eb',
-      grn: '#15803d', boxFill: '#f8fafc', titleBg: '#f8fafc',
-      doorFill: '#e2e8f0', plinth: '#1e293b', plate: '#f1f5f9', duct: '#94a3b8', dim: '#b91c1c'
+    // --- 1. BUILD OUTER GA (FRONT ELEVATION IN REAL MM) ---
+    // Sections: [Incomer 600mm] + [MCC Feeders 800mm] + [VFD Bay 800mm] + [PLC Bay 1000mm] = 3200mm x 2100mm
+    const outW = 3200, outH = 2100;
+    const oItems = [];
+    const addO = (type, x, y, extra = {}) => {
+      const cat = COMP_CATALOG[type];
+      oItems.push({ id: nextUid('og'), type, x, y, w: extra.w || cat.w, h: extra.h || cat.h, tag: extra.tag || cat.tag, label: extra.label || cat.name, spec: extra.spec || cat.spec, color: extra.color || cat.color || '', rot: 0 });
     };
+
+    // Bay 1: Incomer Front (x: 0..600) — Nameplate, R/Y/B + ON/TRIP Ø22.5 lamps, A/MFM/V, ASS/EMPB/VSS, MCCB Rotary Handle
+    addO('nameplate',   150, 340, { w: 300, h: 100, tag: '22PN1', label: 'ARYAVARTA MCC+PLC' });
+    addO('ind_22',      110, 480, { tag: 'R',    label: 'R-PH', color: '#ef4444' });
+    addO('ind_22',      275, 480, { tag: 'Y',    label: 'Y-PH', color: '#eab308' });
+    addO('ind_22',      440, 480, { tag: 'B',    label: 'B-PH', color: '#3b82f6' });
+    addO('meter_a',      75, 560, { tag: 'A',    label: 'AMMETER' });
+    addO('mfm',         248, 560, { tag: 'MFM',  label: 'MFM / kWh' });
+    addO('meter_v',     420, 560, { tag: 'V',    label: 'VOLTMETER' });
+    addO('sel_ass',      98, 695, { tag: 'ASS',  label: 'ASS' });
+    addO('em_stop',     272, 695, { tag: 'EMPB', label: 'MAIN E-STOP' });
+    addO('sel_vss',     442, 695, { tag: 'VSS',  label: 'VSS' });
+    addO('ind_22',      190, 820, { tag: 'ON',   label: 'MCCB ON',   color: '#22c55e' });
+    addO('ind_22',      360, 820, { tag: 'TRIP', label: 'MCCB TRIP', color: '#f59e0b' });
+    addO('mccb_handle', 255, 980, { tag: 'S1',   label: meta.incomerType });
+
+    // Bay 2 & 3: MCC / VFD Doors (x: 600..2200) — Top 6" Fan+Filters, Feeder Ø22.5 Controls (A/M, ELPB, TRIP, EM STOP), Bottom 6" Filters
+    addO('fan_filter',  900, 355, { tag: 'FAN1', label: '6" FAN+FILTER' });
+    addO('fan_filter', 1700, 355, { tag: 'FAN2', label: '6" FAN+FILTER' });
+    addO('filter_6',    900, 1690,{ tag: 'FLT1', label: '6" INTAKE FLT' });
+    addO('filter_6',   1700, 1690,{ tag: 'FLT2', label: '6" INTAKE FLT' });
+
+    state.feeders.slice(0, 12).forEach((f, idx) => {
+      const col = idx % 4;
+      const row = Math.floor(idx / 4);
+      const bx = 665 + col * 375;
+      const by = 640 + row * 310;
+      const sym = detectFeederSymbol(f).kind;
+      if (sym === 'vfd') {
+        addO('hmi', bx, by, { w: 120, h: 150, tag: `${f.id}-LCP`, label: `${f.id} VFD LCP` });
+        addO('ind_22',  bx + 145, by + 10,  { tag: `${f.id}-ON`,  label: 'RUN',  color: '#22c55e' });
+        addO('ind_22',  bx + 205, by + 10,  { tag: `${f.id}-TRP`, label: 'TRIP', color: '#f59e0b' });
+        addO('em_stop', bx + 165, by + 75,  { tag: `${f.id}-ES`,  label: 'STOP' });
+      } else {
+        addO('am_sw',   bx,       by,       { tag: `${f.id}-A/M`, label: `${f.id} A/M` });
+        addO('pb_22',   bx + 65,  by,       { tag: `${f.id}-ST`,  label: 'START' });
+        addO('ind_22',  bx + 130, by,       { tag: `${f.id}-TRP`, label: 'TRIP', color: '#f59e0b' });
+        addO('em_stop', bx + 195, by - 4,   { tag: `${f.id}-ES`,  label: 'EM' });
+      }
+    });
+
+    // Bay 4: PLC Section Door (x: 2200..3200) — Fan+Filter, Lockable Key Switch (LC), H1/H2/H3 Lamps, Hooter, HMI, Drawing Pocket, Bottom Filter
+    addO('fan_filter', 2380, 355, { tag: 'FAN3', label: '6" FAN+FILTER' });
+    addO('hooter',     2860, 410, { tag: 'H',    label: 'HOOTER' });
+    addO('key_sw',     2300, 680, { tag: 'LC',   label: 'KEY SW' });
+    addO('ind_22',     2410, 680, { tag: 'H1',   label: '230VAC', color: '#ef4444' });
+    addO('ind_22',     2510, 680, { tag: 'H2',   label: '24V-1',  color: '#22c55e' });
+    addO('ind_22',     2610, 680, { tag: 'H3',   label: '24V-2',  color: '#22c55e' });
+    addO('hmi',        2740, 660, { w: 280, h: 210, tag: 'HMI1', label: '10" SCADA HMI' });
+    addO('pocket',     2760, 1220,{ tag: 'PKT1', label: 'DRAWING POCKET' });
+    addO('filter_6',   2380, 1690,{ tag: 'FLT3', label: '6" INTAKE FLT' });
+    addO('filter_6',   2820, 1690,{ tag: 'FLT4', label: '6" INTAKE FLT' });
+
+    state.scenes.outer_ga = { wMm: outW, hMm: outH, items: oItems, wires: [] };
+
+    // --- 2. BUILD INNER GA (INTERNAL MOUNTING PLATE IN REAL MM) ---
+    const inW = 3200, inH = 2100;
+    const iItems = [];
+    const iWires = [];
+    const addI = (type, x, y, extra = {}) => {
+      const cat = COMP_CATALOG[type];
+      const item = { id: nextUid('ig'), type, x, y, w: extra.w || cat.w, h: extra.h || cat.h, tag: extra.tag || cat.tag, label: extra.label || cat.name, spec: extra.spec || cat.spec, color: extra.color || cat.color || '', rot: 0 };
+      iItems.push(item);
+      return item;
+    };
+
+    // Top Tubelights + Door Limit Switches across sections
+    addI('tubelight',  720,  310, { tag: '49H1', label: 'LED TUBELIGHT 15W' });
+    addI('tubelight', 2380,  310, { tag: '351H1',label: 'PLC TUBELIGHT 15W' });
+    addI('limit_sw',   540,  310, { tag: '49S1', label: 'DOOR LS' });
+    addI('limit_sw',  3120,  310, { tag: '351S1',label: 'DOOR LS' });
+
+    // Bay 1 (x: 0..600): Main Incomer MCCB, CTs, CBCT, EFR, SPD, X1 Incoming TB
+    const incMccb = addI('incomer_mccb', 230, 820, { tag: '46Q1', label: meta.incomerType, spec: `${state.make} 55kA` });
+    const ctB     = addI('ct_bank',      210, 680, { tag: '48T1-3', label: `3x CT ${meta.incomerAmps}/5A` });
+    addI('efr',   100, 420, { tag: '46K1', label: 'EFR RELAY' });
+    addI('spd',   220, 420, { tag: '350V1',label: 'SPD 40kA' });
+    addI('socket_16a', 340, 420, { tag: '351PS1', label: '16A U/S' });
+    const x1Tb = addI('tb_strip', 230, 1280, { w: 160, h: 110, tag: 'X1', label: 'X1 INCOMING', spec: '3Ø Main Supply TB' });
+    addI('pvc_duct', 40,  380, { w: 45, h: 1460, tag: 'D1', label: '40x80 DUCT' });
+    addI('pvc_duct', 515, 380, { w: 45, h: 1460, tag: 'D2', label: '40x80 DUCT' });
+
+    // Bay 2 & 3 (x: 600..2200): Graded Feeders — VFD (>15kW -> MCCB + Line Filter | <=15kW -> MCB + Line Filter) vs DOL/SD Starters + X2 Power TBs
+    const vfdFeeders = [];
+    const stdFeeders = [];
+    state.feeders.forEach(f => (detectFeederSymbol(f).kind === 'vfd' ? vfdFeeders : stdFeeders).push(f));
+
+    // Place Standard Feeders in Bay 2 (x: 640..1360)
+    addI('pvc_duct', 610, 380, { w: 55, h: 1460, tag: 'D3', label: '60x80 DUCT' });
+    stdFeeders.slice(0, 8).forEach((f, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const fx = 695 + col * 320;
+      const fy = 420 + row * 250;
+      const brkType = f.amps > 32 ? 'mccb_3p' : 'mpcb';
+      const q = addI(brkType, fx, fy, { tag: `${f.id}-Q1`, label: f.breaker, spec: `${f.rating}${f.unit}` });
+      const k = addI('contactor', fx + (brkType === 'mccb_3p' ? 120 : 65), fy, { tag: `${f.id}-K1`, label: `${f.id} ${f.type.slice(0,8)}`, spec: `${f.amps}A` });
+      iWires.push({ id: nextUid('w'), fromId: q.id, toId: k.id, x1: q.x + q.w, y1: q.y + q.h/2, x2: k.x, y2: k.y + k.h/2, preset: 'ac_r', label: `${q.tag}/${k.tag} (${getPowerWireSize(f.amps)})` });
+    });
+    addI('tb_strip', 700, 1540, { w: 580, h: 95, tag: 'X2', label: 'X2 POWER OUTGOING TBs', spec: `${stdFeeders.length * 4} Power TBs (6–16mm²)` });
+
+    // Place VFD Feeders in Bay 3 (x: 1400..2160) with Strict Rating Rule: >15kW = MCCB, <=15kW = MCB + Line Filter
+    addI('pvc_duct', 1380, 380, { w: 55, h: 1460, tag: 'D4', label: '60x80 DUCT' });
+    const vfdList = vfdFeeders.length ? vfdFeeders : [{ id: 'V1', name: 'Sample VFD', rating: 22, unit: 'kW', amps: 40 }, { id: 'V2', name: 'Aux VFD', rating: 7.5, unit: 'kW', amps: 15 }];
+    vfdList.slice(0, 4).forEach((f, idx) => {
+      const vx = 1465 + idx * 175;
+      const highRating = Number(f.rating) > 15 || Number(f.amps) > 32;
+      const vUnit = addI('vfd', vx, 410, { w: highRating ? 145 : 125, h: highRating ? 310 : 250, tag: `${f.id}-U1`, label: `${f.id} ${f.rating}kW VFD`, spec: highRating ? 'High Rating (>15kW)' : 'Std Rating (≤15kW)' });
+      // Auto MCCB vs MCB directly below VFD + EMI Line Filter
+      const prot = addI(highRating ? 'mccb_3p' : 'mcb_3p', vx + 10, 820, { tag: `${f.id}-${highRating ? 'Q1' : 'F1'}`, label: highRating ? `${nextBreaker(f.amps)}A MCCB` : `${nextBreaker(f.amps)}A MCB`, spec: highRating ? 'MCCB (>15kW)' : 'MCB (≤15kW)' });
+      const lf   = addI('line_filter', vx + 10, 1050, { tag: `${f.id}-LF`, label: 'LINE FILTER', spec: `${nextBreaker(f.amps)}A EMC` });
+      iWires.push({ id: nextUid('w'), fromId: prot.id, toId: lf.id, x1: prot.x + prot.w/2, y1: prot.y + prot.h, x2: lf.x + lf.w/2, y2: lf.y, preset: 'ac_b', label: `${prot.tag}/${lf.tag}` });
+      iWires.push({ id: nextUid('w'), fromId: lf.id, toId: vUnit.id, x1: lf.x + lf.w, y1: lf.y + 30, x2: vUnit.x + vUnit.w/2, y2: vUnit.y + vUnit.h, preset: 'ao_vfd', label: 'SHIELD' });
+    });
+    addI('tb_strip', 1470, 1540, { w: 620, h: 95, tag: 'X2-VFD', label: 'X2 VFD MOTOR & X5 E-STOP TBs', spec: 'Screened Motor Cable + X5' });
+
+    // Bay 4 (x: 2200..3180): PLC CPU, DI, DO, AI, AO Cards, Ethernet Hub, Dual SMPS, DBK (24V & 0V), Slim Relays, Scaled X6/X7/X3/X4 TBs
+    addI('pvc_duct', 2175, 380, { w: 55, h: 1460, tag: 'D5', label: '60x80 DUCT' });
+    const smps1 = addI('smps',    2265, 390, { tag: 'PS1',  label: 'SMPS 24V 20A' });
+    const smps2 = addI('smps',    2375, 390, { tag: 'PS2',  label: 'SMPS 24V 20A' });
+    const dbk24 = addI('dbk',     2505, 395, { tag: 'DBK+', label: 'DBK +24V B/B', spec: 'White (WH) 1.5mm²' });
+    const dbk0  = addI('dbk',     2640, 395, { tag: 'DBK-', label: 'DBK 0V B/B',   spec: 'Grey (GR) 1.5mm²' });
+    const eth   = addI('eth_hub', 2790, 390, { tag: 'SW1',  label: 'ETH HUB 8P' });
+    addI('socket_16a', 2890, 410, { tag: 'U/S', label: 'PLC 16A U/S' });
+
+    // PLC Rack Row (y: 620): CPU + DI + DO + AI + AO cards dynamically sized from I/O counts
+    let px = 2265;
+    const cpu = addI('plc_cpu', px, 620, { tag: 'A1', label: 'PLC CPU' }); px += 98;
+    const addCards = (type, count, prefix) => {
+      for (let i = 0; i < Math.min(4, Math.max(1, count)); i++) {
+        addI(type, px, 625, { tag: `${prefix}${i+1}`, label: `${prefix}${i+1}` });
+        px += 46;
+      }
+    };
+    addCards('plc_di', tb.diCards, 'DI');
+    addCards('plc_do', tb.doCards, 'DO');
+    addCards('plc_ai', tb.aiCards, 'AI');
+    addCards('plc_ao', tb.aoCards, 'AO');
+
+    // Slim Interface Relay Bank (Finder 24VDC for DO)
+    addI('relay_bank', 2265, 845, { w: 460, h: 80, tag: 'KA-DO', label: `SLIM RELAY BANK (${tb.do}x 24VDC)` });
+    addI('tb_strip',   2765, 845, { w: 320, h: 80, tag: 'X3/X4', label: 'X3 (230V) & X4 (24V) TB', spec: 'Control Power TBs' });
+
+    // Vertical Scaled Terminal Box Strips (X7.1 DI, X7.2 DO, X6.1 AI, X6.2 AO) — Exact 1DI=3TB, 1DO=2TB, 1AI=2TB, 1AO=2TB
+    const tbH = (cnt) => Math.min(680, Math.max(150, cnt * 6 + 60)); // 6mm per TB pitch!
+    const x71 = addI('tb_strip', 2270, 1020, { w: 72, h: tbH(tb.diTb), tag: 'X7.1', label: `DI:${tb.diTb}TB`, spec: `1DI=3TB • 500mA Fuse (VT)` });
+    const x72 = addI('tb_strip', 2435, 1020, { w: 72, h: tbH(tb.doTb), tag: 'X7.2', label: `DO:${tb.doTb}TB`, spec: `1DO=2TB • 1A Fuse (BU)` });
+    const x61 = addI('tb_strip', 2600, 1020, { w: 72, h: tbH(tb.aiTb), tag: 'X6.1', label: `AI:${tb.aiTb}TB`, spec: `1AI=2TB • 100mA Fuse (PK)` });
+    const x62 = addI('tb_strip', 2765, 1020, { w: 72, h: tbH(tb.aoTb), tag: 'X6.2', label: `AO:${tb.aoTb}TB`, spec: `1AO=2TB • 100mA Fuse (SH)` });
+    addI('pvc_duct', 2360, 1020, { w: 50, h: 660, tag: 'D6', label: '60x80' });
+    addI('pvc_duct', 2525, 1020, { w: 50, h: 660, tag: 'D7', label: '60x80' });
+    addI('pvc_duct', 2690, 1020, { w: 50, h: 660, tag: 'D8', label: '60x80' });
+
+    // Standard IS 694:2010 Color-Coded Internal Wires
+    iWires.push(
+      { id: nextUid('w'), fromId: smps1.id, toId: dbk24.id, x1: smps1.x + smps1.w, y1: smps1.y + 40, x2: dbk24.x, y2: dbk24.y + 25, preset: 'dc_24', label: '+24VDC (WH 1.5mm²)' },
+      { id: nextUid('w'), fromId: eth.id,   toId: cpu.id,   x1: eth.x, y1: eth.y + eth.h, x2: cpu.x + cpu.w/2, y2: cpu.y, preset: 'do', label: 'PROFINET / ETH' },
+      { id: nextUid('w'), fromId: cpu.id,   toId: x71.id,   x1: cpu.x + 120, y1: cpu.y + cpu.h, x2: x71.x + 36, y2: x71.y, preset: 'di', label: 'DI (VT 0.75mm²)' },
+      { id: nextUid('w'), fromId: cpu.id,   toId: x61.id,   x1: cpu.x + 250, y1: cpu.y + cpu.h, x2: x61.x + 36, y2: x61.y, preset: 'ai', label: 'AI (PK 0.5mm²)' },
+      { id: nextUid('w'), fromId: x1Tb.id,  toId: incMccb.id, x1: x1Tb.x + 80, y1: x1Tb.y, x2: incMccb.x + 70, y2: incMccb.y + incMccb.h, preset: 'ac_r', label: '415V 3Ø INCOMER' },
+      { id: nextUid('w'), fromId: incMccb.id, toId: ctB.id, x1: incMccb.x + 70, y1: incMccb.y, x2: ctB.x + 90, y2: ctB.y + ctB.h, preset: 'ac_y', label: 'RYB BUS' }
+    );
+
+    // Bottom PE Earth Busbar across entire mounting plate
+    addI('earth_bar', 160,  1915, { w: 1200, h: 28, tag: 'PE-1', label: 'PE EARTH BUSBAR (25x6mm Cu)' });
+    addI('earth_bar', 1680, 1915, { w: 1380, h: 28, tag: 'PE-2', label: 'PE EARTH BUSBAR (PLC/VFD)' });
+
+    state.scenes.inner_ga = { wMm: inW, hMm: inH, items: iItems, wires: iWires };
+
+    // --- 3. BUILD INTERACTIVE SLD SCENE (MOVABLE + WIRABLE BLOCKS) ---
+    const sCount = state.feeders.length;
+    const sW = Math.max(2900, 620 + sCount * 380);
+    const sH = 1750;
+    const sItems = [];
+    const sWires = [];
+    const addS = (type, x, y, extra = {}) => {
+      const item = { id: nextUid('sl'), type, x, y, w: extra.w || 220, h: extra.h || 180, tag: extra.tag || 'F', label: extra.label || '', spec: extra.spec || '', color: extra.color || '', rot: 0, meta: extra.meta || null };
+      sItems.push(item);
+      return item;
+    };
+
+    const incX = Math.round(sW / 2) - 110;
+    const sInc = addS('sld_incomer', incX, 170, { w: 220, h: 310, tag: '46Q1', label: meta.incomerType, spec: `CT ${meta.incomerAmps}/5A • MFM • SPD • CBCT` });
+    const sBus = addS('sld_busbar',  140,  580, { w: sW - 280, h: 40, tag: 'BUS', label: `MAIN BUSBAR: ${meta.busbarSpec}`, spec: '415V 3Ø 50Hz' });
+    sWires.push({ id: nextUid('sw'), fromId: sInc.id, toId: sBus.id, x1: sInc.x + 110, y1: sInc.y + 310, x2: sInc.x + 110, y2: sBus.y, preset: 'ac_r', label: meta.incomerType });
+
+    state.feeders.forEach((f, idx) => {
+      const fx = 220 + idx * 370;
+      const sym = detectFeederSymbol(f).kind;
+      const isHighVfd = sym === 'vfd' && (Number(f.rating) > 15 || Number(f.amps) > 32);
+      const protTxt = sym === 'vfd' ? (isHighVfd ? `${nextBreaker(f.amps)}A MCCB` : `${nextBreaker(f.amps)}A MCB`) : f.breaker;
+      const node = addS('sld_feeder', fx, 730, {
+        w: 280, h: 680,
+        tag: f.id,
+        label: f.name,
+        spec: `${f.rating} ${f.unit} (${f.amps}A) • ${protTxt}`,
+        meta: { ...f, sym, protTxt, wire: getPowerWireSize(f.amps) }
+      });
+      sWires.push({ id: nextUid('sw'), fromId: sBus.id, toId: node.id, x1: node.x + 140, y1: sBus.y + 40, x2: node.x + 140, y2: node.y, preset: sym === 'vfd' ? 'ac_b' : 'ac_r', label: protTxt });
+    });
+
+    state.scenes.sld = { wMm: sW, hMm: sH, items: sItems, wires: sWires };
   }
 
-  function buildTitleBlock(W, H, C, meta, drgSuffix) {
+  // =========================================================================
+  // RENDER INDIVIDUAL IEC / INTERNATIONAL STANDARD COMPONENT SYMBOLS (MM -> PX)
+  // =========================================================================
+  function renderItemSvg(it, C) {
+    const x = it.x * MM, y = it.y * MM, w = it.w * MM, h = it.h * MM;
+    const cx = x + w / 2, cy = y + h / 2;
+    const isSel = state.selectedId === it.id && state.selectedKind === 'item';
+    let body = '';
+
+    switch (it.type) {
+      case 'fan_filter':
+      case 'filter_6':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C.boxFill}" stroke="${C.border}" stroke-width="1.5"/>
+          <rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" fill="none" stroke="${C.muted}" stroke-dasharray="3,2"/>
+          ${Array.from({length:6},(_,i)=>`<line x1="${x+8}" y1="${y+10+i*((h-20)/5)}" x2="${x+w-8}" y2="${y+10+i*((h-20)/5)}" stroke="${C.muted}" stroke-width="1.3"/>`).join('')}
+          ${it.type==='fan_filter'?`<circle cx="${cx}" cy="${cy}" r="${Math.min(w,h)*0.27}" fill="${C.bg}" stroke="${C.accent}" stroke-width="1.5"/><path d="M ${cx} ${cy-10} L ${cx} ${cy+10} M ${cx-10} ${cy} L ${cx+10} ${cy}" stroke="${C.accent}" stroke-width="2"/>`:''}
+          <text x="${cx}" y="${y+h+9}" fill="${C.ink}" font-size="7.5" font-weight="700" text-anchor="middle">${escXml(it.label)} (${it.w}×${it.h})</text>
+        `;
+        break;
+      case 'mfm':
+      case 'meter_a':
+      case 'meter_v':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#0f172a" stroke="${C.border}" stroke-width="1.5"/>
+          <rect x="${x+4}" y="${y+5}" width="${w-8}" height="${h*0.48}" fill="#020617" stroke="#38bdf8" stroke-width="0.8"/>
+          <text x="${cx}" y="${y+h*0.37}" fill="#38bdf8" font-size="9" font-weight="800" text-anchor="middle">${it.type==='mfm'?'MFM':(it.type==='meter_a'?'000A':'415V')}</text>
+          <text x="${cx}" y="${y+h-5}" fill="#e2e8f0" font-size="6.8" font-weight="700" text-anchor="middle">${escXml(it.tag)} 96²</text>
+        `;
+        break;
+      case 'sel_ass':
+      case 'sel_vss':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${C.boxFill}" stroke="${C.border}" stroke-width="1.3"/>
+          <circle cx="${cx}" cy="${cy}" r="${w*0.34}" fill="#1e293b" stroke="${C.border}"/>
+          <line x1="${cx-4}" y1="${cy-4}" x2="${cx+4}" y2="${cy+4}" stroke="#f8fafc" stroke-width="2"/>
+          <text x="${cx}" y="${y+h+8}" fill="${C.ink}" font-size="7" font-weight="700" text-anchor="middle">${escXml(it.tag)}</text>
+        `;
+        break;
+      case 'ind_22':
+      case 'pb_22':
+      case 'am_sw':
+      case 'key_sw':
+      case 'em_stop': {
+        const r = Math.min(w, h) / 2;
+        const fill = it.type === 'em_stop' ? '#dc2626' : (it.type === 'pb_22' ? '#16a34a' : (it.color || '#334155'));
+        body = `
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${C.border}" stroke-width="1.4"/>
+          <circle cx="${cx}" cy="${cy}" r="${r*0.62}" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-dasharray="2,2"/>
+          ${it.type==='key_sw'?`<rect x="${cx-2}" y="${cy-4}" width="4" height="8" fill="#fff"/>`:''}
+          ${it.type==='am_sw'?`<line x1="${cx-5}" y1="${cy-2}" x2="${cx+5}" y2="${cy+2}" stroke="#fff" stroke-width="2"/>`:''}
+          ${it.type==='em_stop'?`<text x="${cx}" y="${cy+2.5}" fill="#fff" font-size="6" font-weight="900" text-anchor="middle">EM</text>`:''}
+          <text x="${cx}" y="${y+h+8}" fill="${C.ink}" font-size="6.8" font-weight="700" text-anchor="middle">${escXml(it.label)} Ø22.5</text>
+        `;
+        break;
+      }
+      case 'hooter':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#1e293b" stroke="${C.border}" stroke-width="1.4"/>
+          <circle cx="${cx}" cy="${cy}" r="${w*0.36}" fill="#334155" stroke="${C.red}" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy+3}" fill="#f8fafc" font-size="7.5" font-weight="800" text-anchor="middle">HOOT</text>
+        `;
+        break;
+      case 'hmi':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#1e293b" stroke="${C.border}" stroke-width="1.6"/>
+          <rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-16}" fill="#0c4a6e" stroke="#38bdf8"/>
+          <text x="${cx}" y="${cy}" fill="#e0f2fe" font-size="8.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+          <text x="${cx}" y="${y+h-3}" fill="#94a3b8" font-size="6.5" text-anchor="middle">${it.w}×${it.h}mm</text>
+        `;
+        break;
+      case 'mccb_handle':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#facc15" stroke="${C.border}" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${cy}" r="${w*0.35}" fill="#1e293b"/>
+          <line x1="${cx}" y1="${y+5}" x2="${cx}" y2="${y+h-5}" stroke="#dc2626" stroke-width="4.5"/>
+          <text x="${cx}" y="${y+h+9}" fill="${C.ink}" font-size="7.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'nameplate':
+      case 'pocket':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${it.type==='nameplate'?'#0f172a':C.boxFill}" stroke="${C.border}" stroke-width="1.4"/>
+          <text x="${cx}" y="${cy+3}" fill="${it.type==='nameplate'?'#ffffff':C.ink}" font-size="8.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'incomer_mccb':
+      case 'mccb_3p':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#1e293b" stroke="${C.accent}" stroke-width="1.6"/>
+          <rect x="${x+w*0.32}" y="${cy-8}" width="${w*0.36}" height="16" fill="#dc2626" rx="2"/>
+          <text x="${cx}" y="${y+13}" fill="#38bdf8" font-size="7.5" font-weight="800" text-anchor="middle">${escXml(it.tag)}</text>
+          <text x="${cx}" y="${y+h-5}" fill="#f8fafc" font-size="7" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,14))}</text>
+        `;
+        break;
+      case 'mcb_3p':
+      case 'mpcb':
+      case 'spd':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${it.type==='spd'?'#7f1d1d':'#334155'}" stroke="${C.border}" stroke-width="1.3"/>
+          <rect x="${x+3}" y="${cy-4}" width="${w-6}" height="8" fill="${it.type==='mcb_3p'?'#38bdf8':'#facc15'}"/>
+          <text x="${cx}" y="${y+10}" fill="#fff" font-size="6.5" font-weight="800" text-anchor="middle">${escXml(it.tag)}</text>
+          <text x="${cx}" y="${y+h+8}" fill="${C.ink}" font-size="6.8" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,12))}</text>
+        `;
+        break;
+      case 'vfd':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#0f172a" stroke="${C.accent}" stroke-width="1.8"/>
+          <rect x="${x+6}" y="${y+8}" width="${w-12}" height="${h*0.32}" fill="#1e293b" stroke="#38bdf8" stroke-width="0.9"/>
+          <text x="${cx}" y="${y+h*0.28}" fill="#38bdf8" font-size="8.5" font-weight="800" text-anchor="middle">VFD</text>
+          <text x="${cx}" y="${cy+12}" fill="#f8fafc" font-size="7.5" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,15))}</text>
+          <text x="${cx}" y="${y+h-7}" fill="#94a3b8" font-size="6.5" text-anchor="middle">${it.w}×${it.h}mm</text>
+        `;
+        break;
+      case 'line_filter':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#475569" stroke="${C.border}" stroke-width="1.3"/>
+          <text x="${cx}" y="${cy+2}" fill="#fff" font-size="7" font-weight="800" text-anchor="middle" transform="rotate(-90,${cx},${cy})">LINE FILTER</text>
+        `;
+        break;
+      case 'plc_cpu':
+      case 'plc_di':
+      case 'plc_do':
+      case 'plc_ai':
+      case 'plc_ao':
+      case 'eth_hub': {
+        const clr = { plc_cpu:'#0369a1', plc_di:'#7c3aed', plc_do:'#1d4ed8', plc_ai:'#be185d', plc_ao:'#b45309', eth_hub:'#0f766e' }[it.type];
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#1e293b" stroke="${clr}" stroke-width="1.6"/>
+          <rect x="${x}" y="${y}" width="${w}" height="12" fill="${clr}"/>
+          <text x="${cx}" y="${y+9}" fill="#ffffff" font-size="7" font-weight="800" text-anchor="middle">${escXml(it.tag)}</text>
+          <text x="${cx}" y="${cy+8}" fill="#e2e8f0" font-size="6.8" font-weight="700" text-anchor="middle" ${w<24?`transform="rotate(-90,${cx},${cy+6})"`:''}>${escXml(it.label.slice(0,10))}</text>
+        `;
+        break;
+      }
+      case 'smps':
+      case 'dbk':
+      case 'efr':
+      case 'contactor':
+      case 'socket_16a':
+      case 'limit_sw':
+      case 'ct_bank':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.4"/>
+          <text x="${cx}" y="${cy-2}" fill="${C.accent}" font-size="7.2" font-weight="800" text-anchor="middle">${escXml(it.tag)}</text>
+          <text x="${cx}" y="${cy+8}" fill="${C.ink}" font-size="6.8" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,14))}</text>
+        `;
+        break;
+      case 'relay_bank':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#0f172a" stroke="${C.accent}" stroke-width="1.4"/>
+          ${Array.from({length:14},(_,i)=>`<line x1="${x+6+i*((w-12)/14)}" y1="${y+4}" x2="${x+6+i*((w-12)/14)}" y2="${y+h-4}" stroke="#38bdf8" stroke-width="0.9"/>`).join('')}
+          <rect x="${cx-68}" y="${cy-8}" width="136" height="16" rx="2" fill="#0f172a" opacity="0.9"/>
+          <text x="${cx}" y="${cy+3}" fill="#f8fafc" font-size="7.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'tb_strip':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#1e293b" stroke="${C.yel}" stroke-width="1.5"/>
+          ${(h > w)
+            ? Array.from({length:Math.min(28,Math.floor(h/7))},(_,i)=>`<line x1="${x+3}" y1="${y+6+i*7}" x2="${x+w-3}" y2="${y+6+i*7}" stroke="#94a3b8" stroke-width="0.8"/>`).join('')
+            : Array.from({length:Math.min(34,Math.floor(w/7))},(_,i)=>`<line x1="${x+6+i*7}" y1="${y+3}" x2="${x+6+i*7}" y2="${y+h-3}" stroke="#94a3b8" stroke-width="0.8"/>`).join('')}
+          <rect x="${cx-Math.min(w/2-2,55)}" y="${cy-11}" width="${Math.min(w-4,110)}" height="22" rx="2" fill="#0f172a" opacity="0.92"/>
+          <text x="${cx}" y="${cy-1}" fill="#facc15" font-size="7.2" font-weight="800" text-anchor="middle">${escXml(it.tag)}</text>
+          <text x="${cx}" y="${cy+8}" fill="#e2e8f0" font-size="6.4" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,16))}</text>
+        `;
+        break;
+      case 'tubelight':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy+3}" fill="#713f12" font-size="7.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'pvc_duct':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.duct}" opacity="0.55" stroke="${C.muted}" stroke-dasharray="4,2"/>
+          <text x="${cx}" y="${cy}" fill="${C.ink}" font-size="6.8" font-weight="700" text-anchor="middle" ${h>w?`transform="rotate(-90,${cx},${cy})"`:''}>${escXml(it.label)}</text>
+        `;
+        break;
+      case 'earth_bar':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#b45309" stroke="${C.grn}" stroke-width="1.5"/>
+          <text x="${cx}" y="${cy+3}" fill="#ffffff" font-size="7.5" font-weight="800" text-anchor="middle">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'sld_busbar':
+        body = `
+          <line x1="${x}" y1="${cy-5}" x2="${x+w}" y2="${cy-5}" stroke="${C.red}" stroke-width="3.2"/>
+          <line x1="${x}" y1="${cy}"   x2="${x+w}" y2="${cy}"   stroke="${C.yel}" stroke-width="3.2"/>
+          <line x1="${x}" y1="${cy+5}" x2="${x+w}" y2="${cy+5}" stroke="${C.blu}" stroke-width="3.2"/>
+          <rect x="${x+10}" y="${cy-26}" width="290" height="17" rx="3" fill="${C.boxFill}" stroke="${C.border}"/>
+          <text x="${x+18}" y="${cy-14}" fill="${C.ink}" font-size="8.5" font-weight="800">${escXml(it.label)}</text>
+        `;
+        break;
+      case 'sld_incomer':
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.4" stroke-dasharray="4,3"/>
+          <line x1="${cx}" y1="${y}" x2="${cx}" y2="${y+35}" stroke="${C.ink}" stroke-width="2.2"/>
+          <line x1="${cx-6}" y1="${y+35}" x2="${cx+6}" y2="${y+47}" stroke="${C.ink}" stroke-width="2.2"/>
+          <line x1="${cx+6}" y1="${y+35}" x2="${cx-6}" y2="${y+47}" stroke="${C.ink}" stroke-width="2.2"/>
+          <line x1="${cx}" y1="${y+47}" x2="${cx-12}" y2="${y+70}" stroke="${C.ink}" stroke-width="2.2"/>
+          <line x1="${cx}" y1="${y+72}" x2="${cx}" y2="${y+h}" stroke="${C.ink}" stroke-width="2.2"/>
+          <circle cx="${cx}" cy="${y+94}" r="7" fill="none" stroke="${C.accent}" stroke-width="1.5"/>
+          <text x="${cx}" y="${y+16}" fill="${C.accent}" font-size="8.5" font-weight="800" text-anchor="middle">${escXml(it.tag)}: ${escXml(it.label)}</text>
+          <text x="${cx}" y="${y+h-8}" fill="${C.muted}" font-size="7.2" text-anchor="middle">${escXml(it.spec)}</text>
+        `;
+        break;
+      case 'sld_feeder': {
+        const m = it.meta || { sym: 'motor', protTxt: 'MCCB', rating: 15, unit: 'kW', amps: 26, wire: '6 mm² Cu' };
+        let symDraw = '';
+        if (m.sym === 'vfd') {
+          symDraw = `<rect x="${cx-24}" y="${y+90}" width="48" height="44" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.8"/><text x="${cx}" y="${y+115}" fill="${C.accent}" font-size="9" font-weight="800" text-anchor="middle">VFD</text><line x1="${cx}" y1="${y+134}" x2="${cx}" y2="${y+164}" stroke="${C.ink}" stroke-width="1.6"/><circle cx="${cx}" cy="${y+182}" r="18" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8"/><text x="${cx}" y="${y+186}" fill="${C.ink}" font-size="10" font-weight="800" text-anchor="middle">M3~</text>`;
+        } else if (m.sym === 'apfc') {
+          symDraw = `<path d="M ${cx} ${y+95} c 10,0 10,10 0,10 c 10,0 10,10 0,10" fill="none" stroke="${C.accent}" stroke-width="1.8"/><line x1="${cx}" y1="${y+115}" x2="${cx}" y2="${y+145}" stroke="${C.ink}" stroke-width="1.6"/><line x1="${cx-16}" y1="${y+145}" x2="${cx+16}" y2="${y+145}" stroke="${C.ink}" stroke-width="2.5"/><line x1="${cx-16}" y1="${y+154}" x2="${cx+16}" y2="${y+154}" stroke="${C.ink}" stroke-width="2.5"/>`;
+        } else if (m.sym === 'heater') {
+          symDraw = `<rect x="${cx-18}" y="${y+115}" width="36" height="58" fill="${C.boxFill}" stroke="${C.red}" stroke-width="1.8"/><polyline points="${cx-11},${y+124} ${cx+11},${y+134} ${cx-11},${y+144} ${cx+11},${y+154} ${cx-11},${y+164}" fill="none" stroke="${C.red}" stroke-width="1.8"/>`;
+        } else if (m.sym === 'lighting') {
+          symDraw = `<circle cx="${cx}" cy="${y+155}" r="18" fill="${C.boxFill}" stroke="${C.yel}" stroke-width="2"/><line x1="${cx-12}" y1="${y+143}" x2="${cx+12}" y2="${y+167}" stroke="${C.yel}" stroke-width="2"/><line x1="${cx+12}" y1="${y+143}" x2="${cx-12}" y2="${y+167}" stroke="${C.yel}" stroke-width="2"/>`;
+        } else {
+          symDraw = `<rect x="${cx-14}" y="${y+88}" width="28" height="20" fill="${C.boxFill}" stroke="${C.ink}"/><text x="${cx}" y="${y+101}" fill="${C.ink}" font-size="8" font-weight="700" text-anchor="middle">K</text><line x1="${cx}" y1="${y+108}" x2="${cx}" y2="${y+164}" stroke="${C.ink}" stroke-width="1.6"/><circle cx="${cx}" cy="${y+182}" r="18" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8"/><text x="${cx}" y="${y+186}" fill="${C.ink}" font-size="10" font-weight="800" text-anchor="middle">M3~</text>`;
+        }
+        body = `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="transparent" stroke="${isSel?C.accent:'transparent'}" stroke-dasharray="3,2"/>
+          <line x1="${cx}" y1="${y}" x2="${cx}" y2="${y+32}" stroke="${C.ink}" stroke-width="1.8"/>
+          <line x1="${cx-5}" y1="${y+32}" x2="${cx+5}" y2="${y+42}" stroke="${C.ink}" stroke-width="1.8"/>
+          <line x1="${cx+5}" y1="${y+32}" x2="${cx-5}" y2="${y+42}" stroke="${C.ink}" stroke-width="1.8"/>
+          <line x1="${cx}" y1="${y+42}" x2="${cx-9}" y2="${y+62}" stroke="${C.ink}" stroke-width="1.8"/>
+          <line x1="${cx}" y1="${y+64}" x2="${cx}" y2="${y+90}" stroke="${C.ink}" stroke-width="1.6"/>
+          <text x="${cx+10}" y="${y+54}" fill="${C.accent}" font-size="8.2" font-weight="800">${escXml(m.protTxt)}</text>
+          ${symDraw}
+          <rect x="${x+4}" y="${y+208}" width="${w-8}" height="60" rx="3" fill="${C.boxFill}" stroke="${C.muted}" stroke-width="0.9"/>
+          <text x="${cx}" y="${y+222}" fill="${C.accent}" font-size="8.5" font-weight="800" text-anchor="middle">${escXml(it.tag)} • ${m.rating}${m.unit} (${m.amps}A)</text>
+          <text x="${cx}" y="${y+235}" fill="${C.ink}" font-size="8" font-weight="700" text-anchor="middle">${escXml(it.label.slice(0,18))}</text>
+          <text x="${cx}" y="${y+248}" fill="${C.grn}" font-size="7.5" font-weight="700" text-anchor="middle">Wire: ${escXml(m.wire)}</text>
+          <text x="${cx}" y="${y+260}" fill="${C.muted}" font-size="7" text-anchor="middle">${escXml(m.protTxt)}</text>
+        `;
+        break;
+      }
+      default:
+        body = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.boxFill}" stroke="${C.border}"/><text x="${cx}" y="${cy}" fill="${C.ink}" font-size="8" text-anchor="middle">${escXml(it.label)}</text>`;
+    }
+
+    // Interactive Selection Box + Resize Handle + Wire Connection Ports
+    const selBox = isSel ? `
+      <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <rect class="aa-resize-handle" data-resize="${it.id}" x="${x+w-4}" y="${y+h-4}" width="10" height="10" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/>
+    ` : '';
+
+    const ports = (state.wireMode || isSel) ? `
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x + it.w/2}" data-py="${it.y}"        cx="${cx}"  cy="${y}"   r="4.2" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x + it.w/2}" data-py="${it.y + it.h}" cx="${cx}"  cy="${y+h}" r="4.2" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x}"          data-py="${it.y + it.h/2}" cx="${x}" cy="${cy}"  r="4.2" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x + it.w}"   data-py="${it.y + it.h/2}" cx="${x+w}" cy="${cy}" r="4.2" fill="#38bdf8" stroke="#0f172a"/>
+    ` : '';
+
+    const tf = it.rot ? `transform="rotate(${it.rot},${cx},${cy})"` : '';
+    return `<g class="aa-cad-item" data-id="${it.id}" ${tf}>${body}${selBox}${ports}</g>`;
+  }
+
+  function renderWireSvg(wObj) {
+    const p = WIRE_PRESETS[wObj.preset] || WIRE_PRESETS.ac_ctrl;
+    const x1 = wObj.x1 * MM, y1 = wObj.y1 * MM, x2 = wObj.x2 * MM, y2 = wObj.y2 * MM;
+    const midY = (y1 + y2) / 2;
+    const isSel = state.selectedId === wObj.id && state.selectedKind === 'wire';
+    const d = `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
     return `
-      <g transform="translate(${W - 430}, ${H - 102})">
-        <rect x="0" y="0" width="404" height="76" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1.5"/>
-        <line x1="0" y1="26" x2="404" y2="26" stroke="${C.border}" stroke-width="1"/>
-        <line x1="0" y1="52" x2="404" y2="52" stroke="${C.border}" stroke-width="1"/>
-        <line x1="255" y1="26" x2="255" y2="76" stroke="${C.border}" stroke-width="1"/>
-        <text x="10" y="17" fill="${C.accent}" font-size="12" font-weight="900">ARYAVARTA AUTOMATION • CHIKHALI, PUNE</text>
-        <text x="394" y="17" fill="${C.grn}" font-size="9" font-weight="800" text-anchor="end">ISO 9001:2015</text>
-        <text x="10" y="42" fill="${C.ink}" font-size="9.5" font-weight="700">CLIENT: ${escXml(state.company.slice(0, 26))}</text>
-        <text x="263" y="42" fill="${C.ink}" font-size="8.8" font-weight="700">DRG: ${meta.drgNo}-${drgSuffix}</text>
-        <text x="10" y="67" fill="${C.muted}" font-size="8.5">www.aryavartaautomation.in | +91 9766037466</text>
-        <text x="263" y="67" fill="${C.muted}" font-size="8.5">REV: 00 | ${meta.totalWidthMm}x${meta.heightMm}x${meta.depthMm}</text>
+      <g class="aa-wire-group" data-wire="${wObj.id}">
+        <path class="aa-wire-path" data-wire="${wObj.id}" d="${d}" fill="none" stroke="${p.color}" stroke-width="${isSel?3.8:2.1}" stroke-dasharray="${p.dash}"/>
+        <circle cx="${x1}" cy="${y1}" r="2.6" fill="${p.color}"/>
+        <circle cx="${x2}" cy="${y2}" r="2.6" fill="${p.color}"/>
+        ${wObj.label ? `<text x="${(x1+x2)/2}" y="${midY-4}" fill="${p.color}" font-size="7.2" font-weight="800" text-anchor="middle">${escXml(wObj.label)}</text>` : ''}
       </g>
     `;
   }
 
-  // =========================================================================
-  // VIEW 1: MASTERPIECE LIVE IEC SLD (DYNAMIC SYMBOL PER FEEDER NAME)
-  // =========================================================================
-  function buildSldSVG(hideWatermark = false) {
-    const C = getPalette();
-    const meta = getElectricalTotals();
-    const feederSpacing = 152, leftMargin = 220, rightMargin = 80;
-    const W = Math.max(1140, leftMargin + meta.count * feederSpacing + rightMargin);
-    const H = 685, busY = 250;
-    const startX = leftMargin + 60, endX = startX + (meta.count - 1) * feederSpacing;
-    const incomerX = Math.max(185, Math.min(startX + 120, Math.round((startX + endX) / 2)));
-
-    let grid = '';
-    for (let gx = 40; gx < W - 20; gx += 40) grid += `<line x1="${gx}" y1="20" x2="${gx}" y2="${H-20}" stroke="${C.grid}" stroke-width="1"/>`;
-    for (let gy = 40; gy < H - 20; gy += 40) grid += `<line x1="20" y1="${gy}" x2="${W-20}" y2="${gy}" stroke="${C.grid}" stroke-width="1"/>`;
-
-    let feedersSvg = '';
-    state.feeders.forEach((f, idx) => {
-      const x = startX + idx * feederSpacing;
-      const sym = detectFeederSymbol(f).kind;
-      const isSpare = sym === 'spare';
-      const dash = isSpare ? 'stroke-dasharray="5,4"' : '';
-
-      // Common busbar tap + breaker IEC symbol
-      let s = `
-        <circle cx="${x}" cy="${busY}" r="3.5" fill="${C.ink}"/>
-        <line x1="${x}" y1="${busY}" x2="${x}" y2="${busY + 42}" stroke="${C.ink}" stroke-width="1.8" ${dash}/>
-        <line x1="${x - 5}" y1="${busY + 42}" x2="${x + 5}" y2="${busY + 52}" stroke="${C.ink}" stroke-width="1.8"/>
-        <line x1="${x + 5}" y1="${busY + 42}" x2="${x - 5}" y2="${busY + 52}" stroke="${C.ink}" stroke-width="1.8"/>
-        <line x1="${x}" y1="${busY + 52}" x2="${x - 10}" y2="${busY + 72}" stroke="${C.ink}" stroke-width="1.8"/>
-        <circle cx="${x}" cy="${busY + 74}" r="2.2" fill="${C.ink}"/>
-        <text x="${x + 11}" y="${busY + 62}" fill="${C.accent}" font-size="9" font-weight="700">${escXml(f.breaker)}</text>
-      `;
-
-      if (sym === 'apfc') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 104}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 12}" y="${busY + 104}" width="24" height="18" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.4"/>
-          <text x="${x}" y="${busY + 116}" fill="${C.ink}" font-size="8.5" text-anchor="middle" font-weight="700">KM${idx+1}</text>
-          <line x1="${x}" y1="${busY + 122}" x2="${x}" y2="${busY + 140}" stroke="${C.ink}" stroke-width="1.6"/>
-          <path d="M ${x} ${busY+140} c 10,0 10,10 0,10 c 10,0 10,10 0,10 c 10,0 10,10 0,10" fill="none" stroke="${C.accent}" stroke-width="1.8"/>
-          <text x="${x + 14}" y="${busY + 158}" fill="${C.muted}" font-size="8">7% DR</text>
-          <line x1="${x}" y1="${busY + 170}" x2="${x}" y2="${busY + 194}" stroke="${C.ink}" stroke-width="1.6"/>
-          <line x1="${x - 16}" y1="${busY + 194}" x2="${x + 16}" y2="${busY + 194}" stroke="${C.ink}" stroke-width="2.6"/>
-          <line x1="${x - 16}" y1="${busY + 203}" x2="${x + 16}" y2="${busY + 203}" stroke="${C.ink}" stroke-width="2.6"/>
-          <line x1="${x}" y1="${busY + 203}" x2="${x}" y2="${busY + 225}" stroke="${C.ink}" stroke-width="1.6"/>
-        `;
-      } else if (sym === 'vfd') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 106}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 24}" y="${busY + 106}" width="48" height="44" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.9"/>
-          <line x1="${x - 24}" y1="${busY + 150}" x2="${x + 24}" y2="${busY + 106}" stroke="${C.muted}" stroke-width="1"/>
-          <text x="${x - 11}" y="${busY + 123}" fill="${C.ink}" font-size="9.5" font-weight="800" text-anchor="middle">~</text>
-          <text x="${x + 11}" y="${busY + 144}" fill="${C.accent}" font-size="8.5" font-weight="800" text-anchor="middle">VFD</text>
-          <line x1="${x + 24}" y1="${busY + 128}" x2="${x + 48}" y2="${busY + 128}" stroke="${C.grn}" stroke-width="1.2" stroke-dasharray="3,2"/>
-          <text x="${x + 26}" y="${busY + 123}" fill="${C.grn}" font-size="7.2">RS485</text>
-          <line x1="${x}" y1="${busY + 150}" x2="${x}" y2="${busY + 188}" stroke="${C.ink}" stroke-width="1.6"/>
-          <circle cx="${x}" cy="${busY + 208}" r="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8"/>
-          <text x="${x}" y="${busY + 206}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">M</text>
-          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8.5" text-anchor="middle">3~</text>
-        `;
-      } else if (sym === 'soft') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 106}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 22}" y="${busY + 106}" width="44" height="40" rx="4" fill="${C.boxFill}" stroke="${C.yel}" stroke-width="1.8"/>
-          <polygon points="${x-12},${busY+120} ${x+4},${busY+114} ${x+4},${busY+126}" fill="${C.yel}"/>
-          <polygon points="${x+12},${busY+134} ${x-4},${busY+128} ${x-4},${busY+140}" fill="${C.yel}"/>
-          <text x="${x + 27}" y="${busY + 130}" fill="${C.yel}" font-size="8" font-weight="700">SS</text>
-          <line x1="${x}" y1="${busY + 146}" x2="${x}" y2="${busY + 188}" stroke="${C.ink}" stroke-width="1.6"/>
-          <circle cx="${x}" cy="${busY + 208}" r="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8"/>
-          <text x="${x}" y="${busY + 206}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">M</text>
-          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8.5" text-anchor="middle">3~</text>
-        `;
-      } else if (sym === 'heater') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 108}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 14}" y="${busY + 108}" width="28" height="20" fill="${C.boxFill}" stroke="${C.red}" stroke-width="1.5"/>
-          <text x="${x}" y="${busY + 121}" fill="${C.red}" font-size="8" font-weight="800" text-anchor="middle">SSR</text>
-          <line x1="${x}" y1="${busY + 128}" x2="${x}" y2="${busY + 162}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 18}" y="${busY + 162}" width="36" height="58" fill="${C.boxFill}" stroke="${C.red}" stroke-width="2"/>
-          <polyline points="${x-12},${busY+172} ${x+12},${busY+180} ${x-12},${busY+190} ${x+12},${busY+200} ${x-12},${busY+210}" fill="none" stroke="${C.red}" stroke-width="2"/>
-          <text x="${x + 23}" y="${busY + 194}" fill="${C.red}" font-size="8" font-weight="700">HTR</text>
-        `;
-      } else if (sym === 'lighting') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 120}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 16}" y="${busY + 120}" width="32" height="22" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.5"/>
-          <text x="${x}" y="${busY + 134}" fill="${C.accent}" font-size="8" font-weight="700" text-anchor="middle">RCCB</text>
-          <line x1="${x}" y1="${busY + 142}" x2="${x}" y2="${busY + 186}" stroke="${C.ink}" stroke-width="1.6"/>
-          <circle cx="${x}" cy="${busY + 206}" r="20" fill="${C.boxFill}" stroke="${C.yel}" stroke-width="2"/>
-          <line x1="${x - 14}" y1="${busY + 192}" x2="${x + 14}" y2="${busY + 220}" stroke="${C.yel}" stroke-width="2"/>
-          <line x1="${x + 14}" y1="${busY + 192}" x2="${x - 14}" y2="${busY + 220}" stroke="${C.yel}" stroke-width="2"/>
-        `;
-      } else if (sym === 'plc') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 112}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 32}" y="${busY + 112}" width="64" height="68" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.7"/>
-          <text x="${x}" y="${busY + 138}" fill="${C.accent}" font-size="9" font-weight="800" text-anchor="middle">PLC / IO</text>
-          <text x="${x}" y="${busY + 154}" fill="${C.ink}" font-size="8" text-anchor="middle">24V DC</text>
-          <line x1="${x}" y1="${busY + 180}" x2="${x}" y2="${busY + 208}" stroke="${C.grn}" stroke-width="1.4" stroke-dasharray="3,2"/>
-          <rect x="${x - 18}" y="${busY + 208}" width="36" height="16" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.2"/>
-          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8" text-anchor="middle">TB-${idx+1}</text>
-        `;
-      } else if (sym === 'pcc' || sym === 'spare') {
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 195}" stroke="${C.ink}" stroke-width="1.8" ${dash}/>
-          ${sym === 'pcc' ? `
-            <circle cx="${x}" cy="${busY + 115}" r="6" fill="none" stroke="${C.accent}" stroke-width="1.4"/>
-            <line x1="${x + 6}" y1="${busY + 115}" x2="${x + 22}" y2="${busY + 115}" stroke="${C.accent}" stroke-width="1.2"/>
-            <circle cx="${x + 31}" cy="${busY + 115}" r="9" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.3"/>
-            <text x="${x + 31}" y="${busY + 118}" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">A</text>
-          ` : `<rect x="${x-28}" y="${busY+132}" width="56" height="22" fill="${C.boxFill}" stroke="${C.muted}" stroke-dasharray="4,2"/><text x="${x}" y="${busY+146}" fill="${C.muted}" font-size="8.5" font-weight="700" text-anchor="middle">SPARE</text>`}
-          <polygon points="${x},${busY+214} ${x-6},${busY+196} ${x+6},${busY+196}" fill="${isSpare ? C.muted : C.ink}"/>
-        `;
-      } else {
-        // Motor-driven loads with specialized IEC equipment badge (Pump, Fan, Compressor, Mech, Generic Motor)
-        const starterTag = /STAR|DELTA|Y\/D/i.test(f.type) ? 'Y/Δ' : `K${idx + 1}`;
-        let equipIcon = '';
-        if (sym === 'pump') {
-          equipIcon = `<circle cx="${x+28}" cy="${busY+208}" r="10" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.4"/><polygon points="${x+24},${busY+203} ${x+35},${busY+208} ${x+24},${busY+213}" fill="${C.accent}"/><text x="${x+28}" y="${busY+228}" fill="${C.accent}" font-size="7.5" font-weight="700" text-anchor="middle">PUMP</text>`;
-        } else if (sym === 'fan') {
-          equipIcon = `<circle cx="${x+28}" cy="${busY+208}" r="10" fill="${C.boxFill}" stroke="${C.grn}" stroke-width="1.4"/><path d="M ${x+28} ${busY+199} L ${x+28} ${busY+217} M ${x+19} ${busY+208} L ${x+37} ${busY+208}" stroke="${C.grn}" stroke-width="1.8"/><text x="${x+28}" y="${busY+228}" fill="${C.grn}" font-size="7.5" font-weight="700" text-anchor="middle">FAN</text>`;
-        } else if (sym === 'compressor') {
-          equipIcon = `<circle cx="${x+28}" cy="${busY+208}" r="10" fill="${C.boxFill}" stroke="${C.yel}" stroke-width="1.4"/><line x1="${x+20}" y1="${busY+202}" x2="${x+36}" y2="${busY+206}" stroke="${C.yel}" stroke-width="1.5"/><line x1="${x+20}" y1="${busY+214}" x2="${x+36}" y2="${busY+210}" stroke="${C.yel}" stroke-width="1.5"/><text x="${x+28}" y="${busY+228}" fill="${C.yel}" font-size="7.2" font-weight="700" text-anchor="middle">COMP</text>`;
-        } else if (sym === 'mech') {
-          equipIcon = `<rect x="${x+20}" y="${busY+199}" width="18" height="18" rx="2" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.3"/><text x="${x+29}" y="${busY+211}" fill="${C.accent}" font-size="7.5" font-weight="800" text-anchor="middle">MCH</text>`;
-        }
-        s += `
-          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 104}" stroke="${C.ink}" stroke-width="1.6"/>
-          <rect x="${x - 14}" y="${busY + 104}" width="28" height="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.4"/>
-          <text x="${x}" y="${busY + 117}" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">${starterTag}</text>
-          <line x1="${x}" y1="${busY + 124}" x2="${x}" y2="${busY + 145}" stroke="${C.ink}" stroke-width="1.6"/>
-          <polyline points="${x},${busY+145} ${x-7},${busY+150} ${x+7},${busY+156} ${x-7},${busY+162} ${x},${busY+167}" fill="none" stroke="${C.red}" stroke-width="1.6"/>
-          <text x="${x + 12}" y="${busY + 159}" fill="${C.muted}" font-size="8">OLR</text>
-          <line x1="${x}" y1="${busY + 167}" x2="${x}" y2="${busY + 188}" stroke="${C.ink}" stroke-width="1.6"/>
-          <circle cx="${x}" cy="${busY + 208}" r="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8"/>
-          <text x="${x}" y="${busY + 206}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">M</text>
-          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8.5" text-anchor="middle">3~</text>
-          ${equipIcon}
-        `;
-      }
-
-      const labelY = busY + 245;
-      feedersSvg += `
-        <g>
-          ${s}
-          <rect x="${x - 66}" y="${labelY}" width="132" height="72" rx="4" fill="${C.boxFill}" stroke="${C.muted}" stroke-width="0.9"/>
-          <text x="${x}" y="${labelY + 14}" fill="${C.accent}" font-size="9.5" font-weight="800" text-anchor="middle">${escXml(f.id)} • ${f.rating} ${f.unit} (${f.amps}A)</text>
-          <text x="${x}" y="${labelY + 28}" fill="${C.ink}" font-size="9" font-weight="700" text-anchor="middle">${escXml(f.name.slice(0, 20))}</text>
-          <text x="${x}" y="${labelY + 42}" fill="${C.muted}" font-size="8.2" text-anchor="middle">${escXml(f.type.slice(0, 20))}</text>
-          <text x="${x}" y="${labelY + 56}" fill="${C.grn}" font-size="8.2" font-weight="600" text-anchor="middle">Cable: ${escXml(f.cable)}</text>
-        </g>
-      `;
-    });
-
-    const wm = hideWatermark ? '' : `<text x="${W/2}" y="${H/2+20}" fill="${C.muted}" opacity="0.07" font-size="54" font-weight="900" text-anchor="middle" transform="rotate(-16,${W/2},${H/2})">ARYAVARTA AUTOMATION • PRELIMINARY E-PLAN SLD</text>`;
-
-    return `
-      <svg id="aaMasterSvg" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-family:'Segoe UI',Arial,sans-serif;">
-        <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
-        ${grid}
-        <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2"/>
-        <rect x="20" y="20" width="${W-40}" height="${H-40}" fill="none" stroke="${C.border}" stroke-width="1.2"/>
-        ${wm}
-
-        <text x="36" y="48" fill="${C.accent}" font-size="14" font-weight="800">SINGLE LINE DIAGRAM — ${escXml(state.panelType.toUpperCase())}</text>
-        <text x="36" y="65" fill="${C.muted}" font-size="10.2">Make: ${escXml(state.make)} | 415V AC, 3Ø, 4W, 50Hz | IP-54 CRCA (1.6/2.0mm) | IEC 61439 Compliant</text>
-
-        <text x="${incomerX}" y="62" fill="${C.ink}" font-size="10.5" font-weight="800" text-anchor="middle">INCOMING 415V, 3Ø, 50Hz SUPPLY</text>
-        <polygon points="${incomerX},82 ${incomerX-6},70 ${incomerX+6},70" fill="${C.accent}"/>
-        <line x1="${incomerX}" y1="82" x2="${incomerX}" y2="112" stroke="${C.ink}" stroke-width="2.4"/>
-        <line x1="${incomerX-7}" y1="112" x2="${incomerX+7}" y2="126" stroke="${C.ink}" stroke-width="2.4"/>
-        <line x1="${incomerX+7}" y1="112" x2="${incomerX-7}" y2="126" stroke="${C.ink}" stroke-width="2.4"/>
-        <line x1="${incomerX}" y1="126" x2="${incomerX-14}" y2="152" stroke="${C.ink}" stroke-width="2.4"/>
-        <circle cx="${incomerX}" cy="155" r="3" fill="${C.ink}"/>
-        <text x="${incomerX + 18}" y="132" fill="${C.accent}" font-size="11" font-weight="800">INCOMER: ${meta.incomerType}</text>
-        <text x="${incomerX + 18}" y="147" fill="${C.muted}" font-size="9.5">Breaking Cap: ${meta.incomerAmps >= 800 ? '50kA' : '36kA'} • ${escXml(state.make)}</text>
-
-        <line x1="${incomerX}" y1="158" x2="${incomerX}" y2="${busY}" stroke="${C.ink}" stroke-width="2.4"/>
-        <circle cx="${incomerX}" cy="186" r="8" fill="none" stroke="${C.accent}" stroke-width="1.6"/>
-        <line x1="${incomerX+8}" y1="186" x2="${incomerX+46}" y2="186" stroke="${C.accent}" stroke-width="1.3"/>
-        <rect x="${incomerX+46}" y="172" width="112" height="28" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.4"/>
-        <text x="${incomerX+102}" y="185" fill="${C.ink}" font-size="9.5" font-weight="800" text-anchor="middle">MFM (RS485)</text>
-        <text x="${incomerX+102}" y="196" fill="${C.muted}" font-size="8" text-anchor="middle">CT: ${meta.incomerAmps}/5A Cl 1.0</text>
-
-        <line x1="${incomerX}" y1="186" x2="${incomerX-42}" y2="186" stroke="${C.muted}" stroke-width="1.2"/>
-        <rect x="${incomerX-136}" y="172" width="94" height="28" rx="4" fill="${C.boxFill}" stroke="${C.muted}" stroke-width="1.2"/>
-        <text x="${incomerX-89}" y="185" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">R-Y-B Lamps +</text>
-        <text x="${incomerX-89}" y="196" fill="${C.muted}" font-size="8" text-anchor="middle">Type-2 SPD (40kA)</text>
-
-        <line x1="60" y1="${busY-5}" x2="${W-45}" y2="${busY-5}" stroke="${C.red}" stroke-width="3"/>
-        <line x1="60" y1="${busY}"   x2="${W-45}" y2="${busY}"   stroke="${C.yel}" stroke-width="3"/>
-        <line x1="60" y1="${busY+5}" x2="${W-45}" y2="${busY+5}" stroke="${C.blu}" stroke-width="3"/>
-        <rect x="36" y="${busY-34}" width="220" height="22" rx="3" fill="${C.boxFill}" stroke="${C.border}" stroke-width="1"/>
-        <text x="44" y="${busY-19}" fill="${C.ink}" font-size="9.5" font-weight="800">BUSBAR: ${meta.busbarSpec}</text>
-
-        ${feedersSvg}
-
-        <line x1="36" y1="${H-96}" x2="${W-445}" y2="${H-96}" stroke="${C.grn}" stroke-width="2" stroke-dasharray="10,4"/>
-        <text x="40" y="${H-80}" fill="${C.grn}" font-size="9.5" font-weight="700">PE EARTH BUSBAR (25x6mm Cu) — DOUBLE BODY EARTHING TERMINALS PROVIDED</text>
-
-        <rect x="36" y="${H-70}" width="375" height="42" rx="3" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1"/>
-        <text x="46" y="${H-53}" fill="${C.ink}" font-size="9" font-weight="700">DESIGN NOTES: Ambient 45°C • Busbar Sleeved R-Y-B-N • Ferruled Wiring</text>
-        <text x="46" y="${H-38}" fill="${C.muted}" font-size="8.5">Connected Load: ${meta.totalRating.toFixed(1)} ${meta.unitLabel} | FLC: ${meta.totalAmps} A | Feeders: ${meta.count}</text>
-        ${buildTitleBlock(W, H, C, meta, 'SLD')}
-      </svg>
-    `;
+  function getPalette() {
+    return state.theme === 'blueprint' ? {
+      bg: '#0a1f44', grid: 'rgba(56,189,248,0.08)', border: '#7dd3fc', ink: '#e0f2fe',
+      muted: '#93c5fd', accent: '#38bdf8', red: '#f87171', yel: '#facc15', blu: '#60a5fa',
+      grn: '#4ade80', boxFill: '#0f2d5e', titleBg: '#0c2550', doorFill: '#123368', plinth: '#061530', plate: '#0d2754', duct: '#1d4ed8', dim: '#facc15'
+    } : {
+      bg: '#ffffff', grid: '#f1f5f9', border: '#0f172a', ink: '#0f172a',
+      muted: '#475569', accent: '#0369a1', red: '#dc2626', yel: '#ca8a04', blu: '#2563eb',
+      grn: '#15803d', boxFill: '#f8fafc', titleBg: '#f8fafc', doorFill: '#e2e8f0', plinth: '#1e293b', plate: '#f1f5f9', duct: '#94a3b8', dim: '#b91c1c'
+    };
   }
 
   // =========================================================================
-  // VIEW 2 & VIEW 3: MASTERPIECE OUTER GA (FRONT) & INNER GA (INTERNAL LAYOUT)
+  // MAIN CANVAS RENDERER (SLD / OUTER GA / INNER GA / IS-IEC STANDARDS SHEET)
   // =========================================================================
-  function buildGaSVG(mode = 'outer_ga', hideWatermark = false) {
-    const C = getPalette();
-    const meta = getElectricalTotals();
-    const isInner = mode === 'inner_ga';
-
-    const incPx = 185, colPx = 175, alleyPx = 70;
-    const panelPxW = incPx + meta.feederCols * (colPx + alleyPx);
-    const W = Math.max(1140, panelPxW + 300);
-    const H = 720;
-
-    const pX = Math.max(125, Math.round((W - panelPxW) / 2));
-    const topY = 128, busH = 62, bodyH = 368, plinthH = 30;
-    const bodyY = topY + busH;
-    const plinthY = bodyY + bodyH;
-
-    let grid = '';
-    for (let gx = 40; gx < W - 20; gx += 40) grid += `<line x1="${gx}" y1="20" x2="${gx}" y2="${H-20}" stroke="${C.grid}" stroke-width="1"/>`;
-    for (let gy = 40; gy < H - 20; gy += 40) grid += `<line x1="20" y1="${gy}" x2="${W-20}" y2="${gy}" stroke="${C.grid}" stroke-width="1"/>`;
-
-    // Lifting Eyebolts on top corners
-    const eyebolts = `
-      <circle cx="${pX + 22}" cy="${topY - 10}" r="7" fill="none" stroke="${C.border}" stroke-width="2.5"/>
-      <circle cx="${pX + panelPxW - 22}" cy="${topY - 10}" r="7" fill="none" stroke="${C.border}" stroke-width="2.5"/>
-    `;
-
-    // Horizontal Busbar Chamber (Outer Cover vs. Inner Copper Busbars + Insulators)
-    let busChamber = `<rect x="${pX}" y="${topY}" width="${panelPxW}" height="${busH}" fill="${isInner ? C.plate : C.doorFill}" stroke="${C.border}" stroke-width="1.8"/>`;
-    if (isInner) {
-      busChamber += `
-        <rect x="${pX+12}" y="${topY+11}" width="${panelPxW-24}" height="7" fill="${C.red}" opacity="0.9"/>
-        <rect x="${pX+12}" y="${topY+23}" width="${panelPxW-24}" height="7" fill="${C.yel}" opacity="0.9"/>
-        <rect x="${pX+12}" y="${topY+35}" width="${panelPxW-24}" height="7" fill="${C.blu}" opacity="0.9"/>
-        <rect x="${pX+12}" y="${topY+47}" width="${panelPxW-24}" height="5" fill="${C.ink}" opacity="0.8"/>
-      `;
-      for (let bx = pX + 55; bx < pX + panelPxW - 30; bx += 135) {
-        busChamber += `<rect x="${bx}" y="${topY+6}" width="10" height="50" rx="2" fill="#991b1b" stroke="${C.border}" stroke-width="0.9"/>`;
-      }
-      busChamber += `<text x="${pX + 18}" y="${topY + 10}" fill="${C.accent}" font-size="8" font-weight="800">MAIN HORIZONTAL BUSBAR CHAMBER (${meta.busbarSpec}) + SMC INSULATORS</text>`;
-    } else {
-      busChamber += `
-        <rect x="${pX + 12}" y="${topY + 10}" width="${panelPxW - 24}" height="${busH - 20}" fill="none" stroke="${C.muted}" stroke-dasharray="4,3"/>
-        <text x="${pX + panelPxW / 2}" y="${topY + 35}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">HORIZONTAL BUSBAR CHAMBER (300 mm) — DANGER 415V</text>
-      `;
-    }
-
-    // Incomer Column (Outer Front Door vs. Inner ACB/MCCB + CTs + SPD + Earth Bar)
-    let incMarkup = `<rect x="${pX}" y="${bodyY}" width="${incPx}" height="${bodyH}" fill="${isInner ? C.plate : C.doorFill}" stroke="${C.border}" stroke-width="1.8"/>`;
-    if (!isInner) {
-      // OUTER FRONT: Metering compartment + Incomer Breaker Door + Louvers
-      incMarkup += `
-        <line x1="${pX}" y1="${bodyY + 122}" x2="${pX + incPx}" y2="${bodyY + 122}" stroke="${C.border}" stroke-width="1.5"/>
-        <!-- R-Y-B Phase LEDs -->
-        <circle cx="${pX + 42}" cy="${bodyY + 24}" r="6" fill="${C.red}" stroke="${C.border}"/>
-        <circle cx="${pX + 66}" cy="${bodyY + 24}" r="6" fill="${C.yel}" stroke="${C.border}"/>
-        <circle cx="${pX + 90}" cy="${bodyY + 24}" r="6" fill="${C.blu}" stroke="${C.border}"/>
-        <rect x="${pX + 114}" y="${bodyY + 14}" width="54" height="22" rx="2" fill="#0f172a" stroke="${C.border}"/>
-        <text x="${pX + 141}" y="${bodyY + 28}" fill="#38bdf8" font-size="8" font-weight="800" text-anchor="middle">MFM 96²</text>
-        <rect x="${pX + 20}" y="${bodyY + 48}" width="145" height="24" rx="2" fill="#0f172a"/>
-        <text x="${pX + 92}" y="${bodyY + 63}" fill="#ffffff" font-size="8.5" font-weight="800" text-anchor="middle">MAIN INCOMER (${meta.incomerAmps}A)</text>
-        <text x="${pX + 92}" y="${bodyY + 95}" fill="${C.muted}" font-size="8.5" text-anchor="middle">ON / OFF / TRIP LEDs + ASS/VSS</text>
-        <!-- Rotary Handle / ACB Fascia -->
-        <rect x="${pX + 32}" y="${bodyY + 150}" width="120" height="96" rx="4" fill="${C.boxFill}" stroke="${C.border}" stroke-width="1.4"/>
-        <text x="${pX + 92}" y="${bodyY + 178}" fill="${C.accent}" font-size="9.5" font-weight="800" text-anchor="middle">${meta.incomerType}</text>
-        <rect x="${pX + 76}" y="${bodyY + 194}" width="32" height="32" rx="4" fill="${C.yel}" stroke="${C.border}"/>
-        <line x1="${pX + 92}" y1="${bodyY + 198}" x2="${pX + 92}" y2="${bodyY + 222}" stroke="${C.red}" stroke-width="5"/>
-        <!-- Ventilation Louvers -->
-        ${[0,1,2,3,4,5].map(l => `<line x1="${pX+30}" y1="${bodyY+285+l*9}" x2="${pX+incPx-30}" y2="${bodyY+285+l*9}" stroke="${C.muted}" stroke-width="2.2"/>`).join('')}
-        <text x="${pX + 92}" y="${bodyY + 355}" fill="${C.muted}" font-size="8" text-anchor="middle">IP-54 FILTERED LOUVERS</text>
-      `;
-    } else {
-      // INNER VIEW: Vertical PVC Ducts, ACB/MCCB unit, 3x CTs, Control MCBs, SPD, Gland Plate
-      incMarkup += `
-        <rect x="${pX + 8}" y="${bodyY + 8}" width="14" height="${bodyH - 34}" fill="${C.duct}" opacity="0.65"/>
-        <rect x="${pX + incPx - 22}" y="${bodyY + 8}" width="14" height="${bodyH - 34}" fill="${C.duct}" opacity="0.65"/>
-        <!-- Top Dropper Busbars + 3 CTs -->
-        <line x1="${pX+70}" y1="${topY+14}" x2="${pX+70}" y2="${bodyY+118}" stroke="${C.red}" stroke-width="5"/>
-        <line x1="${pX+92}" y1="${topY+26}" x2="${pX+92}" y2="${bodyY+118}" stroke="${C.yel}" stroke-width="5"/>
-        <line x1="${pX+114}" y1="${topY+38}" x2="${pX+114}" y2="${bodyY+118}" stroke="${C.blu}" stroke-width="5"/>
-        <rect x="${pX+58}" y="${bodyY+48}" width="68" height="22" rx="3" fill="#1e293b" stroke="${C.accent}" stroke-width="1.3"/>
-        <text x="${pX+92}" y="${bodyY+62}" fill="#ffffff" font-size="8" font-weight="800" text-anchor="middle">3x CTs ${meta.incomerAmps}/5A</text>
-        <!-- Main Incomer Breaker Body -->
-        <rect x="${pX+38}" y="${bodyY+114}" width="108" height="92" rx="4" fill="#1e293b" stroke="${C.accent}" stroke-width="1.8"/>
-        <text x="${pX+92}" y="${bodyY+148}" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">${meta.incomerType}</text>
-        <text x="${pX+92}" y="${bodyY+164}" fill="#38bdf8" font-size="8" text-anchor="middle">${escXml(state.make)} Make</text>
-        <rect x="${pX+78}" y="${bodyY+176}" width="28" height="16" fill="${C.red}" rx="2"/>
-        <!-- DIN Rail with SPD + Control MCBs -->
-        <line x1="${pX+28}" y1="${bodyY+245}" x2="${pX+incPx-28}" y2="${bodyY+245}" stroke="${C.muted}" stroke-width="3"/>
-        <rect x="${pX+36}" y="${bodyY+228}" width="44" height="32" fill="${C.boxFill}" stroke="${C.red}" stroke-width="1.2"/>
-        <text x="${pX+58}" y="${bodyY+247}" fill="${C.red}" font-size="7.5" font-weight="800" text-anchor="middle">4P SPD</text>
-        <rect x="${pX+88}" y="${bodyY+228}" width="58" height="32" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.2"/>
-        <text x="${pX+117}" y="${bodyY+247}" fill="${C.ink}" font-size="7.5" font-weight="700" text-anchor="middle">CTRL MCBs</text>
-        <!-- Incoming Cable Termination & Gland Plate -->
-        <rect x="${pX+32}" y="${bodyY+322}" width="120" height="18" fill="#475569" stroke="${C.border}"/>
-        <text x="${pX+92}" y="${bodyY+334}" fill="#ffffff" font-size="7.5" font-weight="700" text-anchor="middle">3mm GLAND PLATE</text>
-      `;
-    }
-
-    // Feeder Columns + Cable Alleys (4 Compartments per 600mm Column)
-    let colsMarkup = '';
-    let colDims = `<text x="${pX + incPx/2}" y="${topY - 22}" fill="${C.dim}" font-size="9" font-weight="700" text-anchor="middle">${meta.incWidthMm}</text>`;
-
-    for (let c = 0; c < meta.feederCols; c++) {
-      const cx = pX + incPx + c * (colPx + alleyPx);
-      const ax = cx + colPx;
-      const compH = bodyH / 4;
-
-      colDims += `
-        <text x="${cx + colPx/2}" y="${topY - 22}" fill="${C.dim}" font-size="9" font-weight="700" text-anchor="middle">600</text>
-        <text x="${ax + alleyPx/2}" y="${topY - 22}" fill="${C.dim}" font-size="8.5" font-weight="700" text-anchor="middle">300</text>
-      `;
-
-      for (let slot = 0; slot < 4; slot++) {
-        const fIdx = c * 4 + slot;
-        const f = state.feeders[fIdx];
-        const sy = bodyY + slot * compH;
-
-        colsMarkup += `<rect x="${cx}" y="${sy}" width="${colPx}" height="${compH}" fill="${isInner ? C.plate : C.doorFill}" stroke="${C.border}" stroke-width="1.5"/>`;
-
-        if (!f) {
-          colsMarkup += `<text x="${cx + colPx/2}" y="${sy + compH/2 + 4}" fill="${C.muted}" font-size="8.5" text-anchor="middle">FUTURE SPARE</text>`;
-          continue;
-        }
-
-        const sym = detectFeederSymbol(f).kind;
-
-        if (!isInner) {
-          // OUTER GA COMPARTMENT FRONT DOOR
-          colsMarkup += `
-            <rect x="${cx + 10}" y="${sy + 8}" width="${colPx - 20}" height="18" rx="2" fill="#0f172a"/>
-            <text x="${cx + colPx/2}" y="${sy + 20}" fill="#f8fafc" font-size="8" font-weight="800" text-anchor="middle">${escXml(f.id)}: ${escXml(f.name.slice(0, 17))}</text>
-            <text x="${cx + colPx/2}" y="${sy + 39}" fill="${C.accent}" font-size="8.5" font-weight="800" text-anchor="middle">${f.rating} ${f.unit} • ${escXml(f.breaker)}</text>
-            ${sym === 'vfd' ? `
-              <rect x="${cx + 22}" y="${sy + 48}" width="44" height="28" rx="2" fill="#0f172a" stroke="${C.accent}"/>
-              <text x="${cx + 44}" y="${sy + 65}" fill="#38bdf8" font-size="7.5" font-weight="800" text-anchor="middle">KEYPAD</text>
-            ` : sym === 'plc' ? `
-              <rect x="${cx + 18}" y="${sy + 46}" width="66" height="34" rx="2" fill="#0f172a" stroke="${C.accent}"/>
-              <text x="${cx + 51}" y="${sy + 66}" fill="#38bdf8" font-size="7.5" font-weight="800" text-anchor="middle">HMI / PLC</text>
-            ` : `
-              <circle cx="${cx + 26}" cy="${sy + 62}" r="5.5" fill="${C.grn}" stroke="${C.border}"/>
-              <circle cx="${cx + 42}" cy="${sy + 62}" r="5.5" fill="${C.red}" stroke="${C.border}"/>
-              <circle cx="${cx + 58}" cy="${sy + 62}" r="5.5" fill="${C.yel}" stroke="${C.border}"/>
-            `}
-            <!-- Door Rotary Handle + Hinges -->
-            <rect x="${cx + colPx - 36}" y="${sy + 50}" width="22" height="22" rx="3" fill="#1e293b" stroke="${C.border}"/>
-            <line x1="${cx + colPx - 25}" y1="${sy + 53}" x2="${cx + colPx - 25}" y2="${sy + 69}" stroke="#f8fafc" stroke-width="3"/>
-            <rect x="${cx + 2}" y="${sy + 20}" width="4" height="12" fill="${C.ink}"/>
-            <rect x="${cx + 2}" y="${sy + compH - 32}" width="4" height="12" fill="${C.ink}"/>
-          `;
-        } else {
-          // INNER GA MOUNTING PLATE LAYOUT (PHYSICAL MODULES MATCHING SYMBOL!)
-          colsMarkup += `
-            <!-- Top & Bottom Slotted PVC Cable Ducts + DIN Rail -->
-            <rect x="${cx + 6}" y="${sy + 5}" width="${colPx - 12}" height="9" fill="${C.duct}" opacity="0.6"/>
-            <rect x="${cx + 6}" y="${sy + compH - 14}" width="${colPx - 12}" height="9" fill="${C.duct}" opacity="0.6"/>
-            <line x1="${cx + 10}" y1="${sy + 46}" x2="${cx + colPx - 10}" y2="${sy + 46}" stroke="${C.muted}" stroke-width="2.5"/>
-            <text x="${cx + 10}" y="${sy + 24}" fill="${C.accent}" font-size="7.5" font-weight="800">${escXml(f.id)} (${f.rating}${f.unit})</text>
-          `;
-          if (sym === 'vfd') {
-            colsMarkup += `
-              <rect x="${cx + 14}" y="${sy + 30}" width="32" height="40" rx="2" fill="#1e293b" stroke="${C.ink}"/>
-              <text x="${cx + 30}" y="${sy + 53}" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">MCCB</text>
-              <rect x="${cx + 56}" y="${sy + 22}" width="62" height="52" rx="3" fill="#0f172a" stroke="${C.accent}" stroke-width="1.6"/>
-              <text x="${cx + 87}" y="${sy + 45}" fill="#38bdf8" font-size="8" font-weight="800" text-anchor="middle">VFD UNIT</text>
-              <text x="${cx + 87}" y="${sy + 58}" fill="#94a3b8" font-size="6.8" text-anchor="middle">${f.rating}kW Drive</text>
-              <rect x="${cx + 126}" y="${sy + 32}" width="32" height="36" rx="2" fill="${C.boxFill}" stroke="${C.yel}"/>
-              <text x="${cx + 142}" y="${sy + 53}" fill="${C.ink}" font-size="6.8" font-weight="700" text-anchor="middle">CHOKE</text>
-            `;
-          } else if (sym === 'apfc') {
-            colsMarkup += `
-              <rect x="${cx + 12}" y="${sy + 30}" width="30" height="38" fill="#1e293b" stroke="${C.ink}"/>
-              <text x="${cx + 27}" y="${sy + 52}" fill="#fff" font-size="6.8" text-anchor="middle">MCCB</text>
-              <rect x="${cx + 48}" y="${sy + 32}" width="30" height="34" fill="#b45309" stroke="${C.border}"/>
-              <text x="${cx + 63}" y="${sy + 52}" fill="#fff" font-size="6.8" font-weight="800" text-anchor="middle">7% DR</text>
-              <rect x="${cx + 88}" y="${sy + 26}" width="22" height="44" rx="5" fill="#0284c7" stroke="${C.border}"/>
-              <rect x="${cx + 114}" y="${sy + 26}" width="22" height="44" rx="5" fill="#0284c7" stroke="${C.border}"/>
-              <rect x="${cx + 140}" y="${sy + 26}" width="22" height="44" rx="5" fill="#0284c7" stroke="${C.border}"/>
-              <text x="${cx + 125}" y="${sy + 52}" fill="#fff" font-size="6.5" font-weight="800" text-anchor="middle">CAP CAN</text>
-            `;
-          } else if (sym === 'plc') {
-            colsMarkup += `
-              <rect x="${cx + 14}" y="${sy + 28}" width="32" height="42" fill="#334155" stroke="${C.border}"/>
-              <text x="${cx + 30}" y="${sy + 52}" fill="#fff" font-size="7" text-anchor="middle">SMPS</text>
-              <rect x="${cx + 52}" y="${sy + 26}" width="108" height="44" fill="#0f172a" stroke="${C.accent}" stroke-width="1.4"/>
-              <text x="${cx + 106}" y="${sy + 51}" fill="#38bdf8" font-size="8" font-weight="800" text-anchor="middle">PLC CPU + I/O RACK</text>
-            `;
-          } else if (sym === 'heater') {
-            colsMarkup += `
-              <rect x="${cx + 14}" y="${sy + 30}" width="34" height="38" fill="#1e293b" stroke="${C.ink}"/>
-              <text x="${cx + 31}" y="${sy + 52}" fill="#fff" font-size="7" text-anchor="middle">MCCB</text>
-              <rect x="${cx + 56}" y="${sy + 28}" width="46" height="42" fill="#7f1d1d" stroke="${C.red}"/>
-              <text x="${cx + 79}" y="${sy + 52}" fill="#fff" font-size="7.5" font-weight="800" text-anchor="middle">SSR+FIN</text>
-              <rect x="${cx + 110}" y="${sy + 32}" width="46" height="34" fill="${C.boxFill}" stroke="${C.accent}"/>
-              <text x="${cx + 133}" y="${sy + 52}" fill="${C.ink}" font-size="7" font-weight="700" text-anchor="middle">PID/TC</text>
-            `;
-          } else if (sym === 'spare') {
-            colsMarkup += `<text x="${cx + colPx/2}" y="${sy + 50}" fill="${C.muted}" font-size="8" text-anchor="middle">BLANK MOUNTING PLATE (SPARE)</text>`;
-          } else {
-            // Standard MCC / PCC Internal Switchgear (MCCB/MPCB + Contactor + OLR)
-            colsMarkup += `
-              <rect x="${cx + 14}" y="${sy + 30}" width="38" height="40" rx="2" fill="#1e293b" stroke="${C.border}"/>
-              <text x="${cx + 33}" y="${sy + 53}" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">${f.breaker.split(' ')[1] || 'MCCB'}</text>
-              <rect x="${cx + 60}" y="${sy + 30}" width="42" height="40" rx="2" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.3"/>
-              <text x="${cx + 81}" y="${sy + 53}" fill="${C.ink}" font-size="7" font-weight="800" text-anchor="middle">CONT</text>
-              <rect x="${cx + 110}" y="${sy + 32}" width="42" height="36" rx="2" fill="${C.boxFill}" stroke="${C.red}" stroke-width="1.2"/>
-              <text x="${cx + 131}" y="${sy + 53}" fill="${C.red}" font-size="7" font-weight="800" text-anchor="middle">${sym === 'pcc' ? 'CT+TB' : 'OLR'}</text>
-            `;
-          }
-        }
-      }
-
-      // Vertical Cable Alley (Right of each feeder column)
-      colsMarkup += `<rect x="${ax}" y="${bodyY}" width="${alleyPx}" height="${bodyH}" fill="${isInner ? C.boxFill : C.doorFill}" stroke="${C.border}" stroke-width="1.6"/>`;
-      if (!isInner) {
-        colsMarkup += `
-          <text x="${ax + alleyPx/2}" y="${bodyY + bodyH/2}" fill="${C.muted}" font-size="9.5" font-weight="800" text-anchor="middle" transform="rotate(-90, ${ax + alleyPx/2}, ${bodyY + bodyH/2})">VERTICAL CABLE ALLEY (300 mm)</text>
-          <rect x="${ax + alleyPx/2 - 6}" y="${bodyY + 30}" width="12" height="12" rx="2" fill="#1e293b"/>
-          <rect x="${ax + alleyPx/2 - 6}" y="${bodyY + bodyH - 42}" width="12" height="12" rx="2" fill="#1e293b"/>
-        `;
-      } else {
-        // Inner Cable Alley: Vertical Busbar Droppers + PVC Slotted Duct + Terminal Block Strip + Gland Plate
-        colsMarkup += `
-          <line x1="${ax + 10}" y1="${topY + 14}" x2="${ax + 10}" y2="${bodyY + bodyH - 36}" stroke="${C.red}" stroke-width="3"/>
-          <line x1="${ax + 15}" y1="${topY + 26}" x2="${ax + 15}" y2="${bodyY + bodyH - 36}" stroke="${C.yel}" stroke-width="3"/>
-          <line x1="${ax + 20}" y1="${topY + 38}" x2="${ax + 20}" y2="${bodyY + bodyH - 36}" stroke="${C.blu}" stroke-width="3"/>
-          <rect x="${ax + 28}" y="${bodyY + 12}" width="14" height="${bodyH - 46}" fill="${C.duct}" opacity="0.65"/>
-          <rect x="${ax + 47}" y="${bodyY + 24}" width="16" height="${bodyH - 68}" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.2"/>
-          <text x="${ax + 55}" y="${bodyY + bodyH/2}" fill="${C.accent}" font-size="8" font-weight="800" text-anchor="middle" transform="rotate(-90, ${ax + 55}, ${bodyY + bodyH/2})">TB STRIP + CABLE CLAMPS</text>
-          <rect x="${ax + 6}" y="${bodyY + bodyH - 22}" width="${alleyPx - 12}" height="14" fill="#475569"/>
-          <text x="${ax + alleyPx/2}" y="${bodyY + bodyH - 12}" fill="#fff" font-size="6.5" text-anchor="middle">GLANDS</text>
-        `;
-      }
-    }
-
-    // Continuous Earth Busbar inside bottom of Inner GA
-    const innerEarthBar = isInner ? `
-      <rect x="${pX + 6}" y="${plinthY - 12}" width="${panelPxW - 12}" height="7" fill="#b45309" stroke="${C.border}" stroke-width="0.8"/>
-      <text x="${pX + panelPxW/2}" y="${plinthY - 15}" fill="${C.grn}" font-size="8" font-weight="800" text-anchor="middle">CONTINUOUS COPPER EARTH BUSBAR (25x6mm Cu)</text>
-    ` : '';
-
-    // Base Plinth (100mm ISMC Channel)
-    const plinth = `
-      <rect x="${pX}" y="${plinthY}" width="${panelPxW}" height="${plinthH}" fill="${C.plinth}" stroke="${C.border}" stroke-width="1.8"/>
-      <text x="${pX + panelPxW/2}" y="${plinthY + 19}" fill="#e2e8f0" font-size="9" font-weight="700" text-anchor="middle">BASE PLINTH CHANNEL — 100 mm (BLACK POWDER COATED ISMC-100)</text>
-    `;
-
-    // Dimension Lines (Top Width & Left Height)
-    const dims = `
-      <!-- Total Width Dimension -->
-      <line x1="${pX}" y1="78" x2="${pX + panelPxW}" y2="78" stroke="${C.dim}" stroke-width="1.5"/>
-      <line x1="${pX}" y1="70" x2="${pX}" y2="115" stroke="${C.dim}" stroke-width="1" stroke-dasharray="3,2"/>
-      <line x1="${pX + panelPxW}" y1="70" x2="${pX + panelPxW}" y2="115" stroke="${C.dim}" stroke-width="1" stroke-dasharray="3,2"/>
-      <rect x="${pX + panelPxW/2 - 90}" y="66" width="180" height="22" rx="3" fill="${C.bg}" stroke="${C.dim}"/>
-      <text x="${pX + panelPxW/2}" y="81" fill="${C.dim}" font-size="10.5" font-weight="800" text-anchor="middle">TOTAL WIDTH: ${meta.totalWidthMm} mm</text>
-      ${colDims}
-
-      <!-- Left Height Dimension -->
-      <line x1="${pX - 42}" y1="${topY}" x2="${pX - 42}" y2="${plinthY + plinthH}" stroke="${C.dim}" stroke-width="1.5"/>
-      <line x1="${pX - 52}" y1="${topY}" x2="${pX - 8}" y2="${topY}" stroke="${C.dim}" stroke-width="1" stroke-dasharray="3,2"/>
-      <line x1="${pX - 52}" y1="${plinthY + plinthH}" x2="${pX - 8}" y2="${plinthY + plinthH}" stroke="${C.dim}" stroke-width="1" stroke-dasharray="3,2"/>
-      <text x="${pX - 54}" y="${(topY + plinthY)/2}" fill="${C.dim}" font-size="10.5" font-weight="800" text-anchor="middle" transform="rotate(-90, ${pX - 54}, ${(topY + plinthY)/2})">HEIGHT: ${meta.heightMm} mm (DEPTH: ${meta.depthMm} mm)</text>
-    `;
-
-    const wm = hideWatermark ? '' : `<text x="${W/2}" y="${H/2}" fill="${C.muted}" opacity="0.06" font-size="52" font-weight="900" text-anchor="middle" transform="rotate(-15,${W/2},${H/2})">ARYAVARTA AUTOMATION • ${isInner ? 'INNER GA LAYOUT' : 'OUTER GA ELEVATION'}</text>`;
-
-    return `
-      <svg id="aaMasterSvg" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-family:'Segoe UI',Arial,sans-serif;">
-        <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
-        ${grid}
-        <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2"/>
-        <rect x="20" y="20" width="${W-40}" height="${H-40}" fill="none" stroke="${C.border}" stroke-width="1.2"/>
-        ${wm}
-
-        <text x="36" y="46" fill="${C.accent}" font-size="14" font-weight="800">${isInner ? 'INNER GENERAL ARRANGEMENT (DOORS REMOVED — INTERNAL LAYOUT)' : 'OUTER GENERAL ARRANGEMENT (FRONT ELEVATION)'} — ${escXml(state.panelType.toUpperCase())}</text>
-        <text x="36" y="61" fill="${C.muted}" font-size="9.8">Dimensions: ${meta.totalWidthMm}W × ${meta.heightMm}H × ${meta.depthMm}D mm | Paint: RAL 7035 Powder Coated | Mounting: Floor Standing | Cable Entry: Bottom</text>
-
-        ${dims}
-        ${eyebolts}
-        ${busChamber}
-        ${incMarkup}
-        ${colsMarkup}
-        ${innerEarthBar}
-        ${plinth}
-
-        <rect x="36" y="${H - 76}" width="420" height="48" rx="3" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1"/>
-        <text x="46" y="${H - 58}" fill="${C.ink}" font-size="9" font-weight="700">CONSTRUCTION: 2.0mm CRCA Frame / 1.6mm Doors • Neoprene Gasket IP-54</text>
-        <text x="46" y="${H - 42}" fill="${C.muted}" font-size="8.5">Shipping Sections: ${meta.feederCols > 2 ? 2 : 1} | Busbar: ${meta.busbarSpec} | Make: ${escXml(state.make)}</text>
-        ${buildTitleBlock(W, H, C, meta, isInner ? 'IGA' : 'OGA')}
-      </svg>
-    `;
-  }
-
-  function renderActiveView(hideWatermark = false) {
-    readInputs();
+  function renderCanvas(forExport = false) {
     const host = document.getElementById('aaSldSvgHost');
     if (!host) return '';
-    const meta = getElectricalTotals();
-
+    refreshTbBanner();
+    const meta = getTotals();
     const badge = document.getElementById('aaSldSummaryBadge');
-    if (badge) badge.textContent = `${meta.count} Feeders • ${meta.totalRating.toFixed(1)} ${meta.unitLabel} • ${meta.totalWidthMm}×${meta.heightMm}×${meta.depthMm}mm`;
+    if (badge) badge.textContent = `${meta.count} Feeders • ${meta.totalRating.toFixed(1)}${meta.unitLabel} • Incomer ${meta.incomerType}`;
 
-    const svg = state.view === 'sld' ? buildSldSVG(hideWatermark) : buildGaSVG(state.view, hideWatermark);
-    host.innerHTML = svg;
-    return svg;
-  }
-
-  function setView(viewName) {
-    state.view = viewName;
-    ['aaTabSld', 'aaTabOuter', 'aaTabInner'].forEach(id => document.getElementById(id)?.classList.remove('active'));
-    const map = { sld: ['aaTabSld', 'titleSld'], outer_ga: ['aaTabOuter', 'titleOuter'], inner_ga: ['aaTabInner', 'titleInner'] };
-    document.getElementById(map[viewName][0])?.classList.add('active');
-    const titleEl = document.getElementById('aaActiveDrawingTitle');
-    if (titleEl) {
-      titleEl.setAttribute('data-i18n', map[viewName][1]);
-      titleEl.textContent = I18N[state.lang][map[viewName][1]];
+    if (state.view === 'standards') {
+      const tb = getTbStats();
+      host.innerHTML = `
+        <div style="padding:14px;color:#e2e8f0;max-width:980px;">
+          <h3 style="margin:0 0 8px;color:#38bdf8;">📘 IS 694:2010 Wire Colour Code, Terminal Strip & Fuse Standard (PDF Page 20)</h3>
+          <table class="aa-std-table">
+            <tr><th>Application</th><th>Wire Colour & Code</th><th>Min Size</th><th>Terminal Strip</th><th>Fuse Rating</th></tr>
+            ${Object.values(WIRE_PRESETS).map(w => `<tr><td>${w.name}</td><td><span class="aa-swatch" style="background:${w.color};"></span>${w.code}</td><td>${w.size}</td><td>${w.code==='VT'||w.code==='BU'?'X7 (DI/DO)':(w.code==='PK'||w.code==='SH'?'X6 (AI/AO)':(w.code==='WH'||w.code==='GR'?'X4 (24VDC)':'X1/X2/X3'))}</td><td>${w.code==='VT'?'500 mA':(w.code==='BU'?'1 A':(w.code==='PK'||w.code==='SH'?'100 mA':'As Per Load'))}</td></tr>`).join('')}
+          </table>
+          <h4 style="margin:14px 0 6px;color:#38bdf8;">Live Project I/O Terminal Block Calculation (1 DI=3TB, 1 DO=2TB, 1 AI=2TB, 1 AO=2TB)</h4>
+          <table class="aa-std-table">
+            <tr><th>I/O Type</th><th>Channels</th><th>Rule</th><th>Required TBs</th><th>Strip Tag</th><th>Terminal Fuse</th><th>PLC Cards</th></tr>
+            <tr><td>Digital Input (DI)</td><td>${tb.di}</td><td>1 DI = 3 TB</td><td><b>${tb.diTb} TB</b></td><td>X7.1</td><td>500 mA</td><td>${tb.diCards} × 16-Ch</td></tr>
+            <tr><td>Digital Output (DO)</td><td>${tb.do}</td><td>1 DO = 2 TB</td><td><b>${tb.doTb} TB</b></td><td>X7.2</td><td>1 A</td><td>${tb.doCards} × 16-Ch</td></tr>
+            <tr><td>Analog Input (AI)</td><td>${tb.ai}</td><td>1 AI = 2 TB</td><td><b>${tb.aiTb} TB</b></td><td>X6.1</td><td>100 mA</td><td>${tb.aiCards} × 8-Ch</td></tr>
+            <tr><td>Analog Output (AO)</td><td>${tb.ao}</td><td>1 AO = 2 TB</td><td><b>${tb.aoTb} TB</b></td><td>X6.2</td><td>100 mA</td><td>${tb.aoCards} × 4-Ch</td></tr>
+          </table>
+        </div>
+      `;
+      return '';
     }
-    renderActiveView();
+
+    const sc = state.scenes[state.view];
+    const C = getPalette();
+    const padX = 95, padY = 95;
+    const W = Math.round(sc.wMm * MM + padX * 2);
+    const H = Math.round(sc.hMm * MM + padY * 2 + 65);
+    const isGA = state.view !== 'sld';
+
+    // Enclosure Shell Backdrop for Outer GA & Inner GA (True 2000+100mm H x 3200mm W)
+    let backdrop = '';
+    if (isGA) {
+      const bx = padX, by = padY, bw = sc.wMm * MM, bh = sc.hMm * MM;
+      const busH = 260 * MM, plH = 100 * MM, bodyY = by + busH, bodyH = bh - busH - plH;
+      const bayLines = [600, 1400, 2200].map(m => `<line x1="${bx + m*MM}" y1="${by}" x2="${bx + m*MM}" y2="${by + bh - plH}" stroke="${C.border}" stroke-width="1.6"/>`).join('');
+      const innerBus = state.view === 'inner_ga' ? `
+        <line x1="${bx+10}" y1="${by+25}" x2="${bx+bw-10}" y2="${by+25}" stroke="${C.red}" stroke-width="4"/>
+        <line x1="${bx+10}" y1="${by+42}" x2="${bx+bw-10}" y2="${by+42}" stroke="${C.yel}" stroke-width="4"/>
+        <line x1="${bx+10}" y1="${by+59}" x2="${bx+bw-10}" y2="${by+59}" stroke="${C.blu}" stroke-width="4"/>
+        <line x1="${bx+10}" y1="${by+74}" x2="${bx+bw-10}" y2="${by+74}" stroke="${C.ink}" stroke-width="3"/>
+      ` : `<text x="${bx+bw/2}" y="${by+56}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">TOP BUSBAR CHAMBER (260mm) — ${meta.busbarSpec}</text>`;
+
+      backdrop = `
+        <rect x="${bx}" y="${by}" width="${bw}" height="${bh - plH}" fill="${state.view==='inner_ga'?C.plate:C.doorFill}" stroke="${C.border}" stroke-width="2"/>
+        <rect x="${bx}" y="${by}" width="${bw}" height="${busH}" fill="${state.view==='inner_ga'?C.boxFill:C.doorFill}" stroke="${C.border}" stroke-width="1.6"/>
+        ${innerBus}
+        ${bayLines}
+        <rect x="${bx}" y="${by + bh - plH}" width="${bw}" height="${plH}" fill="${C.plinth}" stroke="${C.border}" stroke-width="1.8"/>
+        <text x="${bx+bw/2}" y="${by+bh-plH/2+3}" fill="#e2e8f0" font-size="9" font-weight="700" text-anchor="middle">100mm BLACK PLINTH • TOTAL: ${sc.wMm}W × ${sc.hMm}H × 450/600D mm • RAL 7035 CRCA</text>
+        <!-- Dimension Arrows -->
+        <line x1="${bx}" y1="${by-22}" x2="${bx+bw}" y2="${by-22}" stroke="${C.dim}" stroke-width="1.4"/>
+        <text x="${bx+bw/2}" y="${by-27}" fill="${C.dim}" font-size="10" font-weight="800" text-anchor="middle">WIDTH: ${sc.wMm} mm (600 + 800 + 800 + 1000 mm BAYS)</text>
+        <line x1="${bx-26}" y1="${by}" x2="${bx-26}" y2="${by+bh}" stroke="${C.dim}" stroke-width="1.4"/>
+        <text x="${bx-34}" y="${by+bh/2}" fill="${C.dim}" font-size="10" font-weight="800" text-anchor="middle" transform="rotate(-90,${bx-34},${by+bh/2})">HEIGHT: ${sc.hMm} mm (2000 + 100 PLINTH)</text>
+      `;
+    }
+
+    let grid = '';
+    for (let gx = 40; gx < W - 20; gx += 40) grid += `<line x1="${gx}" y1="20" x2="${gx}" y2="${H-20}" stroke="${C.grid}" stroke-width="1"/>`;
+    for (let gy = 40; gy < H - 20; gy += 40) grid += `<line x1="20" y1="${gy}" x2="${W-20}" y2="${gy}" stroke="${C.grid}" stroke-width="1"/>`;
+
+    const svgStr = `
+      <svg id="aaMasterSvg" xmlns="http://www.w3.org/2000/svg"
+           width="${Math.round(W * (forExport ? 1 : state.zoom))}"
+           height="${Math.round(H * (forExport ? 1 : state.zoom))}"
+           viewBox="0 0 ${W} ${H}" style="font-family:'Segoe UI',Arial,sans-serif;background:${C.bg};">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
+        ${grid}
+        <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2"/>
+        <rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${C.border}" stroke-width="1"/>
+        <text x="34" y="42" fill="${C.accent}" font-size="13.5" font-weight="900">ARYAVARTA AUTOMATION — ${state.view.toUpperCase().replace('_',' ')} (${escXml(state.panelType)})</text>
+        <text x="34" y="57" fill="${C.muted}" font-size="9.5">IS/IEC Standard • Wire Code: IS 694:2010 • Make: ${escXml(state.make)} • 415VAC 3Ø+N 50Hz / 24VDC • Scale 1:1 (mm)</text>
+
+        ${backdrop}
+
+        <!-- Translate content inside drawing frame -->
+        <g id="aaSceneRoot" transform="translate(${padX}, ${padY})">
+          ${sc.wires.map(w => renderWireSvg(w)).join('')}
+          ${sc.items.map(it => renderItemSvg(it, C)).join('')}
+        </g>
+
+        <!-- ISO 9001:2015 Title Block -->
+        <g transform="translate(${W - 435}, ${H - 96})">
+          <rect x="0" y="0" width="410" height="72" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1.5"/>
+          <line x1="0" y1="24" x2="410" y2="24" stroke="${C.border}"/>
+          <line x1="0" y1="48" x2="410" y2="48" stroke="${C.border}"/>
+          <line x1="255" y1="24" x2="255" y2="72" stroke="${C.border}"/>
+          <text x="10" y="16" fill="${C.accent}" font-size="11.5" font-weight="900">ARYAVARTA AUTOMATION • CHIKHALI, PUNE</text>
+          <text x="400" y="16" fill="${C.grn}" font-size="8.5" font-weight="800" text-anchor="end">ISO 9001:2015</text>
+          <text x="10" y="40" fill="${C.ink}" font-size="9" font-weight="700">CLIENT: ${escXml(state.company.slice(0,26))}</text>
+          <text x="263" y="40" fill="${C.ink}" font-size="8.5" font-weight="700">DRG: ${meta.drgNo}-${state.view.slice(0,3).toUpperCase()}</text>
+          <text x="10" y="63" fill="${C.muted}" font-size="8.2">www.aryavartaautomation.in | +91 9766037466</text>
+          <text x="263" y="63" fill="${C.muted}" font-size="8.2">REV: 00 | IS/IEC | E-PLAN</text>
+        </g>
+      </svg>
+    `;
+
+    if (!forExport) {
+      host.innerHTML = svgStr;
+      attachCanvasInteractions(padX, padY);
+    }
+    return svgStr;
   }
 
-  // === UPGRADE 1: ONE-CLICK EXCEL FEEDER SCHEDULE & BOM (.CSV) ===
-  function exportCSV() {
-    readInputs();
-    const meta = getElectricalTotals();
-    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const rows = [
-      ['ARYAVARTA AUTOMATION — PRELIMINARY FEEDER SCHEDULE & BOM (ISO 9001:2015)'],
-      ['Website: www.aryavartaautomation.in', 'Contact: +91 9766037466', 'Works: Chikhali, Pune - 411062'],
-      ['Client Company', state.company, 'Industry', state.industry],
-      ['Panel Type', state.panelType, 'Switchgear Make', state.make],
-      ['Incomer Rating', meta.incomerType, 'Busbar Spec', meta.busbarSpec],
-      ['Enclosure Size (mm)', `${meta.totalWidthMm}W x ${meta.heightMm}H x ${meta.depthMm}D (IP-54 CRCA)`, 'Total Load', `${meta.totalRating.toFixed(1)} ${meta.unitLabel} (${meta.totalAmps}A)`],
-      [],
-      ['Tag', 'Feeder Description', 'Rating', 'Unit', 'FLC (Amps)', 'Detected Equipment / Symbol', 'Starter / Type', 'Switchgear Protection', 'Recommended Cable', 'Preferred Make'],
-      ...state.feeders.map(f => [f.id, f.name, f.rating, f.unit, f.amps, detectFeederSymbol(f).badge.replace(/^[^\w]+/, ''), f.type, f.breaker, f.cable, state.make]),
-      [],
-      ['STANDARD PANEL ACCESSORIES INCLUDED'],
-      ['1', 'Main Horizontal & Vertical Electrolytic Copper/Al Busbars with Heat-Shrink Sleeves (R-Y-B-N)', '1 Lot'],
-      ['2', `Multifunction Meter (RS485 Modbus) + 3x Resin Cast CTs (${meta.incomerAmps}/5A Cl 1.0)`, '1 Set'],
-      ['3', 'Type-2 Surge Protection Device (40kA) + R-Y-B LED Phase Indicators + Control MCBs', '1 Set'],
-      ['4', `Fabricated CRCA Enclosure (${meta.totalWidthMm}x${meta.heightMm}x${meta.depthMm}mm), RAL 7035 Powder Coated, 100mm Plinth`, '1 No']
-    ];
-    const csv = '\uFEFF' + rows.map(r => r.map(q).join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Aryavarta_${state.panelType.replace(/\s+/g, '_')}_BOM_Schedule.csv`;
-    a.click();
-    toast('📊 Excel Feeder Schedule & BOM (.csv) downloaded!');
-  }
+  // =========================================================================
+  // INTERACTIVE MOUSE ENGINE: DRAG, RESIZE, WIRE ROUTING & SELECTION
+  // =========================================================================
+  function attachCanvasInteractions(padX, padY) {
+    const svg = document.getElementById('aaMasterSvg');
+    if (!svg) return;
+    const sc = state.scenes[state.view];
 
-  // === UPGRADE 2: SHAREABLE PRE-FILLED QUOTE URL ===
-  function copyShareLink() {
-    readInputs();
-    const payload = {
-      p: state.panelType, m: state.make, i: state.industry, c: state.company, v: state.view,
-      f: state.feeders.map(x => [x.id, x.name, x.rating, x.unit, x.amps, x.breaker, x.type, x.cable])
+    const toMm = (evt) => {
+      const pt = svg.createSVGPoint();
+      pt.x = evt.clientX; pt.y = evt.clientY;
+      const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      return { x: (p.x - padX) / MM, y: (p.y - padY) / MM };
     };
-    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-    const url = `${window.location.origin}${window.location.pathname}?aa_cfg=${encodeURIComponent(encoded)}`;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url).then(() => toast('🔗 Live Share Link copied! Paste it directly on WhatsApp.'));
-    } else {
-      prompt('Copy this live pre-filled quote link:', url);
-    }
-  }
 
-  function loadFromShareLink() {
-    const raw = new URLSearchParams(window.location.search).get('aa_cfg');
-    if (!raw) return false;
-    try {
-      const data = JSON.parse(decodeURIComponent(escape(atob(raw))));
-      const setVal = (sels, val) => { const el = getEl(sels); if (el && val) el.value = val; };
-      setVal(INPUT_SELECTORS.panelType, data.p);
-      setVal(INPUT_SELECTORS.make, data.m);
-      setVal(INPUT_SELECTORS.industry, data.i);
-      setVal(INPUT_SELECTORS.company, data.c);
-      state.panelType = data.p || state.panelType;
-      state.make = data.m || state.make;
-      state.industry = data.i || state.industry;
-      state.company = data.c || state.company;
-      if (Array.isArray(data.f) && data.f.length) {
-        state.feeders = data.f.map(x => ({ id: x[0], name: x[1], rating: x[2], unit: x[3], amps: x[4], breaker: x[5], type: x[6], cable: x[7] }));
+    svg.onmousedown = (e) => {
+      const portEl = e.target.closest('[data-port]');
+      const resEl  = e.target.closest('[data-resize]');
+      const wireEl = e.target.closest('[data-wire]');
+      const itemEl = e.target.closest('[data-id]');
+
+      // 1. Wire Routing Click on Port
+      if (portEl && state.wireMode) {
+        e.stopPropagation();
+        const px = Number(portEl.getAttribute('data-px'));
+        const py = Number(portEl.getAttribute('data-py'));
+        const pid = portEl.getAttribute('data-port');
+        if (!state.wireDraft) {
+          state.wireDraft = { fromId: pid, x: px, y: py };
+          toast('🔌 Start port selected — now click target port to connect wire!');
+        } else {
+          pushUndo();
+          const p = WIRE_PRESETS[state.wirePreset];
+          const wObj = { id: nextUid('w'), fromId: state.wireDraft.fromId, toId: pid, x1: state.wireDraft.x, y1: state.wireDraft.y, x2: px, y2: py, preset: state.wirePreset, label: `${p.code} (${p.size})` };
+          sc.wires.push(wObj);
+          state.wireDraft = null;
+          state.selectedId = wObj.id; state.selectedKind = 'wire';
+          renderCanvas(); renderInspector();
+          toast('✅ Wire routed & tagged!');
+        }
+        return;
       }
-      if (data.v) state.view = data.v;
-      renderEditor();
-      setView(state.view);
-      toast('✅ Loaded shared Aryavarta Panel SLD & GA Configuration!');
-      return true;
-    } catch (e) {
-      return false;
+
+      // 2. Resize Handle Drag
+      if (resEl) {
+        e.stopPropagation();
+        const it = sc.items.find(i => i.id === resEl.getAttribute('data-resize'));
+        if (!it) return;
+        pushUndo();
+        const m = toMm(e);
+        dragAction = { mode: 'resize', item: it, startMmX: m.x, startMmY: m.y, origW: it.w, origH: it.h };
+        return;
+      }
+
+      // 3. Click Wire to Inspect / Edit / Delete
+      if (wireEl) {
+        e.stopPropagation();
+        state.selectedId = wireEl.getAttribute('data-wire');
+        state.selectedKind = 'wire';
+        renderCanvas(); renderInspector();
+        return;
+      }
+
+      // 4. Select & Drag Component
+      if (itemEl) {
+        e.stopPropagation();
+        const it = sc.items.find(i => i.id === itemEl.getAttribute('data-id'));
+        if (!it) return;
+        state.selectedId = it.id; state.selectedKind = 'item';
+        const m = toMm(e);
+        pushUndo();
+        dragAction = { mode: 'drag', item: it, startMmX: m.x, startMmY: m.y, origX: it.x, origY: it.y, moved: false };
+        renderInspector();
+        return;
+      }
+
+      // Click empty background -> Deselect
+      state.selectedId = null; state.selectedKind = null; state.wireDraft = null;
+      renderCanvas(); renderInspector();
+    };
+
+    window.onmousemove = (e) => {
+      if (!dragAction) return;
+      const m = toMm(e);
+      const dx = Math.round((m.x - dragAction.startMmX) / GRID_MM) * GRID_MM;
+      const dy = Math.round((m.y - dragAction.startMmY) / GRID_MM) * GRID_MM;
+      if (dragAction.mode === 'drag') {
+        const prevX = dragAction.item.x, prevY = dragAction.item.y;
+        dragAction.item.x = Math.max(0, dragAction.origX + dx);
+        dragAction.item.y = Math.max(0, dragAction.origY + dy);
+        const shiftX = dragAction.item.x - prevX, shiftY = dragAction.item.y - prevY;
+        if (shiftX || shiftY) {
+          // Auto-follow attached wires!
+          sc.wires.forEach(w => {
+            if (w.fromId === dragAction.item.id) { w.x1 += shiftX; w.y1 += shiftY; }
+            if (w.toId   === dragAction.item.id) { w.x2 += shiftX; w.y2 += shiftY; }
+          });
+          dragAction.moved = true;
+          renderCanvas();
+        }
+      } else if (dragAction.mode === 'resize') {
+        dragAction.item.w = Math.max(25, dragAction.origW + dx);
+        dragAction.item.h = Math.max(25, dragAction.origH + dy);
+        renderCanvas();
+      }
+    };
+
+    window.onmouseup = () => {
+      if (dragAction) {
+        if (!dragAction.moved && dragAction.mode === 'drag') state.history.pop();
+        dragAction = null;
+        renderCanvas();
+        renderInspector();
+      }
+    };
+  }
+
+  // =========================================================================
+  // RIGHT INSPECTOR & LEFT COMPONENT LIBRARY PALETTE
+  // =========================================================================
+  function renderInspector() {
+    const body = document.getElementById('aaInspectorBody');
+    if (!body || state.view === 'standards') return;
+    const sc = state.scenes[state.view];
+
+    if (state.selectedKind === 'item') {
+      const it = sc.items.find(i => i.id === state.selectedId);
+      if (!it) return;
+      body.innerHTML = `
+        <div class="aa-insp-field"><label>Device Tag (IEC)</label><input value="${escXml(it.tag)}" oninput="AA_SLD.editSelected('tag',this.value)"/></div>
+        <div class="aa-insp-field"><label>Label / Rating</label><input value="${escXml(it.label)}" oninput="AA_SLD.editSelected('label',this.value)"/></div>
+        <div class="aa-insp-field"><label>Technical Spec</label><input value="${escXml(it.spec)}" oninput="AA_SLD.editSelected('spec',this.value)"/></div>
+        <div class="aa-insp-row">
+          <div class="aa-insp-field"><label>X Pos (mm)</label><input type="number" step="10" value="${Math.round(it.x)}" oninput="AA_SLD.editSelected('x',Number(this.value))"/></div>
+          <div class="aa-insp-field"><label>Y Pos (mm)</label><input type="number" step="10" value="${Math.round(it.y)}" oninput="AA_SLD.editSelected('y',Number(this.value))"/></div>
+        </div>
+        <div class="aa-insp-row">
+          <div class="aa-insp-field"><label>Width (mm)</label><input type="number" step="5" value="${Math.round(it.w)}" oninput="AA_SLD.editSelected('w',Math.max(20,Number(this.value)))"/></div>
+          <div class="aa-insp-field"><label>Height (mm)</label><input type="number" step="5" value="${Math.round(it.h)}" oninput="AA_SLD.editSelected('h',Math.max(20,Number(this.value)))"/></div>
+        </div>
+        <div class="aa-insp-row" style="margin-top:8px;">
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.rotateSelected()">↻ Rotate 90°</button>
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.duplicateSelected()">📄 Duplicate</button>
+        </div>
+        <button type="button" class="aa-sld-btn" style="width:100%;margin-top:8px;background:#7f1d1d;border-color:#ef4444;color:#fff;" onclick="AA_SLD.deleteSelected()">🗑️ Remove Component</button>
+      `;
+    } else if (state.selectedKind === 'wire') {
+      const w = sc.wires.find(x => x.id === state.selectedId);
+      if (!w) return;
+      body.innerHTML = `
+        <div class="aa-insp-field"><label>Ferrule / Wire Label</label><input value="${escXml(w.label)}" oninput="AA_SLD.editSelected('label',this.value)"/></div>
+        <div class="aa-insp-field"><label>IS 694:2010 Wire Colour</label>
+          <select onchange="AA_SLD.editSelected('preset',this.value)">
+            ${Object.entries(WIRE_PRESETS).map(([k,v]) => `<option value="${k}" ${w.preset===k?'selected':''}>${v.name} (${v.code})</option>`).join('')}
+          </select>
+        </div>
+        <button type="button" class="aa-sld-btn" style="width:100%;margin-top:8px;background:#7f1d1d;border-color:#ef4444;color:#fff;" onclick="AA_SLD.deleteSelected()">🗑️ Delete Wire</button>
+      `;
+    } else {
+      body.innerHTML = `Click any component to <b>drag</b>, <b>resize (mm)</b>, <b>rotate</b>, or <b>delete</b>.<br><br>Click items on the left palette to <b>add</b> them onto the active drawing.<br><br>Turn on <b>🔌 Draw Wire</b> to connect any two component ports using IS 694:2010 wire colors.`;
     }
   }
 
-  // === UPGRADE 3: PRINTABLE MSEDCL POWER-PENALTY & APFC/VFD AUDIT CERTIFICATE ===
-  function openAuditCert() {
-    readInputs();
-    const billEl  = getEl(INPUT_SELECTORS.roiBill);
-    const pfEl    = getEl(INPUT_SELECTORS.roiPf);
-    const motorEl = getEl(INPUT_SELECTORS.roiMotor);
-
-    const monthlyBill = Number(billEl?.value) || Number(prompt('Enter Monthly Electricity Bill (₹):', '450000')) || 450000;
-    const currentPf   = Math.min(0.98, Math.max(0.65, Number(pfEl?.value) || 0.87));
-    const motorKw     = Number(motorEl?.value) || 120;
-    const targetPf    = 0.995;
-
-    // Engineering Power Factor & kVAh Billing Penalty Computation (MSEDCL Tariff Logic)
-    const kvaOld = (motorKw * 0.8) / currentPf;
-    const kvaNew = (motorKw * 0.8) / targetPf;
-    const reqKvar = Math.ceil((motorKw * 0.8 * (Math.tan(Math.acos(currentPf)) - Math.tan(Math.acos(targetPf)))) / 25) * 25;
-    const pfSavingsPct = Math.max(0.03, (1 - (currentPf / targetPf)) * 0.85);
-    const monthlyPfLoss = Math.round(monthlyBill * pfSavingsPct);
-    const annualSavings = monthlyPfLoss * 12;
-    const estApfcCost = Math.max(85000, reqKvar * 1550);
-    const paybackMonths = Math.max(2, (estApfcCost / Math.max(1, monthlyPfLoss))).toFixed(1);
-    const certId = `AA-AUDIT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    const win = window.open('', '_blank', 'width=900,height=780');
-    if (!win) { toast('Please allow pop-ups to print the audit certificate.'); return; }
-    win.document.write(`
-      <!DOCTYPE html><html><head><title>MSEDCL Power-Penalty Audit Certificate | Aryavarta Automation</title>
-      <style>
-        body{font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;margin:0;padding:28px;background:#f8fafc;}
-        .sheet{max-width:800px;margin:0 auto;background:#fff;border:2px solid #0f172a;padding:30px;box-shadow:0 8px 24px rgba(0,0,0,0.08);}
-        .hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0369a1;padding-bottom:14px;margin-bottom:20px;}
-        .brand h1{margin:0;font-size:20px;color:#0369a1;} .brand p{margin:3px 0 0;font-size:11px;color:#475569;}
-        .badge{background:#dcfce7;color:#166534;border:1px solid #16a34a;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;}
-        .title{text-align:center;background:#0f172a;color:#fff;padding:10px;font-size:14px;font-weight:800;letter-spacing:0.6px;margin-bottom:18px;}
-        .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
-        .card{border:1px solid #cbd5e1;border-radius:6px;padding:12px;background:#f8fafc;}
-        .card h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;color:#475569;}
-        .big{font-size:22px;font-weight:900;color:#b91c1c;} .big.green{color:#15803d;}
-        table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px;}
-        th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;} th{background:#e2e8f0;}
-        .foot{display:flex;justify-content:space-between;margin-top:26px;padding-top:14px;border-top:1px dashed #94a3b8;font-size:11px;}
-        .noprint{text-align:center;margin-bottom:14px;}
-        .noprint button{background:#0284c7;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;}
-        @media print{.noprint{display:none;} body{background:#fff;padding:0;} .sheet{box-shadow:none;border:2px solid #000;}}
-      </style></head><body>
-      <div class="noprint"><button onclick="window.print()">🖨️ Print / Save as Executive PDF</button></div>
-      <div class="sheet">
-        <div class="hdr">
-          <div class="brand">
-            <h1>ARYAVARTA AUTOMATION</h1>
-            <p>ISO 9001:2015 Certified | Chikhali, Pune - 411062 | +91 9766037466 | www.aryavartaautomation.in</p>
-          </div>
-          <div class="badge">AUDIT REF: ${certId}</div>
-        </div>
-        <div class="title">PRELIMINARY MSEDCL kVAh PENALTY & APFC PAYBACK AUDIT REPORT</div>
-        <p style="font-size:12.5px;"><b>Prepared For:</b> ${escXml(state.company)} (${escXml(state.industry)}) &nbsp;|&nbsp; <b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</p>
-        <div class="grid">
-          <div class="card"><h4>Estimated Monthly Electricity Wastage</h4><div class="big">₹${monthlyPfLoss.toLocaleString('en-IN')} / month</div><div style="font-size:11px;color:#64748b;">Due to lagging PF (${currentPf}) under kVAh tariff</div></div>
-          <div class="card"><h4>Projected Annual Savings (Target PF 0.995)</h4><div class="big green">₹${annualSavings.toLocaleString('en-IN')} / year</div><div style="font-size:11px;color:#15803d;">Estimated ROI Payback: <b>${paybackMonths} Months</b></div></div>
-        </div>
-        <table>
-          <tr><th>Audit Parameter</th><th>Current Plant Baseline</th><th>Post-Aryavarta APFC Upgrade</th></tr>
-          <tr><td>Monthly Electricity Bill</td><td>₹${monthlyBill.toLocaleString('en-IN')}</td><td>₹${(monthlyBill - monthlyPfLoss).toLocaleString('en-IN')} (Est.)</td></tr>
-          <tr><td>Average Power Factor (PF)</td><td>${currentPf} Lagging</td><td>0.995 Unity (Auto-Regulated)</td></tr>
-          <tr><td>Apparent Demand (kVA)</td><td>${kvaOld.toFixed(1)} kVA</td><td>${kvaNew.toFixed(1)} kVA (${(kvaOld-kvaNew).toFixed(1)} kVA freed)</td></tr>
-          <tr><td>Recommended Solution</td><td colspan="2"><b>${reqKvar} kVAR Detuned (7% Harmonic Reactor) Automatic APFC Panel</b> (${escXml(state.make)} Switchgear) — Budgetary Est: ₹${estApfcCost.toLocaleString('en-IN')}</td></tr>
-        </table>
-        <p style="font-size:11.5px;color:#334155;"><b>Engineering Note:</b> Under MSEDCL kVAh billing, any power factor drop below 0.99 directly inflates billed kVAh units and causes transformer heating. Installing an Aryavarta 7% detuned APFC panel eliminates harmonics and pays back its capital cost in ~${paybackMonths} months.</p>
-        <div class="foot">
-          <div><b>Audited By:</b> Aryavarta Automation Engineering Desk<br>aryavartapune@gmail.com | +91 9766037466</div>
-          <div style="text-align:right;"><b>Plant Director / Maintenance Head Approval</b><br><br>___________________________</div>
-        </div>
-      </div></body></html>
-    `);
-    win.document.close();
+  function buildPaletteUI() {
+    const groups = { outer: 'aaPalOuter', inner_pwr: 'aaPalInnerPwr', inner_plc: 'aaPalInnerPlc' };
+    Object.values(groups).forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ''; });
+    Object.entries(COMP_CATALOG).forEach(([key, c]) => {
+      const host = document.getElementById(groups[c.group]);
+      if (!host) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'aa-pal-btn';
+      btn.innerHTML = `+ ${c.name}<span>${c.w}×${c.h} mm</span>`;
+      btn.onclick = () => addComponentFromPalette(key);
+      host.appendChild(btn);
+    });
   }
 
-  // === UPGRADE 4: ENGLISH / MARATHI / HINDI SWITCHER ===
+  function addComponentFromPalette(typeKey) {
+    if (state.view === 'standards') setView('inner_ga');
+    const c = COMP_CATALOG[typeKey];
+    if (!c) return;
+    pushUndo();
+    const sc = state.scenes[state.view];
+    const item = { id: nextUid('usr'), type: typeKey, x: 420 + (sc.items.length % 5) * 40, y: 420 + (sc.items.length % 5) * 40, w: c.w, h: c.h, tag: c.tag, label: c.name, spec: c.spec, color: c.color || '', rot: 0 };
+    sc.items.push(item);
+    state.selectedId = item.id; state.selectedKind = 'item';
+    renderCanvas(); renderInspector();
+    toast(`✅ Added ${c.name} (${c.w}×${c.h} mm) — drag to position!`);
+  }
+
+  function editSelected(field, val) {
+    const sc = state.scenes[state.view];
+    const list = state.selectedKind === 'wire' ? sc.wires : sc.items;
+    const obj = list.find(x => x.id === state.selectedId);
+    if (!obj) return;
+    obj[field] = val;
+    renderCanvas();
+  }
+  function rotateSelected() {
+    const it = state.scenes[state.view].items.find(x => x.id === state.selectedId);
+    if (!it) return;
+    pushUndo();
+    it.rot = ((it.rot || 0) + 90) % 360;
+    renderCanvas();
+  }
+  function duplicateSelected() {
+    const sc = state.scenes[state.view];
+    const it = sc.items.find(x => x.id === state.selectedId);
+    if (!it) return;
+    pushUndo();
+    const copy = { ...it, id: nextUid('dup'), x: it.x + 60, y: it.y + 60 };
+    sc.items.push(copy);
+    state.selectedId = copy.id;
+    renderCanvas(); renderInspector();
+  }
+  function deleteSelected() {
+    const sc = state.scenes[state.view];
+    pushUndo();
+    if (state.selectedKind === 'wire') {
+      sc.wires = sc.wires.filter(w => w.id !== state.selectedId);
+    } else {
+      sc.items = sc.items.filter(i => i.id !== state.selectedId);
+      sc.wires = sc.wires.filter(w => w.fromId !== state.selectedId && w.toId !== state.selectedId);
+    }
+    state.selectedId = null; state.selectedKind = null;
+    renderCanvas(); renderInspector();
+  }
+
+  // =========================================================================
+  // FEEDER AUTO-GENERATOR, EDITOR, VIEWS, EXPORTS & SHARE LINK
+  // =========================================================================
+  function autoGenerateFeeders() {
+    const { totalLoad, count } = readInputs();
+    const pType = state.panelType.toUpperCase();
+    const weights = Array.from({ length: count }, (_, i) => Math.pow(0.78, i));
+    const wSum = weights.reduce((a, b) => a + b, 0);
+    const names = ['Bleached Oil Pump VFD', 'Slurry Oil Pump VFD', 'Main Feed Pump', 'Process Compressor', 'Cooling Tower Fan', 'Bleacher Agitator', 'Process Heater', 'Air Compressor', 'Plant Lighting DB', 'Future Spare'];
+    const gen = [];
+    for (let i = 0; i < count; i++) {
+      const share = (weights[i] / wSum) * totalLoad;
+      const isSpare = count >= 6 && i === count - 1 && !pType.includes('APFC');
+      if (pType.includes('APFC')) {
+        const kvar = snapToStd(share, STD_APFC_KVAR);
+        const amps = Math.round(kvar * 1.39);
+        gen.push({ id: `C${i+1}`, name: `Step-${i+1} Cap Bank`, rating: kvar, unit: 'kVAR', amps, breaker: `${nextBreaker(amps)}A MCCB`, type: '7% Detuned' });
+      } else {
+        const kw = isSpare ? 7.5 : snapToStd(share, pType.includes('PCC') ? STD_PCC_KW : STD_MOTORS_KW);
+        const amps = Math.round(kw * 1.78);
+        const nm = isSpare ? 'SPARE FEEDER' : (pType.includes('VFD') ? `VFD Drive ${i+1}` : names[i % names.length]);
+        const isVfd = /VFD/i.test(nm) || pType.includes('VFD');
+        const brk = isVfd ? (kw > 15 ? `${nextBreaker(amps)}A MCCB` : `${nextBreaker(amps)}A MCB`) : (kw <= 15 ? `${nextBreaker(amps)}A MPCB` : `${nextBreaker(amps)}A MCCB`);
+        gen.push({ id: `F${i+1}`, name: nm, rating: kw, unit: 'kW', amps, breaker: brk, type: isSpare ? 'SPARE' : (isVfd ? 'VFD Drive' : (kw > 7.5 ? 'Star-Delta' : 'DOL')) });
+      }
+    }
+    state.feeders = gen;
+    renderEditor();
+    rebuildScenesFromModel();
+    renderCanvas();
+    renderInspector();
+  }
+
+  function updateFeeder(idx, field, val) {
+    const f = state.feeders[idx]; if (!f) return;
+    if (field === 'rating') {
+      f.rating = Math.max(0.37, Number(val) || 1);
+      f.amps = Math.round(f.rating * (f.unit === 'kVAR' ? 1.39 : 1.78));
+    } else f[field] = val;
+    const isVfd = detectFeederSymbol(f).kind === 'vfd';
+    f.breaker = isVfd ? (f.rating > 15 ? `${nextBreaker(f.amps)}A MCCB` : `${nextBreaker(f.amps)}A MCB`) : (f.rating <= 15 ? `${nextBreaker(f.amps)}A MPCB` : `${nextBreaker(f.amps)}A MCCB`);
+    const pill = document.getElementById(`aaSymTag_${idx}`);
+    if (pill) pill.textContent = detectFeederSymbol(f).badge;
+    rebuildScenesFromModel();
+    renderCanvas();
+  }
+
+  function addFeeder() {
+    if (state.feeders.length >= 20) return toast('Max 20 feeders on a single drawing.');
+    state.feeders.push({ id: `F${state.feeders.length+1}`, name: `New Pump VFD`, rating: 18.5, unit: 'kW', amps: 33, breaker: '63A MCCB', type: 'VFD Drive' });
+    renderEditor(); rebuildScenesFromModel(); renderCanvas();
+  }
+  function removeFeeder(idx) {
+    if (state.feeders.length <= 1) return;
+    state.feeders.splice(idx, 1);
+    renderEditor(); rebuildScenesFromModel(); renderCanvas();
+  }
+
+  function renderEditor() {
+    const g = document.getElementById('aaFeederEditorGrid');
+    if (!g) return;
+    g.innerHTML = state.feeders.map((f, idx) => `
+      <div class="aa-feeder-card">
+        <div class="aa-feeder-row">
+          <input type="text" value="${escXml(f.name)}" oninput="AA_SLD.updateFeeder(${idx},'name',this.value)"/>
+          <button type="button" class="aa-feeder-del" onclick="AA_SLD.removeFeeder(${idx})">×</button>
+        </div>
+        <div class="aa-feeder-row">
+          <input type="number" step="0.5" value="${f.rating}" oninput="AA_SLD.updateFeeder(${idx},'rating',this.value)" style="max-width:62px;"/>
+          <span style="color:#94a3b8;font-size:11px;font-weight:700;">${f.unit}</span>
+          <input type="text" value="${escXml(f.type)}" oninput="AA_SLD.updateFeeder(${idx},'type',this.value)"/>
+          <span class="aa-sym-pill" id="aaSymTag_${idx}">${detectFeederSymbol(f).badge}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setView(v) {
+    state.view = v; state.selectedId = null; state.wireDraft = null;
+    ['aaTabSld','aaTabOuter','aaTabInner','aaTabStd'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    const map = { sld:'aaTabSld', outer_ga:'aaTabOuter', inner_ga:'aaTabInner', standards:'aaTabStd' };
+    document.getElementById(map[v])?.classList.add('active');
+    const titleEl = document.getElementById('aaActiveDrawingTitle');
+    if (titleEl && I18N[state.lang][{sld:'titleSld',outer_ga:'titleOuter',inner_ga:'titleInner'}[v]]) {
+      titleEl.textContent = I18N[state.lang][{sld:'titleSld',outer_ga:'titleOuter',inner_ga:'titleInner'}[v]];
+    } else if (titleEl && v === 'standards') titleEl.textContent = '📘 IS 694:2010 Wire Code & I/O Terminal Strip Schedule';
+    renderCanvas(); renderInspector();
+  }
+
+  function toggleWireMode() {
+    state.wireMode = !state.wireMode; state.wireDraft = null;
+    const btn = document.getElementById('aaBtnWireMode');
+    if (btn) {
+      btn.textContent = state.wireMode ? '🔌 Draw Wire: ON' : '🔌 Draw Wire: OFF';
+      btn.classList.toggle('aa-mode-active', state.wireMode);
+    }
+    renderCanvas();
+  }
+  function setWirePreset(k) { state.wirePreset = k; }
+  function zoom(delta) { state.zoom = Math.min(2.0, Math.max(0.55, +(state.zoom + delta).toFixed(2))); renderCanvas(); }
+  function toggleTheme() { state.theme = state.theme === 'cad' ? 'blueprint' : 'cad'; renderCanvas(); }
+
   function setLang(lang) {
     state.lang = lang;
-    ['aaLangEn', 'aaLangMr', 'aaLangHi'].forEach(id => document.getElementById(id)?.classList.remove('active'));
-    document.getElementById(lang === 'mr' ? 'aaLangMr' : (lang === 'hi' ? 'aaLangHi' : 'aaLangEn'))?.classList.add('active');
-    const dict = I18N[lang] || I18N.en;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (dict[k]) el.innerHTML = dict[k];
-    });
-    toast(lang === 'mr' ? 'मराठी भाषा सक्रिय केली!' : (lang === 'hi' ? 'हिंदी भाषा सक्रिय हो गई!' : 'English language active!'));
-  }
-
-  // === HIGH-RES PNG & VECTOR SVG EXPORTS (WORKS FOR SLD, OUTER GA & INNER GA) ===
-  function ensureLeadOrConfirm() {
-    const phoneEl = getEl(INPUT_SELECTORS.phone);
-    if (phoneEl && phoneEl.value.trim().length < 10) {
-      const entered = prompt('Enter your 10-digit WhatsApp number to unlock the clean un-watermarked Aryavarta CAD drawing:');
-      if (entered && entered.replace(/\D/g, '').length >= 10) {
-        phoneEl.value = entered.trim();
-        phoneEl.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-    }
+    ['aaLangEn','aaLangMr','aaLangHi'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    document.getElementById(lang==='mr'?'aaLangMr':(lang==='hi'?'aaLangHi':'aaLangEn'))?.classList.add('active');
+    const d = I18N[lang] || I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k]) el.innerHTML = d[k]; });
   }
 
   function downloadSVG() {
-    ensureLeadOrConfirm();
-    const cleanSvg = renderActiveView(true);
-    const blob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
+    if (state.view === 'standards') return toast('Switch to SLD, Outer GA, or Inner GA to export SVG.');
+    const svg = renderCanvas(true);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `Aryavarta_${state.panelType.replace(/\s+/g, '_')}_${state.view.toUpperCase()}.svg`;
+    a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    a.download = `Aryavarta_${state.panelType.replace(/\s+/g,'_')}_${state.view.toUpperCase()}.svg`;
     a.click();
-    renderActiveView(false);
   }
 
   function downloadPNG() {
-    ensureLeadOrConfirm();
-    const cleanSvg = renderActiveView(true);
-    const svgEl = document.getElementById('aaMasterSvg');
-    const W = Number(svgEl.getAttribute('width')), H = Number(svgEl.getAttribute('height')), scale = 2.5;
+    if (state.view === 'standards') return toast('Switch to SLD, Outer GA, or Inner GA to export HD PNG.');
+    const svg = renderCanvas(true);
+    const parser = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
+    const W = Number(parser.getAttribute('width')), H = Number(parser.getAttribute('height')), scale = 2.2;
     const img = new Image();
-    const url = URL.createObjectURL(new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     img.onload = () => {
-      const canvas = document.createElement('canvas');
-      canvas.width = W * scale; canvas.height = H * scale;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(scale, scale);
-      ctx.drawImage(img, 0, 0);
+      const c = document.createElement('canvas'); c.width = W * scale; c.height = H * scale;
+      const ctx = c.getContext('2d'); ctx.scale(scale, scale); ctx.drawImage(img, 0, 0);
       URL.revokeObjectURL(url);
       const a = document.createElement('a');
-      a.download = `Aryavarta_${state.panelType.replace(/\s+/g, '_')}_${state.view.toUpperCase()}_HD.png`;
-      a.href = canvas.toDataURL('image/png', 1.0);
-      a.click();
-      renderActiveView(false);
+      a.download = `Aryavarta_${state.panelType.replace(/\s+/g,'_')}_${state.view.toUpperCase()}_HD.png`;
+      a.href = c.toDataURL('image/png', 1.0); a.click();
     };
     img.src = url;
   }
 
-  function toggleTheme() {
-    state.theme = state.theme === 'cad' ? 'blueprint' : 'cad';
-    renderActiveView();
+  function exportCSV() {
+    const meta = getTotals(), tb = getTbStats();
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      ['ARYAVARTA AUTOMATION — IEC/IS PANEL BOM, FEEDER & TERMINAL SCHEDULE'],
+      ['Client', state.company, 'Panel', state.panelType, 'Make', state.make, 'Incomer', meta.incomerType],
+      [],
+      ['FEEDER SCHEDULE (VFD >15kW = MCCB + Line Filter | <=15kW = MCB + Line Filter)'],
+      ['Tag', 'Feeder Description', 'Rating', 'FLC (A)', 'Protection Device', 'Wire Size (IS 694)', 'Type'],
+      ...state.feeders.map(f => [f.id, f.name, `${f.rating} ${f.unit}`, f.amps, f.breaker, getPowerWireSize(f.amps), f.type]),
+      [],
+      ['PLC I/O & TERMINAL BLOCK SCHEDULE (1 DI=3TB, 1 DO=2TB, 1 AI=2TB, 1 AO=2TB)'],
+      ['Signal', 'Channels', 'Terminal Strip', 'Total TBs', 'Terminal Fuse', 'IS 694 Wire Colour'],
+      ['Digital Input (DI)',  tb.di, 'X7.1', tb.diTb, '500 mA', 'Violet (VT) 0.75 mm²'],
+      ['Digital Output (DO)', tb.do, 'X7.2', tb.doTb, '1 A',    'Dark Blue (BU) 0.75 mm²'],
+      ['Analog Input (AI)',   tb.ai, 'X6.1', tb.aiTb, '100 mA', 'Pink (PK) 0.5 mm²'],
+      ['Analog Output (AO)',  tb.ao, 'X6.2', tb.aoTb, '100 mA', 'Shield Brn/Wht (SH) 0.5 mm²'],
+      [],
+      ['CUSTOMIZED OUTER GA & INNER GA COMPONENTS (mm)'],
+      ['View', 'Tag', 'Component', 'Width (mm)', 'Height (mm)', 'X (mm)', 'Y (mm)', 'Spec'],
+      ...state.scenes.outer_ga.items.map(i => ['Outer GA', i.tag, i.label, i.w, i.h, i.x, i.y, i.spec]),
+      ...state.scenes.inner_ga.items.map(i => ['Inner GA', i.tag, i.label, i.w, i.h, i.x, i.y, i.spec])
+    ];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF' + rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `Aryavarta_${state.panelType.replace(/\s+/g,'_')}_Complete_BOM.csv`;
+    a.click();
+    toast('📊 Complete Feeder + I/O TB + GA BOM (.csv) exported!');
+  }
+
+  function copyShareLink() {
+    const payload = { p: state.panelType, m: state.make, c: state.company, io: state.io, f: state.feeders };
+    const url = `${location.origin}${location.pathname}?aa_v5=${encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(payload)))))}`;
+    navigator.clipboard?.writeText(url).then(() => toast('🔗 Shareable Quote & I/O Link copied!'));
+  }
+
+  function openAuditCert() {
+    const bill = Number(getEl(INPUT_SELECTORS.roiBill)?.value) || Number(prompt('Monthly Electricity Bill (₹):', '450000')) || 450000;
+    const pf = Math.min(0.98, Math.max(0.65, Number(getEl(INPUT_SELECTORS.roiPf)?.value) || 0.87));
+    const loss = Math.round(bill * Math.max(0.03, (1 - pf / 0.995) * 0.85));
+    const win = window.open('', '_blank', 'width=860,height=720');
+    if (!win) { toast('Please allow pop-ups to print the audit certificate.'); return; }
+    win.document.write(`<html><head><title>MSEDCL Audit | Aryavarta</title></head><body style="font-family:Arial;padding:28px;"><h2>ARYAVARTA AUTOMATION — MSEDCL kVAh PENALTY AUDIT</h2><p><b>Client:</b> ${escXml(state.company)} | <b>Current PF:</b> ${pf} | <b>Monthly Wastage:</b> ₹${loss.toLocaleString('en-IN')} | <b>Annual Savings:</b> ₹${(loss*12).toLocaleString('en-IN')}</p><button onclick="window.print()">Print PDF</button></body></html>`);
+    win.document.close();
   }
 
   function getCleanSldSvg() {
     readInputs();
-    return buildSldSVG(true).replace('id="aaMasterSvg"', 'id="aaProposalSvg"');
+    const prev = state.view;
+    state.view = 'sld';
+    const s = renderCanvas(true);
+    state.view = prev;
+    return s.replace('id="aaMasterSvg"', 'id="aaProposalSvg"');
   }
 
   let aaInited = false;
@@ -4448,38 +4924,27 @@ const AA_SLD = (() => {
     if (aaInited) return;
     if (!document.getElementById('aaSldSvgHost')) return;
     aaInited = true;
-    [INPUT_SELECTORS.panelType, INPUT_SELECTORS.totalKw, INPUT_SELECTORS.feeders,
-     INPUT_SELECTORS.make, INPUT_SELECTORS.industry, INPUT_SELECTORS.company].forEach((selList, i) => {
-      const el = getEl(selList);
+    buildPaletteUI();
+    [INPUT_SELECTORS.panelType, INPUT_SELECTORS.totalKw, INPUT_SELECTORS.feeders, INPUT_SELECTORS.make, INPUT_SELECTORS.company].forEach((sels, i) => {
+      const el = getEl(sels);
       if (!el) return;
-      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
-        if (i <= 2) autoGenerateFeeders();
-        else renderActiveView();
-      });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { if (i <= 2) autoGenerateFeeders(); else renderCanvas(); });
     });
-
-    // Auto-inject MSEDCL Audit button into Tab 2 if Patch 3 wasn't manually placed yet
-    if (!document.querySelector('[onclick="AA_SLD.openAuditCert()"]')) {
-      const roiHost = getEl(INPUT_SELECTORS.roiBill)?.closest('section, .tab-content, .card, div');
-      if (roiHost) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'aa-sld-btn aa-btn-amber';
-        btn.style.cssText = 'margin-top:12px;padding:10px 16px;font-size:13px;';
-        btn.setAttribute('data-i18n', 'btnAudit');
-        btn.textContent = I18N.en.btnAudit;
-        btn.onclick = openAuditCert;
-        roiHost.appendChild(btn);
-      }
+    const raw = new URLSearchParams(location.search).get('aa_v5');
+    if (raw) {
+      try {
+        const d = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (d.io) { state.io = d.io; ['DI','DO','AI','AO'].forEach(k => { const el = document.getElementById('aaIo'+k); if(el) el.value = d.io[k.toLowerCase()]; }); }
+        if (Array.isArray(d.f) && d.f.length) { state.feeders = d.f; renderEditor(); rebuildScenesFromModel(); renderCanvas(); return; }
+      } catch (e) {}
     }
-
-    if (!loadFromShareLink()) autoGenerateFeeders();
+    autoGenerateFeeders();
   }
 
   window.addEventListener('DOMContentLoaded', init);
   setTimeout(init, 300);
 
-  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, setView, setLang, toggleTheme, downloadPNG, downloadSVG, exportCSV, copyShareLink, openAuditCert, getCleanSldSvg };
+  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, updateIoCounts, setView, setLang, toggleTheme, toggleWireMode, setWirePreset, zoom, undo, editSelected, rotateSelected, duplicateSelected, deleteSelected, downloadPNG, downloadSVG, exportCSV, copyShareLink, openAuditCert, getCleanSldSvg };
 })();
   </script>
 </body>
