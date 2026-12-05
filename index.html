@@ -87,6 +87,140 @@
         display: none !important;
       }
     }
+
+    /* === ARYAVARTA MASTERPIECE SLD ENGINE STYLES === */
+    .aa-sld-shell {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .aa-sld-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+    .aa-sld-title {
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .aa-sld-badge {
+      background: #0ea5e9;
+      color: #082f49;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .aa-sld-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .aa-sld-btn {
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .aa-sld-btn:hover { background: #334155; border-color: #38bdf8; }
+    .aa-sld-btn-primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .aa-sld-btn-primary:hover { background: #0369a1; }
+    .aa-sld-btn-green {
+      background: #059669;
+      border-color: #34d399;
+      color: #ffffff;
+    }
+    .aa-sld-btn-green:hover { background: #047857; }
+    .aa-sld-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 16px;
+      background: #0b1220;
+      scrollbar-color: #38bdf8 #1e293b;
+    }
+    .aa-sld-viewport svg {
+      display: block;
+      margin: 0 auto;
+      border-radius: 6px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+    .aa-feeder-drawer {
+      background: #111827;
+      border-top: 1px solid #334155;
+      padding: 14px 16px;
+    }
+    .aa-feeder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .aa-feeder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .aa-feeder-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .aa-feeder-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .aa-feeder-card input, .aa-feeder-card select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 4px 6px;
+      font-size: 11px;
+      width: 100%;
+    }
+    .aa-feeder-del {
+      background: #7f1d1d;
+      color: #fecaca;
+      border: none;
+      border-radius: 5px;
+      padding: 3px 7px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
@@ -408,36 +542,41 @@
             </div>
           </div>
 
-          <!-- LIVE SVG SCHEMATIC / GA CARD -->
-          <div class="bg-arya-navy rounded-2xl shadow-lg border border-slate-800 overflow-hidden">
-            <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="font-mono text-xs sm:text-sm font-bold text-white tracking-wide">LIVE INTERACTIVE E-PLAN PREVIEW</span>
+          <!-- === ARYAVARTA MASTERPIECE SLD VIEWPORT & FEEDER SCHEDULE === -->
+          <div class="aa-sld-shell" id="aaSldShell">
+            <div class="aa-sld-toolbar">
+              <div class="aa-sld-title">
+                <span>⚡ Live IEC / E-Plan Single Line Diagram</span>
+                <span class="aa-sld-badge" id="aaSldSummaryBadge">0 Feeders • 0 A</span>
               </div>
-              <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700">
-                <button type="button" id="btnViewSLD" onclick="switchBlueprintMode('SLD')" class="px-2.5 py-1 rounded text-xs font-mono font-semibold bg-sky-600 text-white transition">
-                  <i class="fa-solid fa-diagram-project mr-1"></i>Single Line Diagram (SLD)
-                </button>
-                <button type="button" id="btnViewGA" onclick="switchBlueprintMode('GA')" class="px-2.5 py-1 rounded text-xs font-mono font-semibold text-slate-300 hover:text-white transition">
-                  <i class="fa-solid fa-table-cells mr-1"></i>GA Front Elevation
-                </button>
+              <div class="aa-sld-actions">
+                <button type="button" class="aa-sld-btn" onclick="AA_SLD.toggleTheme()">🎨 CAD / Blueprint</button>
+                <button type="button" class="aa-sld-btn" onclick="AA_SLD.autoGenerateFeeders(true)">🔄 Auto-Grade Feeders</button>
+                <button type="button" class="aa-sld-btn aa-sld-btn-primary" onclick="AA_SLD.downloadPNG()">⬇️ Download HD PNG</button>
+                <button type="button" class="aa-sld-btn aa-sld-btn-green" onclick="AA_SLD.downloadSVG()">📐 Download Vector SVG</button>
               </div>
             </div>
-            <div class="blueprint-grid p-3 sm:p-5 flex items-center justify-center min-h-[370px]">
-              <div id="svgBlueprintContainer" class="w-full overflow-x-auto flex justify-center"></div>
+
+            <!-- Scrollable SVG Viewport so ALL feeders render without clipping -->
+            <div class="aa-sld-viewport" id="aaSldViewport">
+              <div id="aaSldSvgHost"></div>
             </div>
-            <div class="bg-slate-900 px-4 py-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
-              <div id="blueprintTitleStamp">DWG: ARYA-MCC-250 | MAKE: SCHNEIDER</div>
-              <div class="flex items-center gap-3">
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Busbar / Incomer</span>
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Metering</span>
-                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Feeders</span>
+
+            <!-- Editable Individual Feeder Schedule -->
+            <div class="aa-feeder-drawer">
+              <div class="aa-feeder-header">
+                <span>🛠️ Customize Individual Feeders (Live SLD Sync)</span>
+                <button type="button" class="aa-sld-btn" onclick="AA_SLD.addFeeder()">+ Add Feeder</button>
               </div>
+              <div class="aa-feeder-grid" id="aaFeederEditorGrid"></div>
             </div>
           </div>
+          <!-- Hidden legacy hooks: keep existing JS (updateConfiguration / proposal SLD) from throwing -->
+          <div id="svgBlueprintContainer" class="hidden"></div>
+          <span id="blueprintTitleStamp" class="hidden"></span>
 
-          <!-- PRELIMINARY BOM TABLE -->
+          
+<!-- PRELIMINARY BOM TABLE -->
           <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -1493,6 +1632,7 @@
         lblFeeders.textContent = '7. Feeder Count';
       }
       updateConfiguration();
+      if (typeof AA_SLD !== 'undefined') AA_SLD.autoGenerateFeeders();
     }
 
     function syncLoadFromSlider(val) {
@@ -1518,6 +1658,7 @@
       document.getElementById('cfgEnclosure').value = 'IP54';
       document.getElementById('cfgFeeders').value = 12;
       updateConfiguration();
+      if (typeof AA_SLD !== 'undefined') AA_SLD.autoGenerateFeeders();
       showToast('Panel configurator reset to 250 kW MCC defaults.');
     }
 
@@ -1892,12 +2033,11 @@
       document.getElementById('propSpecBusbar').textContent = `${s.busbarMat} (${s.busbarSizeStr})`;
       document.getElementById('propSpecEnclosure').textContent = `${s.ipRating} • ${s.widthMm}×${s.heightMm}×${s.depthMm}mm`;
 
-      const prevMode = currentBlueprintMode;
-      currentBlueprintMode = 'SLD';
-      renderLiveBlueprint();
-      document.getElementById('propSldContainer').innerHTML = document.getElementById('svgBlueprintContainer').innerHTML;
-      currentBlueprintMode = prevMode;
-      renderLiveBlueprint();
+      const propSld = document.getElementById('propSldContainer');
+      propSld.innerHTML = AA_SLD.renderSVG(true); // clean (un-watermarked) copy for the proposal
+      AA_SLD.renderSVG(false);                    // restore live preview
+      const propSvg = propSld.querySelector('svg');
+      if (propSvg) { propSvg.style.maxWidth = '100%'; propSvg.style.height = 'auto'; }
 
       document.getElementById('proposalModal').classList.remove('hidden');
     }
@@ -1999,6 +2139,7 @@
         document.getElementById('cfgFeeders').value = 4;
       }
       updateConfiguration();
+      if (typeof AA_SLD !== 'undefined') AA_SLD.autoGenerateFeeders();
       switchTab('tab-configurator');
       showToast(`Transferred ${mode} ROI specs into Tab 1 Panel Configurator!`);
     }
@@ -3100,6 +3241,584 @@ function runDailyIndustrialLeadRadar() {
       initQrUrlDefault();
       renderOutreachScripts();
     };
+  
+/* === ARYAVARTA MASTERPIECE IEC SLD ENGINE v3.0 === */
+const AA_SLD = (() => {
+  // 1. AUTO-DETECT YOUR EXISTING TAB-1 INPUT IDs (Adjust if your IDs differ)
+  const INPUT_SELECTORS = {
+    panelType: ['#panelType', '#cfgPanelType', '#panel-type', 'select[name="panelType"]'],
+    totalKw:   ['#cfgLoadInput', '#ratingKw', '#totalKw', '#loadKw', '#cfgLoad', 'input[name="ratingKw"]'],
+    feeders:   ['#feederCount', '#numFeeders', '#feeders', '#cfgFeeders', 'input[name="feeders"]'],
+    make:      ['#switchgearMake', '#make', '#cfgMake', 'select[name="make"]'],
+    industry:  ['#industry', '#cfgIndustry', 'select[name="industry"]'],
+    company:   ['#leadCompany', '#companyName', '#clientCompany', 'input[name="company"]'],
+    phone:     ['#leadPhone', '#clientPhone', '#whatsappPhone', 'input[name="phone"]']
+  };
+
+  const STD_BREAKERS = [16, 25, 32, 40, 63, 80, 100, 125, 160, 200, 250, 315, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200];
+  const STD_MOTORS_KW = [1.5, 2.2, 3.7, 5.5, 7.5, 11, 15, 18.5, 22, 30, 37, 45, 55, 75, 90, 110, 132, 160];
+  const STD_APFC_KVAR = [5, 10, 12.5, 15, 20, 25, 50];
+  const STD_PCC_KW    = [15, 25, 35, 50, 75, 100, 125, 150, 200, 250, 315];
+
+  let state = {
+    theme: 'cad', // 'cad' (White Engineering Sheet) or 'blueprint' (Classic Dark Blue)
+    panelType: 'MCC Panel',
+    make: 'Siemens',
+    industry: 'Sugar & Ethanol',
+    company: 'CLIENT PLANT',
+    feeders: []
+  };
+
+  function getEl(list) {
+    for (const sel of list) {
+      const el = document.querySelector(sel);
+      if (el) return el;
+    }
+    return null;
+  }
+
+  function nextBreaker(amps) {
+    const req = amps * 1.25;
+    return STD_BREAKERS.find(b => b >= req) || 3200;
+  }
+
+  function snapToStd(val, stdArr) {
+    return stdArr.reduce((prev, curr) => Math.abs(curr - val) < Math.abs(prev - val) ? curr : prev);
+  }
+
+  function getCableSize(amps) {
+    if (amps <= 16) return '2.5 sq.mm Cu';
+    if (amps <= 25) return '4 sq.mm Cu';
+    if (amps <= 35) return '6 sq.mm Cu';
+    if (amps <= 50) return '10 sq.mm Cu';
+    if (amps <= 70) return '16 sq.mm Al';
+    if (amps <= 95) return '25 sq.mm Al';
+    if (amps <= 125) return '35 sq.mm Al';
+    if (amps <= 160) return '50 sq.mm Al';
+    if (amps <= 200) return '70 sq.mm Al';
+    if (amps <= 250) return '95 sq.mm Al';
+    if (amps <= 320) return '120 sq.mm Al';
+    if (amps <= 400) return '185 sq.mm Al';
+    return '2R x 185 sq.mm';
+  }
+
+  function getBusbarSpec(incomerAmps) {
+    if (incomerAmps <= 250) return '25x6mm Cu (250A)';
+    if (incomerAmps <= 400) return '30x10mm Cu (400A)';
+    if (incomerAmps <= 630) return '50x10mm Cu (630A)';
+    if (incomerAmps <= 800) return '60x10mm Cu (800A)';
+    if (incomerAmps <= 1250) return '2x50x10mm Cu (1250A)';
+    if (incomerAmps <= 1600) return '2x60x10mm Cu (1600A)';
+    return '3x80x10mm Cu (' + incomerAmps + 'A)';
+  }
+
+  function readInputs() {
+    const pEl = getEl(INPUT_SELECTORS.panelType);
+    const kEl = getEl(INPUT_SELECTORS.totalKw);
+    const fEl = getEl(INPUT_SELECTORS.feeders);
+    const mEl = getEl(INPUT_SELECTORS.make);
+    const iEl = getEl(INPUT_SELECTORS.industry);
+    const cEl = getEl(INPUT_SELECTORS.company);
+
+    state.panelType = pEl ? pEl.value : 'MCC Panel';
+    state.make = mEl ? mEl.value : 'Siemens';
+    state.industry = iEl ? iEl.value : 'Industrial Plant';
+    state.company = (cEl && cEl.value.trim()) ? cEl.value.trim().toUpperCase() : 'VALUED CLIENT';
+
+    return {
+      totalLoad: Math.max(15, Number(kEl ? kEl.value : 180) || 180),
+      count: Math.min(24, Math.max(2, Number(fEl ? fEl.value : 8) || 8))
+    };
+  }
+
+  // 2. REALISTIC GRADED FEEDER AUTO-GENERATOR (No Duplicate Equal Ratings!)
+  function autoGenerateFeeders(force = false) {
+    const { totalLoad, count } = readInputs();
+    const pType = state.panelType.toUpperCase();
+    const generated = [];
+
+    // Descending industrial load weights (heavy main drives -> medium -> auxiliary -> spare)
+    const weights = [];
+    for (let i = 0; i < count; i++) {
+      weights.push(Math.pow(0.76, i));
+    }
+    const weightSum = weights.reduce((a, b) => a + b, 0);
+
+    const mccNames = ['Main Mill / Feed Pump', 'Process Compressor', 'Transfer Pump-1', 'Agitator Drive', 'Cooling Tower Fan', 'Circulation Pump', 'Conveyor Motor', 'Dosing / Aux Pump', 'Exhaust Blower', 'Utility Pump'];
+    const pccNames = ['Sub-MCC-1 (Process)', 'Sub-MCC-2 (Utility)', 'APFC Panel Feeder', 'Boiler / Chiller DB', 'VFD Drive Panel', 'Plant Lighting DB', 'Compressor House', 'ETP / WTP Panel', 'Workshop DB', 'Future Expansion'];
+    const vfdNames = ['Main Feed VFD', 'ID / FD Blower VFD', 'Process Pump VFD', 'Centrifuge / Mill VFD', 'Conveyor Speed VFD', 'Agitator VFD', 'Chilled Water VFD', 'Dosing Pump VFD'];
+    const plcNames = ['Main PLC CPU Rack', 'Digital Input (32 DI)', 'Digital Output (32 DO)', 'Analog AI/AO Module', '10" HMI & Ethernet', '24V DC Redundant SMPS', 'Field Marshalling TB', 'SCADA / IIoT Gateway'];
+
+    for (let i = 0; i < count; i++) {
+      const isLastSpare = (count >= 6 && i === count - 1 && !pType.includes('APFC') && !pType.includes('PLC'));
+      const rawShare = (weights[i] / weightSum) * totalLoad;
+
+      if (pType.includes('APFC')) {
+        // Classic stepped capacitor bank (1:2:2:4 binary steps)
+        const kvar = snapToStd(rawShare, STD_APFC_KVAR);
+        const amps = Math.round(kvar * 1.39);
+        generated.push({
+          id: `C${i + 1}`,
+          name: `Step-${i + 1} Cap Bank`,
+          rating: kvar,
+          unit: 'kVAR',
+          amps,
+          breaker: `${nextBreaker(amps)}A MCCB`,
+          type: '7% Detuned',
+          cable: getCableSize(amps)
+        });
+      } else if (pType.includes('PCC')) {
+        const kw = isLastSpare ? 50 : snapToStd(rawShare, STD_PCC_KW);
+        const amps = Math.round(kw * 1.65);
+        const brk = nextBreaker(amps);
+        generated.push({
+          id: `F${i + 1}`,
+          name: isLastSpare ? 'SPARE FEEDER' : (pccNames[i % pccNames.length]),
+          rating: kw,
+          unit: 'kW',
+          amps,
+          breaker: brk >= 800 ? `${brk}A ACB` : `${brk}A MCCB`,
+          type: isLastSpare ? 'SPARE' : 'Outgoing MCCB',
+          cable: getCableSize(amps)
+        });
+      } else if (pType.includes('VFD')) {
+        const kw = isLastSpare ? 15 : snapToStd(rawShare, STD_MOTORS_KW);
+        const amps = Math.round(kw * 1.85);
+        generated.push({
+          id: `V${i + 1}`,
+          name: isLastSpare ? 'SPARE VFD BAY' : (vfdNames[i % vfdNames.length]),
+          rating: kw,
+          unit: 'kW',
+          amps,
+          breaker: `${nextBreaker(amps)}A SFU/MCCB`,
+          type: isLastSpare ? 'SPARE' : 'AC VFD + Choke',
+          cable: getCableSize(amps)
+        });
+      } else if (pType.includes('PLC')) {
+        generated.push({
+          id: `P${i + 1}`,
+          name: plcNames[i % plcNames.length],
+          rating: i === 5 ? 20 : 6,
+          unit: 'A',
+          amps: i === 5 ? 20 : 6,
+          breaker: i === 5 ? '20A 2P MCB' : '6A 2P MCB',
+          type: i < 4 ? 'I/O Module' : 'Control Power',
+          cable: '1.5 sq.mm Shld'
+        });
+      } else {
+        // Default MCC Panel with authentic DOL / Star-Delta / Soft-Starter grading
+        const kw = isLastSpare ? 11 : snapToStd(rawShare, STD_MOTORS_KW);
+        const amps = Math.round(kw * 1.75);
+        let starter = 'DOL Starter';
+        if (isLastSpare) starter = 'SPARE';
+        else if (kw > 45) starter = 'Soft Starter';
+        else if (kw > 7.5) starter = 'Star-Delta';
+        generated.push({
+          id: `M${i + 1}`,
+          name: isLastSpare ? 'SPARE FEEDER' : (mccNames[i % mccNames.length]),
+          rating: kw,
+          unit: 'kW',
+          amps,
+          breaker: kw <= 15 ? `${nextBreaker(amps)}A MPCB` : `${nextBreaker(amps)}A MCCB`,
+          type: starter,
+          cable: getCableSize(amps)
+        });
+      }
+    }
+
+    state.feeders = generated;
+    renderEditor();
+    renderSVG();
+  }
+
+  function updateFeeder(idx, field, val) {
+    const f = state.feeders[idx];
+    if (!f) return;
+    if (field === 'rating') {
+      const num = Math.max(1, Number(val) || 1);
+      f.rating = num;
+      const mult = f.unit === 'kVAR' ? 1.39 : (f.unit === 'A' ? 1 : 1.75);
+      f.amps = Math.round(num * mult);
+      const brk = nextBreaker(f.amps);
+      f.breaker = f.unit === 'A' ? `${brk}A MCB` : (brk >= 800 ? `${brk}A ACB` : `${brk}A MCCB`);
+      f.cable = f.unit === 'A' ? '1.5 sq.mm Shld' : getCableSize(f.amps);
+    } else {
+      f[field] = val;
+    }
+    renderSVG();
+  }
+
+  function addFeeder() {
+    if (state.feeders.length >= 24) return alert('Maximum 24 feeders per single sheet for clean readability.');
+    const last = state.feeders[state.feeders.length - 1] || { id: 'F1', name: 'New Feeder', rating: 15, unit: 'kW', amps: 26, breaker: '40A MCCB', type: 'Star-Delta', cable: '6 sq.mm Cu' };
+    state.feeders.push({
+      ...last,
+      id: last.id.charAt(0) + (state.feeders.length + 1),
+      name: `Added Feeder ${state.feeders.length + 1}`
+    });
+    renderEditor();
+    renderSVG();
+  }
+
+  function removeFeeder(idx) {
+    if (state.feeders.length <= 1) return;
+    state.feeders.splice(idx, 1);
+    renderEditor();
+    renderSVG();
+  }
+
+  function renderEditor() {
+    const grid = document.getElementById('aaFeederEditorGrid');
+    if (!grid) return;
+    grid.innerHTML = state.feeders.map((f, idx) => `
+      <div class="aa-feeder-card">
+        <div class="aa-feeder-row">
+          <input type="text" value="${f.name}" onchange="AA_SLD.updateFeeder(${idx},'name',this.value)" title="Feeder Name" />
+          <button type="button" class="aa-feeder-del" onclick="AA_SLD.removeFeeder(${idx})" title="Remove">×</button>
+        </div>
+        <div class="aa-feeder-row">
+          <input type="number" step="0.5" value="${f.rating}" onchange="AA_SLD.updateFeeder(${idx},'rating',this.value)" style="max-width:72px;" />
+          <span style="color:#94a3b8;font-size:11px;font-weight:700;">${f.unit}</span>
+          <input type="text" value="${f.type}" onchange="AA_SLD.updateFeeder(${idx},'type',this.value)" />
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // 3. MASTERPIECE IEC / E-PLAN SVG GENERATOR
+  function renderSVG(hideWatermark = false) {
+    readInputs();
+    const host = document.getElementById('aaSldSvgHost');
+    if (!host) return;
+
+    const pType = state.panelType.toUpperCase();
+    const isBlue = state.theme === 'blueprint';
+    const C = isBlue ? {
+      bg: '#0a1f44', grid: 'rgba(56,189,248,0.09)', border: '#7dd3fc', ink: '#e0f2fe',
+      muted: '#93c5fd', accent: '#38bdf8', red: '#f87171', yel: '#facc15', blu: '#60a5fa',
+      grn: '#4ade80', boxFill: '#0f2d5e', titleBg: '#0c2550'
+    } : {
+      bg: '#ffffff', grid: '#f1f5f9', border: '#0f172a', ink: '#0f172a',
+      muted: '#475569', accent: '#0369a1', red: '#dc2626', yel: '#ca8a04', blu: '#2563eb',
+      grn: '#15803d', boxFill: '#f8fafc', titleBg: '#f8fafc'
+    };
+
+    const count = state.feeders.length;
+    const totalRating = state.feeders.reduce((sum, f) => sum + (f.type === 'SPARE' ? 0 : Number(f.rating)), 0);
+    const totalAmps = state.feeders.reduce((sum, f) => sum + (f.type === 'SPARE' ? 0 : Number(f.amps)), 0);
+    const incomerAmps = pType.includes('PLC') ? 63 : nextBreaker(totalAmps * 0.85); // 0.85 diversity factor
+    const incomerType = pType.includes('PLC') ? '63A 2P MCB' : (incomerAmps >= 800 ? `${incomerAmps}A 4P EDO ACB` : `${incomerAmps}A 4P MCCB`);
+    const busbarSpec = pType.includes('PLC') ? '230V AC / 24V DC Control Bus' : `415V, 3Ø, 50Hz • ${getBusbarSpec(incomerAmps)}`;
+    const unitLabel = state.feeders[0]?.unit || 'kW';
+
+    const badge = document.getElementById('aaSldSummaryBadge');
+    if (badge) badge.textContent = `${count} Feeders • ${totalRating.toFixed(1)} ${unitLabel} • Incomer ${incomerType}`;
+
+    // Dynamic width guarantees ALL feeders render crisply with zero overlap
+    const feederSpacing = 148;
+    const leftMargin = 220;
+    const rightMargin = 80;
+    const W = Math.max(1120, leftMargin + count * feederSpacing + rightMargin);
+    const H = 680;
+    const busY = 250;
+    const startX = leftMargin + 60;
+    const endX = startX + (count - 1) * feederSpacing;
+    const incomerX = Math.max(185, Math.min(startX + 120, Math.round((startX + endX) / 2)));
+    const drgNo = `AA-${pType.slice(0,3)}-${new Date().getFullYear()}-${String(Math.round(totalRating)).padStart(3,'0')}`;
+
+    // Build CAD Grid & Zone Markers
+    let gridLines = '';
+    for (let gx = 40; gx < W - 20; gx += 40) gridLines += `<line x1="${gx}" y1="20" x2="${gx}" y2="${H-20}" stroke="${C.grid}" stroke-width="1"/>`;
+    for (let gy = 40; gy < H - 20; gy += 40) gridLines += `<line x1="20" y1="${gy}" x2="${W-20}" y2="${gy}" stroke="${C.grid}" stroke-width="1"/>`;
+
+    const zones = Math.max(6, Math.floor((W - 40) / 140));
+    let zoneMarkup = '';
+    for (let z = 0; z < zones; z++) {
+      const zx = 20 + z * ((W - 40) / zones);
+      zoneMarkup += `<text x="${zx + (W - 40)/(zones*2)}" y="14" fill="${C.muted}" font-size="9" text-anchor="middle" font-weight="700">${z + 1}</text>`;
+      if (z > 0) zoneMarkup += `<line x1="${zx}" y1="4" x2="${zx}" y2="20" stroke="${C.border}" stroke-width="0.8"/>`;
+    }
+
+    // Build Individual Graded Feeders
+    let feedersSvg = '';
+    state.feeders.forEach((f, idx) => {
+      const x = startX + idx * feederSpacing;
+      const isSpare = f.type.toUpperCase().includes('SPARE');
+      const strokeDash = isSpare ? 'stroke-dasharray="5,4"' : '';
+
+      // Tap-off vertical drop from R-Y-B Busbar
+      let symbolSvg = `
+        <circle cx="${x}" cy="${busY}" r="3.5" fill="${C.ink}"/>
+        <line x1="${x}" y1="${busY}" x2="${x}" y2="${busY + 42}" stroke="${C.ink}" stroke-width="1.8" ${strokeDash}/>
+        <!-- Breaker / MPCB / MCCB IEC Symbol -->
+        <line x1="${x - 5}" y1="${busY + 42}" x2="${x + 5}" y2="${busY + 52}" stroke="${C.ink}" stroke-width="1.8"/>
+        <line x1="${x + 5}" y1="${busY + 42}" x2="${x - 5}" y2="${busY + 52}" stroke="${C.ink}" stroke-width="1.8"/>
+        <line x1="${x}" y1="${busY + 52}" x2="${x - 10}" y2="${busY + 72}" stroke="${C.ink}" stroke-width="1.8"/>
+        <circle cx="${x}" cy="${busY + 74}" r="2.2" fill="${C.ink}"/>
+        <text x="${x + 12}" y="${busY + 62}" fill="${C.accent}" font-size="9.5" font-weight="700">${f.breaker}</text>
+      `;
+
+      if (pType.includes('APFC')) {
+        // Capacitor Duty Contactor + 7% Detuned Reactor Coil + Capacitor Bank
+        symbolSvg += `
+          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 105}" stroke="${C.ink}" stroke-width="1.6"/>
+          <rect x="${x - 12}" y="${busY + 105}" width="24" height="18" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.4"/>
+          <text x="${x}" y="${busY + 117}" fill="${C.ink}" font-size="8.5" text-anchor="middle" font-weight="700">KM${idx+1}</text>
+          <line x1="${x}" y1="${busY + 123}" x2="${x}" y2="${busY + 142}" stroke="${C.ink}" stroke-width="1.6"/>
+          <!-- 7% Harmonic Detuned Reactor Coil -->
+          <path d="M ${x} ${busY+142} c 10,0 10,10 0,10 c 10,0 10,10 0,10 c 10,0 10,10 0,10" fill="none" stroke="${C.accent}" stroke-width="1.8"/>
+          <text x="${x + 14}" y="${busY + 160}" fill="${C.muted}" font-size="8.5">7% DR</text>
+          <line x1="${x}" y1="${busY + 172}" x2="${x}" y2="${busY + 195}" stroke="${C.ink}" stroke-width="1.6"/>
+          <!-- Capacitor Parallel Plates -->
+          <line x1="${x - 15}" y1="${busY + 195}" x2="${x + 15}" y2="${busY + 195}" stroke="${C.ink}" stroke-width="2.6"/>
+          <line x1="${x - 15}" y1="${busY + 204}" x2="${x + 15}" y2="${busY + 204}" stroke="${C.ink}" stroke-width="2.6"/>
+          <line x1="${x}" y1="${busY + 204}" x2="${x}" y2="${busY + 225}" stroke="${C.ink}" stroke-width="1.6"/>
+        `;
+      } else if (pType.includes('VFD')) {
+        // VFD Drive Box (AC/DC/AC) + Motor + Modbus Dashed Line
+        symbolSvg += `
+          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 108}" stroke="${C.ink}" stroke-width="1.6" ${strokeDash}/>
+          <rect x="${x - 24}" y="${busY + 108}" width="48" height="44" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.8" ${strokeDash}/>
+          <line x1="${x - 24}" y1="${busY + 152}" x2="${x + 24}" y2="${busY + 108}" stroke="${C.muted}" stroke-width="1"/>
+          <text x="${x - 11}" y="${busY + 124}" fill="${C.ink}" font-size="9" font-weight="700" text-anchor="middle">~</text>
+          <text x="${x + 11}" y="${busY + 146}" fill="${C.accent}" font-size="9" font-weight="700" text-anchor="middle">VFD</text>
+          <line x1="${x}" y1="${busY + 152}" x2="${x}" y2="${busY + 188}" stroke="${C.ink}" stroke-width="1.6" ${strokeDash}/>
+          <circle cx="${x}" cy="${busY + 208}" r="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8" ${strokeDash}/>
+          <text x="${x}" y="${busY + 206}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">M</text>
+          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8.5" text-anchor="middle">3~</text>
+          <line x1="${x + 24}" y1="${busY + 130}" x2="${x + 48}" y2="${busY + 130}" stroke="${C.grn}" stroke-width="1.1" stroke-dasharray="3,2"/>
+          <text x="${x + 27}" y="${busY + 125}" fill="${C.grn}" font-size="7.5">RS485</text>
+        `;
+      } else if (pType.includes('PCC')) {
+        // Outgoing PCC Sub-Distribution Feeder with CT + Ammeter + Cable Arrow
+        symbolSvg += `
+          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 195}" stroke="${C.ink}" stroke-width="1.8" ${strokeDash}/>
+          <circle cx="${x}" cy="${busY + 112}" r="6" fill="none" stroke="${C.accent}" stroke-width="1.4"/>
+          <line x1="${x + 6}" y1="${busY + 112}" x2="${x + 22}" y2="${busY + 112}" stroke="${C.accent}" stroke-width="1.2"/>
+          <circle cx="${x + 31}" cy="${busY + 112}" r="9" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.3"/>
+          <text x="${x + 31}" y="${busY + 115}" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">A</text>
+          <!-- Cable Outgoing Arrow -->
+          <polygon points="${x},${busY+212} ${x-6},${busY+196} ${x+6},${busY+196}" fill="${C.ink}"/>
+        `;
+      } else if (pType.includes('PLC')) {
+        // PLC / I/O Rack Module Block
+        symbolSvg += `
+          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 115}" stroke="${C.ink}" stroke-width="1.6"/>
+          <rect x="${x - 32}" y="${busY + 115}" width="64" height="68" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.6"/>
+          <text x="${x}" y="${busY + 142}" fill="${C.accent}" font-size="9" font-weight="800" text-anchor="middle">${f.id}</text>
+          <text x="${x}" y="${busY + 158}" fill="${C.ink}" font-size="8.5" text-anchor="middle">${f.type}</text>
+          <line x1="${x}" y1="${busY + 183}" x2="${x}" y2="${busY + 210}" stroke="${C.grn}" stroke-width="1.4" stroke-dasharray="3,2"/>
+          <rect x="${x - 16}" y="${busY + 210}" width="32" height="14" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.2"/>
+          <text x="${x}" y="${busY + 220}" fill="${C.muted}" font-size="8" text-anchor="middle">TB-${idx+1}</text>
+        `;
+      } else {
+        // MCC Panel: Contactor + Thermal Overload Relay (OLR) + 3-Phase Motor
+        symbolSvg += `
+          <line x1="${x}" y1="${busY + 76}" x2="${x}" y2="${busY + 105}" stroke="${C.ink}" stroke-width="1.6" ${strokeDash}/>
+          <rect x="${x - 14}" y="${busY + 105}" width="28" height="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.4" ${strokeDash}/>
+          <text x="${x}" y="${busY + 118}" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">${f.type === 'Star-Delta' ? 'Y/Δ' : 'K' + (idx+1)}</text>
+          <line x1="${x}" y1="${busY + 125}" x2="${x}" y2="${busY + 146}" stroke="${C.ink}" stroke-width="1.6" ${strokeDash}/>
+          <!-- Overload Relay Zig-Zag -->
+          <polyline points="${x},${busY+146} ${x-7},${busY+151} ${x+7},${busY+157} ${x-7},${busY+163} ${x},${busY+168}" fill="none" stroke="${C.red}" stroke-width="1.6"/>
+          <text x="${x + 12}" y="${busY + 160}" fill="${C.muted}" font-size="8">OLR</text>
+          <line x1="${x}" y1="${busY + 168}" x2="${x}" y2="${busY + 188}" stroke="${C.ink}" stroke-width="1.6" ${strokeDash}/>
+          <circle cx="${x}" cy="${busY + 208}" r="20" fill="${C.boxFill}" stroke="${C.ink}" stroke-width="1.8" ${strokeDash}/>
+          <text x="${x}" y="${busY + 206}" fill="${C.ink}" font-size="11" font-weight="800" text-anchor="middle">M</text>
+          <text x="${x}" y="${busY + 219}" fill="${C.muted}" font-size="8.5" text-anchor="middle">3~</text>
+        `;
+      }
+
+      // Standardized Engineering Spec Block Underneath Each Feeder
+      const labelY = busY + 245;
+      feedersSvg += `
+        <g>
+          ${symbolSvg}
+          <rect x="${x - 64}" y="${labelY}" width="128" height="72" rx="4" fill="${C.boxFill}" stroke="${C.muted}" stroke-width="0.9"/>
+          <text x="${x}" y="${labelY + 14}" fill="${C.accent}" font-size="9.5" font-weight="800" text-anchor="middle">${f.id} • ${f.rating} ${f.unit} (${f.amps}A)</text>
+          <text x="${x}" y="${labelY + 28}" fill="${C.ink}" font-size="9" font-weight="700" text-anchor="middle">${f.name.slice(0, 19)}</text>
+          <text x="${x}" y="${labelY + 42}" fill="${C.muted}" font-size="8.5" text-anchor="middle">${f.type}</text>
+          <text x="${x}" y="${labelY + 56}" fill="${C.grn}" font-size="8.2" font-weight="600" text-anchor="middle">Cable: ${f.cable}</text>
+        </g>
+      `;
+    });
+
+    // Optional Light Preview Watermark (Removed when user downloads after unlocking)
+    const watermarkSvg = hideWatermark ? '' : `
+      <text x="${W/2}" y="${H/2 + 20}" fill="${C.muted}" opacity="0.08" font-size="56" font-weight="900"
+            text-anchor="middle" transform="rotate(-18, ${W/2}, ${H/2})">ARYAVARTA AUTOMATION • PRELIMINARY E-PLAN SLD</text>
+    `;
+
+    // Complete Masterpiece SVG Assembly
+    const svgCode = `
+      <svg id="aaMasterSldSvg" xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="font-family: 'Segoe UI', Arial, sans-serif;">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
+        ${gridLines}
+        <!-- Outer Double Engineering CAD Border -->
+        <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2"/>
+        <rect x="20" y="20" width="${W-40}" height="${H-40}" fill="none" stroke="${C.border}" stroke-width="1.2"/>
+        ${zoneMarkup}
+        ${watermarkSvg}
+
+        <!-- TOP HEADER & INCOMER SECTION -->
+        <text x="36" y="48" fill="${C.accent}" font-size="14" font-weight="800">SINGLE LINE DIAGRAM — ${state.panelType.toUpperCase()}</text>
+        <text x="36" y="65" fill="${C.muted}" font-size="10.5">Make: ${state.make} | System: 415V AC, 3-Phase, 4-Wire, 50Hz, IP-54 CRCA Sheet Steel (1.6/2.0mm) | IEC 61439 Compliant</text>
+
+        <!-- INCOMING SUPPLY & PROTECTION -->
+        <text x="${incomerX}" y="62" fill="${C.ink}" font-size="10.5" font-weight="800" text-anchor="middle">INCOMING 415V, 3Ø, 50Hz SUPPLY</text>
+        <polygon points="${incomerX},82 ${incomerX-6},70 ${incomerX+6},70" fill="${C.accent}"/>
+        <line x1="${incomerX}" y1="82" x2="${incomerX}" y2="112" stroke="${C.ink}" stroke-width="2.4"/>
+
+        <!-- Incomer Breaker Symbol -->
+        <line x1="${incomerX-7}" y1="112" x2="${incomerX+7}" y2="126" stroke="${C.ink}" stroke-width="2.4"/>
+        <line x1="${incomerX+7}" y1="112" x2="${incomerX-7}" y2="126" stroke="${C.ink}" stroke-width="2.4"/>
+        <line x1="${incomerX}" y1="126" x2="${incomerX-14}" y2="152" stroke="${C.ink}" stroke-width="2.4"/>
+        <circle cx="${incomerX}" cy="155" r="3" fill="${C.ink}"/>
+        <text x="${incomerX + 18}" y="132" fill="${C.accent}" font-size="11" font-weight="800">INCOMER: ${incomerType}</text>
+        <text x="${incomerX + 18}" y="147" fill="${C.muted}" font-size="9.5">Breaking Cap: ${incomerAmps >= 800 ? '50kA' : '36kA'} • ${state.make}</text>
+
+        <!-- Metering CTs + MFM + R-Y-B Lamps + SPD -->
+        <line x1="${incomerX}" y1="158" x2="${incomerX}" y2="${busY}" stroke="${C.ink}" stroke-width="2.4"/>
+        <circle cx="${incomerX}" cy="186" r="8" fill="none" stroke="${C.accent}" stroke-width="1.6"/>
+        <line x1="${incomerX + 8}" y1="186" x2="${incomerX + 46}" y2="186" stroke="${C.accent}" stroke-width="1.3"/>
+        <rect x="${incomerX + 46}" y="172" width="110" height="28" rx="4" fill="${C.boxFill}" stroke="${C.accent}" stroke-width="1.4"/>
+        <text x="${incomerX + 101}" y="185" fill="${C.ink}" font-size="9.5" font-weight="800" text-anchor="middle">MFM (RS485)</text>
+        <text x="${incomerX + 101}" y="196" fill="${C.muted}" font-size="8" text-anchor="middle">CT: ${incomerAmps}/5A Cl 1.0</text>
+
+        <!-- Left side SPD + R-Y-B Indication -->
+        <line x1="${incomerX}" y1="186" x2="${incomerX - 42}" y2="186" stroke="${C.muted}" stroke-width="1.2"/>
+        <rect x="${incomerX - 134}" y="172" width="92" height="28" rx="4" fill="${C.boxFill}" stroke="${C.muted}" stroke-width="1.2"/>
+        <text x="${incomerX - 88}" y="185" fill="${C.ink}" font-size="8.5" font-weight="700" text-anchor="middle">R-Y-B Lamps +</text>
+        <text x="${incomerX - 88}" y="196" fill="${C.muted}" font-size="8" text-anchor="middle">Type-2 SPD (40kA)</text>
+
+        <!-- MAIN 3-PHASE HORIZONTAL BUSBAR (R-Y-B) -->
+        <line x1="60" y1="${busY - 5}" x2="${W - 45}" y2="${busY - 5}" stroke="${C.red}" stroke-width="3"/>
+        <line x1="60" y1="${busY}"     x2="${W - 45}" y2="${busY}"     stroke="${C.yel}" stroke-width="3"/>
+        <line x1="60" y1="${busY + 5}" x2="${W - 45}" y2="${busY + 5}" stroke="${C.blu}" stroke-width="3"/>
+        <rect x="36" y="${busY - 34}" width="215" height="22" rx="3" fill="${C.boxFill}" stroke="${C.border}" stroke-width="1"/>
+        <text x="44" y="${busY - 19}" fill="${C.ink}" font-size="9.5" font-weight="800">BUSBAR: ${busbarSpec}</text>
+
+        <!-- ALL OUTGOING FEEDERS -->
+        ${feedersSvg}
+
+        <!-- CONTINUOUS EARTH BUSBAR -->
+        <line x1="36" y1="${H - 96}" x2="${W - 445}" y2="${H - 96}" stroke="${C.grn}" stroke-width="2" stroke-dasharray="10,4"/>
+        <text x="40" y="${H - 80}" fill="${C.grn}" font-size="9.5" font-weight="700">PE EARTH BUSBAR (25x6mm Cu) — DOUBLE BODY EARTHING TERMINALS PROVIDED</text>
+
+        <!-- ENGINEERING LEGEND BOX (BOTTOM LEFT) -->
+        <rect x="36" y="${H - 70}" width="360" height="42" rx="3" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1"/>
+        <text x="46" y="${H - 53}" fill="${C.ink}" font-size="9" font-weight="700">DESIGN NOTES: Ambient 45°C • Busbar Sleeved R-Y-B-N • Ferruled Wiring</text>
+        <text x="46" y="${H - 38}" fill="${C.muted}" font-size="8.5">Total Connected Load: ${totalRating.toFixed(1)} ${unitLabel} | Est. Full Load Current: ${totalAmps} A | Feeders: ${count}</text>
+
+        <!-- OFFICIAL ARYAVARTA AUTOMATION TITLE BLOCK (BOTTOM RIGHT) -->
+        <g transform="translate(${W - 430}, ${H - 102})">
+          <rect x="0" y="0" width="404" height="76" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1.5"/>
+          <line x1="0" y1="26" x2="404" y2="26" stroke="${C.border}" stroke-width="1"/>
+          <line x1="0" y1="52" x2="404" y2="52" stroke="${C.border}" stroke-width="1"/>
+          <line x1="255" y1="26" x2="255" y2="76" stroke="${C.border}" stroke-width="1"/>
+
+          <text x="10" y="17" fill="${C.accent}" font-size="12" font-weight="900">ARYAVARTA AUTOMATION • CHIKHALI, PUNE</text>
+          <text x="394" y="17" fill="${C.grn}" font-size="9" font-weight="800" text-anchor="end">ISO 9001:2015</text>
+
+          <text x="10" y="42" fill="${C.ink}" font-size="9.5" font-weight="700">CLIENT: ${state.company.slice(0, 26)}</text>
+          <text x="263" y="42" fill="${C.ink}" font-size="9" font-weight="700">DRG: ${drgNo}</text>
+
+          <text x="10" y="67" fill="${C.muted}" font-size="8.5">www.aryavartaautomation.in | +91 9766037466</text>
+          <text x="263" y="67" fill="${C.muted}" font-size="8.5">REV: 00 | NTS | E-PLAN</text>
+        </g>
+      </svg>
+    `;
+
+    host.innerHTML = svgCode;
+    return svgCode;
+  }
+
+  // 4. HIGH-RES PNG (3x SCALE) & VECTOR SVG DOWNLOADERS
+  function ensureLeadOrConfirm() {
+    const phoneEl = getEl(INPUT_SELECTORS.phone);
+    if (phoneEl && phoneEl.value.trim().length < 10) {
+      const entered = prompt('Enter your 10-digit WhatsApp number to unlock the clean, un-watermarked Aryavarta SLD drawing:');
+      if (entered && entered.replace(/\D/g, '').length >= 10) {
+        phoneEl.value = entered.trim();
+        phoneEl.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+  }
+
+  function downloadSVG() {
+    ensureLeadOrConfirm();
+    const cleanSvg = renderSVG(true);
+    const blob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Aryavarta_${state.panelType.replace(/\s+/g, '_')}_SLD.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+    renderSVG(false);
+  }
+
+  function downloadPNG() {
+    ensureLeadOrConfirm();
+    const cleanSvg = renderSVG(true);
+    const svgEl = document.getElementById('aaMasterSldSvg');
+    const W = Number(svgEl.getAttribute('width'));
+    const H = Number(svgEl.getAttribute('height'));
+    const scale = 2.5; // Crisp print-ready resolution
+
+    const img = new Image();
+    const svgBlob = new Blob([cleanSvg], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+
+      const pngLink = document.createElement('a');
+      pngLink.download = `Aryavarta_${state.panelType.replace(/\s+/g, '_')}_SLD_HD.png`;
+      pngLink.href = canvas.toDataURL('image/png', 1.0);
+      pngLink.click();
+      renderSVG(false);
+    };
+    img.src = url;
+  }
+
+  function toggleTheme() {
+    state.theme = state.theme === 'cad' ? 'blueprint' : 'cad';
+    renderSVG();
+  }
+
+  // Bind automatically to existing Tab-1 form controls
+  let aaInited = false;
+  function init() {
+    if (aaInited) return;
+    if (!document.getElementById('aaSldSvgHost')) return;
+    aaInited = true;
+    const watchLists = [
+      INPUT_SELECTORS.panelType, INPUT_SELECTORS.totalKw, INPUT_SELECTORS.feeders,
+      INPUT_SELECTORS.make, INPUT_SELECTORS.industry, INPUT_SELECTORS.company
+    ];
+    watchLists.forEach((selList, i) => {
+      const el = getEl(selList);
+      if (!el) return;
+      const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(evt, () => {
+        if (i <= 2) autoGenerateFeeders(); // Panel type, load, or feeder count changed
+        else renderSVG(); // Make/company changed -> keep custom feeder edits
+      });
+    });
+    autoGenerateFeeders();
+  }
+
+  window.addEventListener('DOMContentLoaded', init);
+  setTimeout(init, 300); // Safety init if pasted after DOM ready
+
+  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, renderSVG, downloadPNG, downloadSVG, toggleTheme };
+})();
   </script>
 </body>
 </html>
