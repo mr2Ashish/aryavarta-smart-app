@@ -510,7 +510,72 @@
     .aa-std-table th, .aa-std-table td { border: 1px solid #334155; padding: 6px 8px; text-align: left; }
     .aa-std-table th { background: #1e293b; color: #38bdf8; }
     .aa-swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; border: 1px solid #64748b; vertical-align: middle; margin-right: 5px; }
-  </style>
+  /* === ARYAVARTA v5.3 60-FPS TOUCH DRAG, ALIGN & LIVE DRC STYLES === */
+.aa-cad-item, .aa-resize-handle, .aa-port-dot {
+  touch-action: none !important;
+}
+.aa-drc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #0c1425;
+  border-bottom: 1px solid #334155;
+  font-size: 11.5px;
+  color: #e2e8f0;
+}
+.aa-drc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #334155;
+  background: #1e293b;
+}
+.aa-drc-ok   { background: #052e16; border-color: #16a34a; color: #86efac; }
+.aa-drc-warn { background: #451a03; border-color: #f59e0b; color: #fde68a; }
+.aa-drc-err  { background: #450a0a; border-color: #ef4444; color: #fecaca; }
+.aa-align-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.aa-align-btn {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.aa-align-btn:hover { background: #0369a1; border-color: #38bdf8; color: #fff; }
+.aa-nudge-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 150px;
+  margin: 6px auto 10px;
+}
+.aa-nudge-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.aa-nudge-btn:hover { background: #0284c7; border-color: #38bdf8; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
 
@@ -863,6 +928,7 @@
       <button type="button" class="aa-sld-btn" id="aaBtnTogglePal" onclick="AA_SLD.toggleDrawer('pal')">🧰 Add Parts</button>
       <button type="button" class="aa-sld-btn" id="aaBtnToggleInsp" onclick="AA_SLD.toggleDrawer('insp')">⚙️ Inspector</button>
       <button type="button" class="aa-sld-btn" id="aaBtnSwapSides" onclick="AA_SLD.swapSections()">⇄ Power | PLC</button>
+      <button type="button" class="aa-sld-btn" id="aaBtnMultiSel" onclick="AA_SLD.toggleMultiSelect()">☑️ Multi-Select: OFF</button>
       <button type="button" class="aa-sld-btn" onclick="AA_SLD.saveProjectJSON()">💾 Save JSON</button>
       <button type="button" class="aa-sld-btn" onclick="document.getElementById('aaJsonFileInput').click()">📂 Load JSON</button>
       <input type="file" id="aaJsonFileInput" accept=".json" style="display:none;" onchange="AA_SLD.loadProjectJSON(this)" />
@@ -907,6 +973,15 @@
       <option value="pe">Earth — PE (Yellow/Green)</option>
     </select>
     <span style="color:#94a3b8;">Tip: Click <b>⛶ Fullscreen</b> or <b>🔍 Fit Screen</b> for crystal-clear full panel view. Click any component to edit/move/resize.</span>
+  </div>
+
+  <!-- MASTERMIND BAR: Live IEC 60890 Thermal Heat-Load + Overlap Clash DRC -->
+  <div class="aa-drc-bar" id="aaDrcBar">
+    <strong style="color:#38bdf8;">🧠 Engineering DRC:</strong>
+    <span class="aa-drc-pill aa-drc-ok" id="aaDrcThermal">🔥 Heat: 0 W • 🌡️ 40°C • SAFE</span>
+    <span class="aa-drc-pill aa-drc-ok" id="aaDrcClash">🛡️ 0 Overlaps</span>
+    <button type="button" class="aa-sld-btn aa-btn-amber" id="aaBtnFixClashes" style="display:none;padding:4px 10px;font-size:11px;" onclick="AA_SLD.autoFixClashes()">✨ Auto-Fix Overlaps</button>
+    <span id="aaMultiStatus" style="margin-left:auto;color:#94a3b8;font-size:11px;">🧲 Magnetic Snap Guides: ON • Drag parts or big blue corner grip to resize</span>
   </div>
 
   <!-- Full-Width Studio: Drawers Hidden By Default So Diagram Gets 100% Space -->
@@ -3784,6 +3859,9 @@ const AA_SLD = (() => {
     wireDraft: null,
     selectedId: null,
     selectedKind: null,
+    selectedIds: [],
+    multiSelect: false,
+    clashIds: new Set(),
     panelType: 'MCC Panel',
     make: 'Siemens',
     industry: 'Edible Oil / Process',
@@ -4190,7 +4268,8 @@ const AA_SLD = (() => {
   function renderItemSvg(it, C) {
     const x = it.x * MM, y = it.y * MM, w = it.w * MM, h = it.h * MM;
     const cx = x + w / 2, cy = y + h / 2;
-    const isSel = state.selectedId === it.id && state.selectedKind === 'item';
+    const isSel = state.selectedIds.includes(it.id) || (state.selectedId === it.id && state.selectedKind === 'item');
+    const isClash = state.clashIds && state.clashIds.has(it.id);
     const H = halo(C);
     let body = '';
 
@@ -4316,10 +4395,26 @@ const AA_SLD = (() => {
         body = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.boxFill}" stroke="${C.border}"/><text x="${cx}" y="${cy}" fill="${C.ink}" font-size="8.5" text-anchor="middle">${escXml(it.label)}</text>`;
     }
 
-    const selBox = isSel ? `<rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/><rect class="aa-resize-handle" data-resize="${it.id}" x="${x+w-4}" y="${y+h-4}" width="11" height="11" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/>` : '';
-    const ports = (state.wireMode || isSel) ? `<circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w/2}" data-py="${it.y}" cx="${cx}" cy="${y}" r="4.5" fill="#38bdf8" stroke="#0f172a"/><circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w/2}" data-py="${it.y+it.h}" cx="${cx}" cy="${y+h}" r="4.5" fill="#38bdf8" stroke="#0f172a"/><circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x}" data-py="${it.y+it.h/2}" cx="${x}" cy="${cy}" r="4.5" fill="#38bdf8" stroke="#0f172a"/><circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w}" data-py="${it.y+it.h/2}" cx="${x+w}" cy="${cy}" r="4.5" fill="#38bdf8" stroke="#0f172a"/>` : '';
+    const invScale = 1 / Math.max(0.32, state.zoom || 1);
+    const hs = Math.round(Math.min(34, Math.max(12, 13 * invScale)));
+    const hitR = Math.round(Math.min(42, Math.max(18, 22 * invScale)));
+    const clashBox = isClash ? `<rect x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="2.4" stroke-dasharray="5,3"/>` : '';
+    const selBox = isSel ? `
+      <rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <g class="aa-resize-handle" data-resize="${it.id}">
+        <circle cx="${x+w}" cy="${y+h}" r="${hitR}" fill="transparent"/>
+        <rect x="${x+w-hs/2}" y="${y+h-hs/2}" width="${hs}" height="${hs}" rx="3" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+        <path d="M ${x+w-hs/4} ${y+h+hs/4} L ${x+w+hs/4} ${y+h-hs/4}" stroke="#ffffff" stroke-width="1.6"/>
+      </g>
+    ` : '';
+    const ports = (state.wireMode || isSel) ? `
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w/2}" data-py="${it.y}" cx="${cx}" cy="${y}" r="${Math.round(5*invScale)}" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w/2}" data-py="${it.y+it.h}" cx="${cx}" cy="${y+h}" r="${Math.round(5*invScale)}" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x}" data-py="${it.y+it.h/2}" cx="${x}" cy="${cy}" r="${Math.round(5*invScale)}" fill="#38bdf8" stroke="#0f172a"/>
+      <circle class="aa-port-dot" data-port="${it.id}" data-px="${it.x+it.w}" data-py="${it.y+it.h/2}" cx="${x+w}" cy="${cy}" r="${Math.round(5*invScale)}" fill="#38bdf8" stroke="#0f172a"/>
+    ` : '';
     const tf = it.rot ? `transform="rotate(${it.rot},${cx},${cy})"` : '';
-    return `<g class="aa-cad-item" data-id="${it.id}" ${tf}>${body}${selBox}${ports}</g>`;
+    return `<g class="aa-cad-item" data-id="${it.id}" ${tf}>${body}${clashBox}${selBox}${ports}</g>`;
   }
 
   function renderWireSvg(wObj, C) {
@@ -4443,7 +4538,7 @@ const AA_SLD = (() => {
       <svg id="aaMasterSvg" xmlns="http://www.w3.org/2000/svg"
            width="${Math.round(W * (forExport ? 1 : state.zoom))}"
            height="${Math.round(H * (forExport ? 1 : state.zoom))}"
-           viewBox="0 0 ${W} ${H}" style="font-family:Arial,sans-serif;background:${C.bg};touch-action:none;">
+           viewBox="0 0 ${W} ${H}" style="font-family:Arial,sans-serif;background:${C.bg};">
         <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
         ${grid}
         <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2.2"/>
@@ -4456,6 +4551,7 @@ const AA_SLD = (() => {
         <g id="aaSceneRoot" transform="translate(${padX}, ${padY})">
           ${sc.wires.map(w => renderWireSvg(w, C)).join('')}
           ${sc.items.map(it => renderItemSvg(it, C)).join('')}
+          <g id="aaDragOverlay" pointer-events="none"></g>
         </g>
 
         <rect x="34" y="${H - 96}" width="570" height="68" rx="3" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1.1"/>
@@ -4481,17 +4577,29 @@ const AA_SLD = (() => {
     if (!forExport) {
       host.innerHTML = safeSvg;
       attachCanvasInteractions(padX, padY);
+      updateEngineeringDRC();
     }
     return safeSvg;
   }
 
+// =========================================================================
+  // 60-FPS SMOOTH POINTER-CAPTURE DRAG/RESIZE + MAGNETIC SNAP GUIDES ENGINE
   // =========================================================================
-  // POINTER-EVENT ENGINE (WORKS ON BOTH WINDOWS MOUSE & ANDROID TOUCH!)
-  // =========================================================================
+  function moveItemWithWires(sc, it, newX, newY) {
+    const sx = newX - it.x, sy = newY - it.y;
+    if (!sx && !sy) return;
+    it.x = newX; it.y = newY;
+    sc.wires.forEach(w => {
+      if (w.fromId === it.id) { w.x1 += sx; w.y1 += sy; }
+      if (w.toId   === it.id) { w.x2 += sx; w.y2 += sy; }
+    });
+  }
+
   function attachCanvasInteractions(padX, padY) {
     const svg = document.getElementById('aaMasterSvg');
     if (!svg) return;
     const sc = state.scenes[state.view];
+    const overlay = document.getElementById('aaDragOverlay');
     let action = null;
 
     const toMm = (evt) => {
@@ -4507,8 +4615,9 @@ const AA_SLD = (() => {
       const wireEl = e.target.closest('[data-wire]');
       const itemEl = e.target.closest('[data-id]');
 
+      // 1. Wire Routing Click
       if (portEl && state.wireMode) {
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         const px = Number(portEl.getAttribute('data-px')), py = Number(portEl.getAttribute('data-py')), pid = portEl.getAttribute('data-port');
         if (!state.wireDraft) {
           state.wireDraft = { fromId: pid, x: px, y: py };
@@ -4518,70 +4627,161 @@ const AA_SLD = (() => {
           const p = WIRE_PRESETS[state.wirePreset];
           const wObj = { id: nextUid('w'), fromId: state.wireDraft.fromId, toId: pid, x1: state.wireDraft.x, y1: state.wireDraft.y, x2: px, y2: py, preset: state.wirePreset, label: `${p.code} (${p.size})` };
           sc.wires.push(wObj); state.wireDraft = null;
-          state.selectedId = wObj.id; state.selectedKind = 'wire';
+          state.selectedId = wObj.id; state.selectedIds = []; state.selectedKind = 'wire';
           renderCanvas(); renderInspector();
         }
         return;
       }
+
+      // 2. Smooth Live Resize (No DOM Wipe Until PointerUp!)
       if (resEl) {
-        e.stopPropagation();
+        e.preventDefault(); e.stopPropagation();
         const it = sc.items.find(i => i.id === resEl.getAttribute('data-resize'));
         if (!it) return;
-        pushUndo(); const m = toMm(e);
-        action = { mode: 'resize', item: it, startMmX: m.x, startMmY: m.y, origW: it.w, origH: it.h };
+        pushUndo();
+        const m = toMm(e);
+        try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+        action = { mode: 'resize', pointerId: e.pointerId, item: it, startMmX: m.x, startMmY: m.y, origW: it.w, origH: it.h, newW: it.w, newH: it.h, moved: false };
         return;
       }
+
+      // 3. Select Wire
       if (wireEl) {
-        e.stopPropagation();
-        state.selectedId = wireEl.getAttribute('data-wire'); state.selectedKind = 'wire';
-        openDrawer('insp', true); renderCanvas(); renderInspector();
+        e.preventDefault(); e.stopPropagation();
+        state.selectedId = wireEl.getAttribute('data-wire'); state.selectedIds = []; state.selectedKind = 'wire';
+        renderCanvas(); renderInspector(); openDrawer('insp', true);
         return;
       }
+
+      // 4. Select & Smooth 60-FPS Drag (Single or Multi-Select Group!)
       if (itemEl) {
-        e.stopPropagation();
-        const it = sc.items.find(i => i.id === itemEl.getAttribute('data-id'));
+        e.preventDefault(); e.stopPropagation();
+        const id = itemEl.getAttribute('data-id');
+        const it = sc.items.find(i => i.id === id);
         if (!it) return;
-        state.selectedId = it.id; state.selectedKind = 'item';
-        const m = toMm(e); pushUndo();
-        action = { mode: 'drag', item: it, startMmX: m.x, startMmY: m.y, origX: it.x, origY: it.y, moved: false };
-        openDrawer('insp', true); renderInspector();
+
+        const isMultiKey = state.multiSelect || e.shiftKey || e.ctrlKey || e.metaKey;
+        if (isMultiKey) {
+          if (state.selectedIds.includes(id)) {
+            state.selectedIds = state.selectedIds.filter(x => x !== id);
+          } else {
+            state.selectedIds.push(id);
+          }
+          state.selectedId = state.selectedIds[0] || null;
+          state.selectedKind = state.selectedIds.length ? 'item' : null;
+          renderCanvas(); renderInspector();
+          return;
+        }
+
+        // If dragging an item that is already part of a multi-selection, move the whole group!
+        if (!state.selectedIds.includes(id)) {
+          state.selectedIds = [id];
+        }
+        state.selectedId = id; state.selectedKind = 'item';
+
+        const dragItems = sc.items.filter(i => state.selectedIds.includes(i.id)).map(i => ({
+          item: i,
+          el: svg.querySelector(`.aa-cad-item[data-id="${i.id}"]`),
+          origX: i.x, origY: i.y
+        }));
+
+        const m = toMm(e);
+        pushUndo();
+        try { svg.setPointerCapture(e.pointerId); } catch (_) {}
+        action = { mode: 'drag', pointerId: e.pointerId, primary: it, dragItems, startMmX: m.x, startMmY: m.y, dxMm: 0, dyMm: 0, moved: false };
         return;
       }
-      state.selectedId = null; state.selectedKind = null; state.wireDraft = null;
-      renderCanvas(); renderInspector();
+
+      // Background tap -> clear selection (allows smooth mobile scrolling)
+      if (state.selectedIds.length || state.selectedId) {
+        state.selectedId = null; state.selectedIds = []; state.selectedKind = null; state.wireDraft = null;
+        renderCanvas(); renderInspector();
+      }
     };
 
-    window.onpointermove = (e) => {
+    svg.onpointermove = (e) => {
       if (!action) return;
+      e.preventDefault();
       const m = toMm(e);
-      const dx = Math.round((m.x - action.startMmX) / GRID_MM) * GRID_MM;
-      const dy = Math.round((m.y - action.startMmY) / GRID_MM) * GRID_MM;
+
       if (action.mode === 'drag') {
-        const prevX = action.item.x, prevY = action.item.y;
-        action.item.x = Math.max(0, action.origX + dx);
-        action.item.y = Math.max(0, action.origY + dy);
-        const sx = action.item.x - prevX, sy = action.item.y - prevY;
-        if (sx || sy) {
-          sc.wires.forEach(w => {
-            if (w.fromId === action.item.id) { w.x1 += sx; w.y1 += sy; }
-            if (w.toId   === action.item.id) { w.x2 += sx; w.y2 += sy; }
-          });
-          action.moved = true;
-          renderCanvas();
+        let dxMm = Math.round((m.x - action.startMmX) / GRID_MM) * GRID_MM;
+        let dyMm = Math.round((m.y - action.startMmY) / GRID_MM) * GRID_MM;
+        let guidesSvg = '';
+
+        // Magnetic AutoCAD Snap Guides (Snaps within 16mm to nearby components!)
+        if (action.dragItems.length === 1) {
+          const p = action.dragItems[0];
+          let candX = Math.max(0, p.origX + dxMm);
+          let candY = Math.max(0, p.origY + dyMm);
+          const SNAP = 16;
+          for (const sib of sc.items) {
+            if (sib.id === p.item.id || sib.type === 'pvc_duct') continue;
+            if (Math.abs(candX - sib.x) < SNAP) { candX = sib.x; guidesSvg += `<line x1="${sib.x*MM}" y1="0" x2="${sib.x*MM}" y2="${sc.hMm*MM}" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5,3"/>`; }
+            else if (Math.abs((candX + p.item.w/2) - (sib.x + sib.w/2)) < SNAP) { candX = Math.round(sib.x + sib.w/2 - p.item.w/2); guidesSvg += `<line x1="${(sib.x+sib.w/2)*MM}" y1="0" x2="${(sib.x+sib.w/2)*MM}" y2="${sc.hMm*MM}" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4,3"/>`; }
+            if (Math.abs(candY - sib.y) < SNAP) { candY = sib.y; guidesSvg += `<line x1="0" y1="${sib.y*MM}" x2="${sc.wMm*MM}" y2="${sib.y*MM}" stroke="#38bdf8" stroke-width="1.3" stroke-dasharray="5,3"/>`; }
+            else if (Math.abs((candY + p.item.h/2) - (sib.y + sib.h/2)) < SNAP) { candY = Math.round(sib.y + sib.h/2 - p.item.h/2); guidesSvg += `<line x1="0" y1="${(sib.y+sib.h/2)*MM}" x2="${sc.wMm*MM}" y2="${(sib.y+sib.h/2)*MM}" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4,3"/>`; }
+          }
+          dxMm = candX - p.origX;
+          dyMm = candY - p.origY;
+        }
+
+        if (dxMm !== 0 || dyMm !== 0) action.moved = true;
+        action.dxMm = dxMm; action.dyMm = dyMm;
+
+        // GPU-Smooth Live Transform (Zero innerHTML Rebuilds!)
+        action.dragItems.forEach(d => {
+          if (!d.el) return;
+          const tx = Math.max(-d.origX, dxMm) * MM;
+          const ty = Math.max(-d.origY, dyMm) * MM;
+          const cx = (d.origX + d.item.w/2) * MM, cy = (d.origY + d.item.h/2) * MM;
+          d.el.setAttribute('transform', d.item.rot ? `translate(${tx},${ty}) rotate(${d.item.rot},${cx},${cy})` : `translate(${tx},${ty})`);
+        });
+
+        if (overlay) {
+          const p0 = action.dragItems[0];
+          const nx = Math.max(0, Math.round(p0.origX + dxMm)), ny = Math.max(0, Math.round(p0.origY + dyMm));
+          overlay.innerHTML = `${guidesSvg}<rect x="${nx*MM}" y="${Math.max(0,ny*MM-24)}" width="126" height="19" rx="4" fill="#0f172a" stroke="#38bdf8"/><text x="${nx*MM+63}" y="${Math.max(13,ny*MM-11)}" fill="#38bdf8" font-size="9" font-weight="800" text-anchor="middle">X:${nx}  Y:${ny} mm</text>`;
         }
       } else if (action.mode === 'resize') {
-        action.item.w = Math.max(20, action.origW + dx);
-        action.item.h = Math.max(20, action.origH + dy);
-        renderCanvas();
+        const dxMm = Math.round((m.x - action.startMmX) / 5) * 5;
+        const dyMm = Math.round((m.y - action.startMmY) / 5) * 5;
+        action.newW = Math.max(20, action.origW + dxMm);
+        action.newH = Math.max(20, action.origH + dyMm);
+        action.moved = true;
+        if (overlay) {
+          const rx = action.item.x * MM, ry = action.item.y * MM, rw = action.newW * MM, rh = action.newH * MM;
+          overlay.innerHTML = `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="6,3"/><rect x="${rx+rw/2-58}" y="${ry+rh+6}" width="116" height="19" rx="4" fill="#0f172a" stroke="#38bdf8"/><text x="${rx+rw/2}" y="${ry+rh+19}" fill="#f8fafc" font-size="9" font-weight="800" text-anchor="middle">${action.newW} × ${action.newH} mm</text>`;
+        }
       }
     };
 
-    window.onpointerup = () => {
-      if (action) {
-        if (!action.moved && action.mode === 'drag') state.history.pop();
-        action = null; renderCanvas(); renderInspector();
+    const finishAction = (e) => {
+      if (!action) return;
+      try { svg.releasePointerCapture(action.pointerId); } catch (_) {}
+      const act = action; action = null;
+      if (overlay) overlay.innerHTML = '';
+
+      if (act.mode === 'drag') {
+        if (act.moved) {
+          act.dragItems.forEach(d => {
+            moveItemWithWires(sc, d.item, Math.max(0, Math.round(d.origX + act.dxMm)), Math.max(0, Math.round(d.origY + act.dyMm)));
+          });
+        } else {
+          state.history.pop(); // Just a tap, not a drag -> open Inspector cleanly
+          openDrawer('insp', true);
+        }
+      } else if (act.mode === 'resize') {
+        if (act.moved) { act.item.w = act.newW; act.item.h = act.newH; }
+        else state.history.pop();
       }
+      state.autoFit = false;
+      renderCanvas();
+      renderInspector();
     };
+
+    svg.onpointerup = finishAction;
+    svg.onpointercancel = finishAction;
   }
 
   // =========================================================================
@@ -4706,19 +4906,218 @@ const AA_SLD = (() => {
     window.open(`https://www.google.com/search?q=${encodeURIComponent(`"${q}" dimensions width height depth mm datasheet`)}`, '_blank');
   }
 
+// =========================================================================
+  // MULTI-SELECT + 1-CLICK AUTO-ALIGN + PRECISION NUDGE + LIVE THERMAL DRC
+  // =========================================================================
+  function toggleMultiSelect() {
+    state.multiSelect = !state.multiSelect;
+    const btn = document.getElementById('aaBtnMultiSel');
+    if (btn) {
+      btn.textContent = state.multiSelect ? '☑️ Multi-Select: ON' : '☑️ Multi-Select: OFF';
+      btn.classList.toggle('aa-drawer-open-btn', state.multiSelect);
+    }
+    toast(state.multiSelect ? '☑️ Tap multiple parts to select & align them!' : 'Single-select drag mode active.');
+  }
+
+  function alignSelected(mode) {
+    const sc = state.scenes[state.view];
+    const items = sc.items.filter(i => state.selectedIds.includes(i.id));
+    if (items.length < 2) return toast('Select 2 or more components first (use ☑️ Multi-Select or Shift+Click).');
+    pushUndo();
+
+    if (mode === 'left') {
+      const v = Math.min(...items.map(i => i.x));
+      items.forEach(i => moveItemWithWires(sc, i, v, i.y));
+    } else if (mode === 'right') {
+      const v = Math.max(...items.map(i => i.x + i.w));
+      items.forEach(i => moveItemWithWires(sc, i, v - i.w, i.y));
+    } else if (mode === 'top') {
+      const v = Math.min(...items.map(i => i.y));
+      items.forEach(i => moveItemWithWires(sc, i, i.x, v));
+    } else if (mode === 'bottom') {
+      const v = Math.max(...items.map(i => i.y + i.h));
+      items.forEach(i => moveItemWithWires(sc, i, i.x, v - i.h));
+    } else if (mode === 'center_h') {
+      const avgY = items.reduce((s, i) => s + i.y + i.h / 2, 0) / items.length;
+      items.forEach(i => moveItemWithWires(sc, i, i.x, Math.round((avgY - i.h / 2) / 5) * 5));
+    } else if (mode === 'center_v') {
+      const avgX = items.reduce((s, i) => s + i.x + i.w / 2, 0) / items.length;
+      items.forEach(i => moveItemWithWires(sc, i, Math.round((avgX - i.w / 2) / 5) * 5, i.y));
+    } else if (mode === 'dist_h') {
+      const sorted = [...items].sort((a, b) => a.x - b.x);
+      if (sorted.length === 2) {
+        moveItemWithWires(sc, sorted[1], sorted[0].x + sorted[0].w + 30, sorted[1].y);
+      } else {
+        const first = sorted[0], last = sorted[sorted.length - 1];
+        const innerW = sorted.slice(0, -1).reduce((s, i) => s + i.w, 0);
+        const gap = Math.max(15, Math.round(((last.x - first.x) - innerW) / (sorted.length - 1)));
+        let curX = first.x;
+        sorted.forEach((it, idx) => {
+          if (idx > 0) moveItemWithWires(sc, it, curX, it.y);
+          curX += it.w + gap;
+        });
+      }
+    } else if (mode === 'dist_v') {
+      const sorted = [...items].sort((a, b) => a.y - b.y);
+      if (sorted.length === 2) {
+        moveItemWithWires(sc, sorted[1], sorted[1].x, sorted[0].y + sorted[0].h + 30);
+      } else {
+        const first = sorted[0], last = sorted[sorted.length - 1];
+        const innerH = sorted.slice(0, -1).reduce((s, i) => s + i.h, 0);
+        const gap = Math.max(15, Math.round(((last.y - first.y) - innerH) / (sorted.length - 1)));
+        let curY = first.y;
+        sorted.forEach((it, idx) => {
+          if (idx > 0) moveItemWithWires(sc, it, it.x, curY);
+          curY += it.h + gap;
+        });
+      }
+    } else if (mode === 'same_size') {
+      const ref = items[0];
+      items.slice(1).forEach(i => { i.w = ref.w; i.h = ref.h; });
+    }
+    renderCanvas(); renderInspector();
+    toast(`✅ Aligned ${items.length} components!`);
+  }
+
+  function nudgeSelected(dx, dy) {
+    const sc = state.scenes[state.view];
+    const ids = state.selectedIds.length ? state.selectedIds : (state.selectedId ? [state.selectedId] : []);
+    if (!ids.length) return;
+    pushUndo();
+    sc.items.filter(i => ids.includes(i.id)).forEach(it => moveItemWithWires(sc, it, Math.max(0, it.x + dx), Math.max(0, it.y + dy)));
+    renderCanvas(); renderInspector();
+  }
+
+  function stepSizeSelected(dw, dh) {
+    const sc = state.scenes[state.view];
+    const it = sc.items.find(i => i.id === state.selectedId);
+    if (!it) return;
+    pushUndo();
+    it.w = Math.max(20, it.w + dw); it.h = Math.max(20, it.h + dh);
+    renderCanvas(); renderInspector();
+  }
+
+  // MASTERMIND FEATURE: Live IEC 60890 Thermal Heat-Load & Clash DRC Engine
+  function updateEngineeringDRC() {
+    const tPill = document.getElementById('aaDrcThermal');
+    const cPill = document.getElementById('aaDrcClash');
+    const fBtn  = document.getElementById('aaBtnFixClashes');
+    const mStat = document.getElementById('aaMultiStatus');
+    if (!tPill || !cPill) return;
+
+    // 1. IEC 60890 Live Thermal Heat-Load Estimation (Ambient 40°C Maharashtra Industrial Spec)
+    const meta = getTotals();
+    const innerItems = state.scenes.inner_ga?.items || [];
+    const outerItems = state.scenes.outer_ga?.items || [];
+    let watts = Math.round(meta.incomerAmps * 0.22); // Busbar + Incomer I²R loss
+    innerItems.forEach(it => {
+      if (it.type === 'vfd') {
+        const kwMatch = String(it.label).match(/(\d+(\.\d+)?)\s*kW/i);
+        const kw = kwMatch ? Number(kwMatch[1]) : 11;
+        watts += Math.round(kw * 30); // ~3% VFD inverter heat dissipation
+      } else if (it.type === 'smps') watts += 52;
+      else if (it.type === 'mccb_3p' || it.type === 'mpcb' || it.type === 'contactor') watts += 10;
+      else if (it.type === 'plc_cpu') watts += 18;
+      else if (it.type.startsWith('plc_')) watts += 4;
+      else if (it.type === 'eth_hub') watts += 8;
+      else if (it.type === 'relay_bank') watts += 18;
+    });
+    const fans = outerItems.filter(i => i.type === 'fan_filter').length;
+    const coolingWPerK = 56 + fans * 46; // CRCA surface convection + 6" EFA220R5 fans
+    const deltaT = +(watts / coolingWPerK).toFixed(1);
+    const intTemp = +(40 + deltaT).toFixed(1);
+
+    tPill.className = 'aa-drc-pill ' + (intTemp <= 50 ? 'aa-drc-ok' : (intTemp <= 55 ? 'aa-drc-warn' : 'aa-drc-err'));
+    tPill.textContent = `🔥 Heat: ${watts} W • 🌡️ ${intTemp}°C (ΔT +${deltaT}°C) • 🌀 ${fans} Fans: ${intTemp <= 50 ? 'SAFE ✅' : (intTemp <= 55 ? 'WARM — +1 Fan' : 'OVERHEAT — Add Fan/AC!')}`;
+
+    // 2. Real-Time Physical Clash / Overlap Detector on Active View
+    const clashSet = new Set();
+    let clashPairs = 0;
+    if (state.view !== 'standards' && state.view !== 'sld') {
+      const checkItems = (state.scenes[state.view]?.items || []).filter(i => !['pvc_duct','gp_plate','earth_bar'].includes(i.type));
+      for (let a = 0; a < checkItems.length; a++) {
+        for (let b = a + 1; b < checkItems.length; b++) {
+          const A = checkItems[a], B = checkItems[b];
+          if (A.x + 2 < B.x + B.w && A.x + A.w - 2 > B.x && A.y + 2 < B.y + B.h && A.y + A.h - 2 > B.y) {
+            clashSet.add(A.id); clashSet.add(B.id); clashPairs++;
+          }
+        }
+      }
+    }
+    state.clashIds = clashSet;
+    cPill.className = 'aa-drc-pill ' + (clashPairs === 0 ? 'aa-drc-ok' : 'aa-drc-err');
+    cPill.textContent = clashPairs === 0 ? '🛡️ DRC: 0 Overlaps ✅' : `⚠️ ${clashPairs} Overlap${clashPairs > 1 ? 's' : ''} Detected`;
+    if (fBtn) fBtn.style.display = clashPairs > 0 ? 'inline-block' : 'none';
+    if (mStat && state.selectedIds.length > 1) mStat.textContent = `☑️ ${state.selectedIds.length} parts selected — Open Inspector to 1-Click Auto-Align or drag together!`;
+  }
+
+  function autoFixClashes() {
+    const sc = state.scenes[state.view];
+    if (!sc) return;
+    pushUndo();
+    const list = sc.items.filter(i => !['pvc_duct','gp_plate','earth_bar'].includes(i.type));
+    let fixed = 0;
+    for (let pass = 0; pass < 10; pass++) {
+      let moved = false;
+      for (let a = 0; a < list.length; a++) {
+        for (let b = a + 1; b < list.length; b++) {
+          const A = list[a], B = list[b];
+          if (A.x + 2 < B.x + B.w && A.x + A.w - 2 > B.x && A.y + 2 < B.y + B.h && A.y + A.h - 2 > B.y) {
+            const pushRight = (A.x + A.w + 15) <= (sc.wMm - B.w - 20);
+            if (pushRight) moveItemWithWires(sc, B, Math.round((A.x + A.w + 15) / 10) * 10, B.y);
+            else moveItemWithWires(sc, B, B.x, Math.round((A.y + A.h + 15) / 10) * 10);
+            moved = true; fixed++;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    renderCanvas();
+    toast(fixed ? `✨ Auto-resolved ${fixed} physical overlap(s)!` : '✅ Layout is already clash-free!');
+  }
+
   function renderInspector() {
     const body = document.getElementById('aaInspectorBody');
     if (!body || state.view === 'standards') return;
     const sc = state.scenes[state.view];
+
+    const alignPanel = `
+      <div class="aa-panel-heading" style="margin-top:0;">1-Click Auto-Align (${state.selectedIds.length} Selected)</div>
+      <div class="aa-align-grid">
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('left')">⬅️ Left</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('center_v')">↔️ Center X</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('right')">➡️ Right</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('top')">⬆️ Top</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('center_h')">↕️ Center Y</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('bottom')">⬇️ Bottom</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('dist_h')">⬌ Space H</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('dist_v')">⬍ Space V</button>
+        <button type="button" class="aa-align-btn" onclick="AA_SLD.alignSelected('same_size')">📏 Same Size</button>
+      </div>
+    `;
+
+    if (state.selectedIds.length > 1) {
+      body.innerHTML = `
+        ${alignPanel}
+        <div class="aa-panel-heading">Move Selected Group (10mm)</div>
+        <div class="aa-nudge-pad">
+          <div></div><button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(0,-10)">▲</button><div></div>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(-10,0)">◀</button>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(0,10)">▼</button>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(10,0)">▶</button>
+        </div>
+        <p style="font-size:11px;color:#94a3b8;">Tip: Drag any selected component to move all ${state.selectedIds.length} parts together.</p>
+      `;
+      return;
+    }
+
     if (state.selectedKind === 'item') {
       const it = sc.items.find(i => i.id === state.selectedId);
       if (!it) return;
       body.innerHTML = `
         <div class="aa-insp-field"><label>IEC Device Tag</label><input value="${escXml(it.tag)}" oninput="AA_SLD.editSelected('tag',this.value)"/></div>
         <div class="aa-insp-field"><label>Label / Rating</label><input value="${escXml(it.label)}" oninput="AA_SLD.editSelected('label',this.value)"/></div>
-        <div class="aa-insp-field"><label>OEM Model No. (Auto-Size)</label>
-          <input value="${escXml(it.model||'')}" placeholder="e.g. 3VA1116-5EE32-0AA0" oninput="AA_SLD.editSelected('model',this.value)"/>
-        </div>
+        <div class="aa-insp-field"><label>OEM Model No.</label><input value="${escXml(it.model||'')}" placeholder="e.g. 3VA1116-5EE32-0AA0" oninput="AA_SLD.editSelected('model',this.value)"/></div>
         <div class="aa-insp-field"><label>Quick OEM Preset (Verified mm)</label>
           <select onchange="AA_SLD.applyOemModel(this.value)">
             <option value="">-- Pick Datasheet Model --</option>
@@ -4731,10 +5130,22 @@ const AA_SLD = (() => {
           <div class="aa-insp-field"><label>Y (mm)</label><input type="number" step="10" value="${Math.round(it.y)}" oninput="AA_SLD.editSelected('y',Number(this.value))"/></div>
         </div>
         <div class="aa-insp-row">
-          <div class="aa-insp-field"><label>Width (mm)</label><input type="number" step="1" value="${Math.round(it.w)}" oninput="AA_SLD.editSelected('w',Math.max(15,Number(this.value)))"/></div>
-          <div class="aa-insp-field"><label>Height (mm)</label><input type="number" step="1" value="${Math.round(it.h)}" oninput="AA_SLD.editSelected('h',Math.max(15,Number(this.value)))"/></div>
+          <div class="aa-insp-field"><label>Width (mm)</label><input type="number" step="5" value="${Math.round(it.w)}" oninput="AA_SLD.editSelected('w',Math.max(20,Number(this.value)))"/></div>
+          <div class="aa-insp-field"><label>Height (mm)</label><input type="number" step="5" value="${Math.round(it.h)}" oninput="AA_SLD.editSelected('h',Math.max(20,Number(this.value)))"/></div>
         </div>
-        <div class="aa-insp-row" style="margin-top:8px;">
+        <div class="aa-insp-row" style="margin-bottom:6px;">
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.stepSizeSelected(10,0)">W +10</button>
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.stepSizeSelected(-10,0)">W -10</button>
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.stepSizeSelected(0,10)">H +10</button>
+          <button type="button" class="aa-sld-btn" onclick="AA_SLD.stepSizeSelected(0,-10)">H -10</button>
+        </div>
+        <div class="aa-nudge-pad">
+          <div></div><button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(0,-10)">▲</button><div></div>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(-10,0)">◀</button>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(0,10)">▼</button>
+          <button type="button" class="aa-nudge-btn" onclick="AA_SLD.nudgeSelected(10,0)">▶</button>
+        </div>
+        <div class="aa-insp-row" style="margin-top:4px;">
           <button type="button" class="aa-sld-btn" onclick="AA_SLD.rotateSelected()">↻ Rotate</button>
           <button type="button" class="aa-sld-btn" onclick="AA_SLD.duplicateSelected()">📄 Clone</button>
         </div>
@@ -4751,7 +5162,7 @@ const AA_SLD = (() => {
         </div>
         <button type="button" class="aa-sld-btn" style="width:100%;margin-top:8px;background:#7f1d1d;border-color:#ef4444;color:#fff;" onclick="AA_SLD.deleteSelected()">🗑️ Delete Wire</button>`;
     } else {
-      body.innerHTML = `Drag any part on desktop or touch screen to arrange material freely.<br><br>Use <b>⇄ Power | PLC</b> to flip Power &amp; PLC sides.`;
+      body.innerHTML = `${alignPanel}<p style="font-size:11px;color:#94a3b8;">Tap or drag any part directly with your mouse or finger. Turn on <b>☑️ Multi-Select</b> to select 2+ parts and use 1-Click Align.</p>`;
     }
   }
 
@@ -4988,7 +5399,7 @@ const AA_SLD = (() => {
   window.addEventListener('DOMContentLoaded', init);
   setTimeout(init, 300);
 
-  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, updateIoCounts, setView, swapSections, setLang, toggleTheme, toggleWireMode, toggleWireLabels, setWirePreset, zoom, fitToScreen, toggleDrawer, toggleFullscreen, undo, editSelected, applyOemModel, searchModelOnGoogle, rotateSelected, duplicateSelected, deleteSelected, downloadPNG, downloadSVG, saveProjectJSON, loadProjectJSON, exportCSV, copyShareLink, openAuditCert, getCleanSldSvg };
+  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, updateIoCounts, setView, swapSections, toggleMultiSelect, alignSelected, nudgeSelected, stepSizeSelected, autoFixClashes, setLang, toggleTheme, toggleWireMode, toggleWireLabels, setWirePreset, zoom, fitToScreen, toggleDrawer, toggleFullscreen, undo, editSelected, applyOemModel, searchModelOnGoogle, rotateSelected, duplicateSelected, deleteSelected, downloadPNG, downloadSVG, saveProjectJSON, loadProjectJSON, exportCSV, copyShareLink, openAuditCert, getCleanSldSvg };
 })();
   </script>
 </body>
