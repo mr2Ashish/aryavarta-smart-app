@@ -700,6 +700,8 @@
 .aa-svg-locked { touch-action: none !important; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased">
 
@@ -1030,6 +1032,8 @@
       <button type="button" class="aa-view-tab" id="aaTabInner" onclick="AA_SLD.setView('inner_ga')" data-i18n="tabInner">🔧 Inner GA (Internal)</button>
       <button type="button" class="aa-view-tab" id="aaTabGland" onclick="AA_SLD.setView('gland_plate')">🔩 Bottom Gland Plate</button>
       <button type="button" class="aa-view-tab" id="aaTabBom" onclick="AA_SLD.setView('bom_upload')">📂 BOM → Drawing</button>
+      <button type="button" class="aa-view-tab" id="aaTabSide" onclick="AA_SLD.setView('side_view')">📏 RHS/LHS Side View</button>
+      <button type="button" class="aa-view-tab" id="aaTabFerrule" onclick="AA_SLD.setView('ferrule_sheet')">🏷️ Wire Ferrule Sheet</button>
       <button type="button" class="aa-view-tab" id="aaTabStd" onclick="AA_SLD.setView('standards')">📘 IS/IEC Std & Sizes</button>
     </div>
     <div class="aa-lang-group" title="Switch App Language">
@@ -1066,6 +1070,8 @@
       <button type="button" class="aa-sld-btn aa-sld-btn-green" onclick="AA_SLD.downloadSVG()" data-i18n="btnSvg">📐 SVG</button>
       <button type="button" class="aa-sld-btn aa-btn-amber" onclick="AA_SLD.exportCSV()" data-i18n="btnCsv">📊 Excel BOM</button>
       <button type="button" class="aa-sld-btn aa-sld-btn-green" onclick="AA_SLD.printApprovalPack()">📑 Full Approval PDF</button>
+      <button type="button" class="aa-sld-btn" id="aaBtnFinish" onclick="AA_PRO.toggleFinish()">🪙 Finish: MS RAL7035</button>
+      <button type="button" class="aa-sld-btn aa-btn-amber" onclick="AA_PRO.openFatChecklist()">✅ FAT QC Sheet</button>
       <button type="button" class="aa-sld-btn aa-btn-purple" onclick="AA_SLD.copyShareLink()" data-i18n="btnShare">🔗 Share</button>
     </div>
   </div>
@@ -4792,6 +4798,9 @@ const AA_SLD = (() => {
     if (badge) badge.textContent = `${meta.count} Feeders • ${state.scenes.inner_ga.wMm}W×${state.scenes.inner_ga.hMm}H×${state.dims.depth}D mm`;
 
     // Dedicated BOM-to-Drawing Upload Tab
+    if (window.AA_PRO && ['bom_upload', 'side_view', 'ferrule_sheet'].includes(state.view)) {
+      return window.AA_PRO.renderProView(state.view, host, forExport);
+    }
     if (state.view === 'bom_upload') {
       document.getElementById('aaMobileHud')?.classList.remove('show');
       host.innerHTML = `
@@ -5315,8 +5324,8 @@ const AA_SLD = (() => {
 
   function setView(v) {
     state.view = v; state.selectedId = null; state.selectedIds = []; state.wireDraft = null; state.autoFit = true;
-    ['aaTabSld','aaTabOuter','aaTabInner','aaTabGland','aaTabBom','aaTabStd'].forEach(id => document.getElementById(id)?.classList.remove('active'));
-    document.getElementById({ sld:'aaTabSld', outer_ga:'aaTabOuter', inner_ga:'aaTabInner', gland_plate:'aaTabGland', bom_upload:'aaTabBom', standards:'aaTabStd' }[v])?.classList.add('active');
+    ['aaTabSld','aaTabOuter','aaTabInner','aaTabGland','aaTabBom','aaTabSide','aaTabFerrule','aaTabStd'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+    document.getElementById({ sld:'aaTabSld', outer_ga:'aaTabOuter', inner_ga:'aaTabInner', gland_plate:'aaTabGland', bom_upload:'aaTabBom', side_view:'aaTabSide', ferrule_sheet:'aaTabFerrule', standards:'aaTabStd' }[v])?.classList.add('active');
     renderCanvas(); renderInspector();
   }
 
@@ -5381,8 +5390,542 @@ const AA_SLD = (() => {
   window.addEventListener('DOMContentLoaded', init);
   setTimeout(init, 300);
 
-  return { autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, updateIoCounts, updatePanelDims, autoCompactPanel, setTouchTool, handleBomUpload, downloadSampleBom, updateBomRow, deleteBomRow, applyParsedBom, printApprovalPack, setView, swapSections, toggleMultiSelect, alignSelected, nudgeSelected, stepSizeSelected, autoFixClashes, setLang, toggleTheme, toggleWireMode, toggleWireLabels, setWirePreset, zoom, fitToScreen, toggleDrawer, toggleFullscreen, undo, editSelected, applyOemModel, searchModelOnGoogle, rotateSelected, duplicateSelected, deleteSelected, downloadPNG, downloadSVG, saveProjectJSON, loadProjectJSON, exportCSV, copyShareLink, openAuditCert };
+  return { _state: state, _rebuild: rebuildScenesFromModel, _render: renderCanvas, _renderEditor: renderEditor, _getTotals: getTotals, _getTbStats: getTbStats, _getPowerWireSize: getPowerWireSize, _toast: toast, _escXml: escXml, _sanitizeSvg: sanitizeSvgXml, _oem: OEM_MODELS, _wires: WIRE_PRESETS, autoGenerateFeeders, updateFeeder, addFeeder, removeFeeder, updateIoCounts, updatePanelDims, autoCompactPanel, setTouchTool, handleBomUpload, downloadSampleBom, updateBomRow, deleteBomRow, applyParsedBom, printApprovalPack, setView, swapSections, toggleMultiSelect, alignSelected, nudgeSelected, stepSizeSelected, autoFixClashes, setLang, toggleTheme, toggleWireMode, toggleWireLabels, setWirePreset, zoom, fitToScreen, toggleDrawer, toggleFullscreen, undo, editSelected, applyOemModel, searchModelOnGoogle, rotateSelected, duplicateSelected, deleteSelected, downloadPNG, downloadSVG, saveProjectJSON, loadProjectJSON, exportCSV, copyShareLink, openAuditCert };
 })();
   </script>
+<script>
+/* === ARYAVARTA v6.5 MASTERMIND PRO SUITE (PDF/DOCX BOM + SIDE VIEW + FERRULES + FAT + COSTING) === */
+const AA_PRO = (() => {
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+
+  const proState = {
+    finish: 'MS_CRCA', // 'MS_CRCA' (RAL 7035) | 'SS_304' (Brushed Stainless Steel)
+    parsedMeta: { incomerA: 0, incomerModel: '', fabText: '', fans: 0, filters: 0, hmi: '', cpu: '', cables: [] },
+    pasteMode: false
+  };
+
+  // Extra OEM sizes from real Aryavarta BOMs (S7-1200, MTP700, 3VJ MCCB, 3RT2036, 4" Fan)
+  const EXTRA_OEM = {
+    '3VJ1008-3DA32-0AA0': { label: '80A 3P MCCB 3VJ10',  w: 75,  h: 130, d: 70,  spec: 'Siemens 3VJ10 80A' },
+    '6AV21233GB320AW0':   { label: 'MTP 700 Unified HMI',w: 214, h: 158, d: 39,  spec: '7" Touch Cutout 197x141' },
+    '6ES72141AH500XB0':   { label: 'CPU 1214C DC/DC/DC', w: 110, h: 100, d: 75,  spec: '14DI / 10DO / 2AI' },
+    '6ES72334HD500XB0':   { label: 'SB 1233 2AI/2AO',    w: 38,  h: 62,  d: 21,  spec: 'Signal Board 2AI/2AO' },
+    '3RT2036-1N..0':      { label: '50A Contactor S2',   w: 55,  h: 114, d: 130, spec: 'Siemens 3RT2036 24VDC' },
+    '3RV2021-4EA10':      { label: '27-32A MPCB S0',     w: 45,  h: 97,  d: 97,  spec: 'Siemens 3RV2021' },
+    '5SL63107RC':         { label: '10A 3P MCB 5SL63',   w: 54,  h: 90,  d: 70,  spec: 'Siemens 10A 3P MCB' }
+  };
+  setTimeout(() => { if (AA_SLD._oem) Object.assign(AA_SLD._oem, EXTRA_OEM); }, 400);
+
+  function toggleFinish() {
+    proState.finish = proState.finish === 'MS_CRCA' ? 'SS_304' : 'MS_CRCA';
+    const btn = document.getElementById('aaBtnFinish');
+    if (btn) btn.textContent = proState.finish === 'SS_304' ? '🪙 Finish: SS 304' : '🪙 Finish: MS RAL7035';
+    AA_SLD._render();
+    AA_SLD._toast(proState.finish === 'SS_304' ? '🪙 Switched to SS 304 Stainless Steel (Food/Dairy/HUL Grade)!' : '🪙 Switched to MS CRCA RAL 7035 Powder Coated!');
+  }
+
+  // =========================================================================
+  // 1. UNIVERSAL BOM FILE PARSER (.PDF, .DOCX, .XLSX, .XLS, .CSV, .TXT, PASTE)
+  // =========================================================================
+  async function handleUniversalBom(inputEl) {
+    const file = inputEl.files?.[0];
+    if (!file) return;
+    const ext = file.name.split('.').pop().toLowerCase();
+    AA_SLD._toast(`⏳ Reading ${file.name}...`);
+
+    try {
+      const buf = await file.arrayBuffer();
+      let lines = [];
+
+      if (ext === 'pdf') {
+        if (!window.pdfjsLib) throw new Error('PDF.js library did not load.');
+        const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise;
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          // Reconstruct visual table rows by Y coordinate (tolerance 4.5pt)
+          const rowBuckets = [];
+          tc.items.forEach(item => {
+            const txt = (item.str || '').trim();
+            if (!txt) return;
+            const x = item.transform[4], y = item.transform[5];
+            let row = rowBuckets.find(r => Math.abs(r.y - y) < 4.5);
+            if (!row) { row = { y, cells: [] }; rowBuckets.push(row); }
+            row.cells.push({ x, txt });
+          });
+          rowBuckets.sort((a, b) => b.y - a.y);
+          rowBuckets.forEach(r => {
+            r.cells.sort((a, b) => a.x - b.x);
+            let line = '';
+            r.cells.forEach((c, idx) => {
+              if (idx > 0 && (c.x - r.cells[idx - 1].x) > 28) line += ' | ';
+              else if (idx > 0) line += ' ';
+              line += c.txt;
+            });
+            if (line.trim()) lines.push(line.trim());
+          });
+        }
+        parseStructuredLines(lines, file.name);
+      } else if (ext === 'docx') {
+        if (!window.mammoth) throw new Error('Mammoth.js did not load.');
+        const res = await mammoth.extractRawText({ arrayBuffer: buf });
+        lines = res.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        parseStructuredLines(lines, file.name);
+      } else if (ext === 'xlsx' || ext === 'xls' || ext === 'csv') {
+        if (window.XLSX) {
+          const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+          const sheet = wb.Sheets[wb.SheetNames[0]];
+          const aoa = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          lines = aoa.map(r => r.map(c => String(c).trim()).filter(Boolean).join(' | ')).filter(Boolean);
+        } else {
+          lines = new TextDecoder().decode(buf).split(/\r?\n/).map(l => l.replace(/,/g, ' | ').trim()).filter(Boolean);
+        }
+        parseStructuredLines(lines, file.name);
+      } else {
+        lines = new TextDecoder().decode(buf).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        parseStructuredLines(lines, file.name);
+      }
+      AA_SLD._render();
+    } catch (err) {
+      AA_SLD._toast(`⚠️ Error reading ${file.name}: ${err.message}`);
+    }
+    inputEl.value = '';
+  }
+
+  function parsePastedBom() {
+    const txt = document.getElementById('aaBomPasteBox')?.value || '';
+    if (!txt.trim()) return AA_SLD._toast('Paste BOM lines first.');
+    parseStructuredLines(txt.split(/\r?\n/).map(l => l.replace(/\t/g, ' | ').trim()).filter(Boolean), 'Pasted BOM');
+    AA_SLD._render();
+  }
+
+  // Intelligent Section-Aware Parser (Handles Aryavarta PDF Structure A/B/C/D/E + Flat BOMs)
+  function parseStructuredLines(lines, sourceName) {
+    const st = AA_SLD._state;
+    const rows = [];
+    let sec = 'GENERAL';
+    let activeFeederRow = null;
+    const meta = { incomerA: 0, incomerModel: '', fabText: '', fans: 0, filters: 0, hmi: '', cpu: '', cables: [], di: 0, do: 0, ai: 0, ao: 0 };
+
+    lines.forEach((raw) => {
+      const clean = raw.replace(/\s+/g, ' ').trim();
+      const U = clean.toUpperCase();
+      if (!clean || /^(SR\.?\s*NO|DESCRIPTION|MCC\+PLC CONTROL PANEL|BOM$)/i.test(clean)) return;
+
+      // Detect Section Headers (A: Main incomer, B: VFD Feeder, C: DOL Feeder, D: PLC Control, E: PANEL FABRICATION)
+      if (/^A\s*\|?\s*MAIN\s*INCOMER/i.test(clean) || /^MAIN\s*INCOMER$/i.test(clean)) { sec = 'INCOMER'; activeFeederRow = null; return; }
+      if (/^B\s*\|?\s*VFD\s*FEEDER/i.test(clean) || /^VFD\s*FEEDER$/i.test(clean))     { sec = 'VFD';     activeFeederRow = null; return; }
+      if (/^C\s*\|?\s*(DOL|STAR|MOTOR)\s*FEEDER/i.test(clean) || /^DOL\s*FEEDER$/i.test(clean)) { sec = 'DOL'; activeFeederRow = null; return; }
+      if (/^D\s*\|?\s*PLC/i.test(clean) || /PLC\s*CONTROL\s*SECTION/i.test(clean))     { sec = 'PLC';     activeFeederRow = null; return; }
+      if (/^E\s*\|?\s*PANEL\s*FABRICATION/i.test(clean) || /^PANEL\s*FABRICATION/i.test(clean)) { sec = 'FAB'; activeFeederRow = null; return; }
+
+      const parts = clean.split('|').map(p => p.trim()).filter(Boolean);
+      const qtyMatch = clean.match(/\|\s*(\d+(?:\.\d+)?)\s*(?:\|\s*\d+(?:\.\d+)?)?\s*\|\s*(NOS|NO|SET|LOT|MTR|PKT)/i);
+      const qty = qtyMatch ? Math.max(1, Math.round(Number(qtyMatch[1]))) : 1;
+      const partNo = (clean.match(/\b([0-9][A-Z0-9]{5,18}(?:-[A-Z0-9.]{3,12})*)\b/) || [])[1] || '';
+      const makeMatch = clean.match(/\b(Siemens|Danfoss|Danffos|Schneider|ABB|L&T|Teknic|Salzer|Elmex|Elmax|Omron|Mean\s*Well|Minwell|Polycab|Multispan|Multispane|Phoenix|Finder|Rittal)\b/i);
+      const make = makeMatch ? makeMatch[1].replace(/Danffos/i,'Danfoss').replace(/Minwell/i,'MeanWell').replace(/Elmax/i,'Elmex').replace(/Multispane/i,'Multispan') : st.make;
+
+      // 1. Extract Enclosure Fabrication Dimensions (e.g., 1400(H)*700(W)*350(D) SS 304)
+      const dimM = clean.match(/(\d{3,4})\s*\(?\s*H\s*\)?\s*[*x×]\s*(\d{3,4})\s*\(?\s*W\s*\)?\s*[*x×]\s*(\d{3,4})\s*\(?\s*D\s*\)?/i);
+      if (sec === 'FAB' || dimM) {
+        if (dimM) {
+          meta.fabText = clean;
+          const h = Math.min(2100, Math.max(600, Number(dimM[1])));
+          const w = Math.min(700,  Math.max(400, Number(dimM[2])));
+          const d = Math.min(800,  Math.max(250, Number(dimM[3])));
+          st.dims.maxH = h; st.dims.curH = h; st.dims.bayW = w; st.dims.depth = d; st.dims.autoCompact = false;
+          if (Number(dimM[2]) <= 700) st.dims.maxBays = 1;
+          ['aaDimH','aaDimBayW','aaDimD','aaDimBays'].forEach((id, i) => {
+            const el = document.getElementById(id); if (el) el.value = [h, w, d, st.dims.maxBays][i];
+          });
+          if (/SS\s*304|SS\s*316|STAINLESS/i.test(clean)) {
+            proState.finish = 'SS_304';
+            const fb = document.getElementById('aaBtnFinish'); if (fb) fb.textContent = '🪙 Finish: SS 304';
+          }
+          rows.push({ tag: 'FAB', desc: clean, make, model: /SS\s*304/i.test(clean)?'SS-304':'MS-CRCA', qty: 1, rating: 0, cat: 'Fabrication' });
+        }
+        return;
+      }
+
+      // 2. Track Cables & Consumables (Exclude from feeders, keep for Shop-Floor Estimator!)
+      if (/\b(CABLE|ACCESSORIES|LUGS|TRAY|CHANNEL|STICKER|FERRUL|TB\s*\d|DOUBLE\s*DEKKAR|CONTROL\s*FUSE\s*TB|POWER\s*TB|POWER\s*BUS\s*TB)\b/i.test(clean)) {
+        meta.cables.push({ desc: clean, qty });
+        return;
+      }
+
+      // 3. Incomer Section Items
+      if (sec === 'INCOMER' || /\b(MAIN\s*INCOMER|MCCB\s*3P)\b/i.test(clean) && !activeFeederRow) {
+        if (/MCCB|ACB/i.test(clean)) {
+          const aM = clean.match(/(\d{2,4})\s*A\b/i);
+          if (aM) meta.incomerA = Number(aM[1]);
+          if (partNo) meta.incomerModel = partNo;
+          rows.push({ tag: 'Q0', desc: parts[1] || clean, make, model: partNo, qty, rating: meta.incomerA || 100, cat: 'Incomer' });
+        } else if (/FAN/i.test(clean)) meta.fans += qty;
+        else if (/FILTER/i.test(clean)) meta.filters += qty;
+        return;
+      }
+
+      // 4. Feeder Group Sub-Headers (e.g. "1 | VFD 3.7KW Feeder | CIP-1" or "2 | DOL-25KW Feeder | HEATER")
+      const fdrKw = clean.match(/(\d+(?:\.\d+)?)\s*(KW|KVAR|HP)/i);
+      const isFeederHeader = /\bFEEDER\b/i.test(clean) && fdrKw;
+      if (isFeederHeader) {
+        let kw = Number(fdrKw[1]);
+        if (/HP/i.test(fdrKw[2])) kw = +(kw * 0.746).toFixed(1);
+        const cat = (sec === 'VFD' || /VFD/i.test(clean)) ? 'VFD' : (/APFC|KVAR/i.test(clean) ? 'APFC' : (/PCC|SUB-MCC/i.test(clean) ? 'PCC' : 'MCC'));
+        const tagPart = parts.find(p => /^[A-Z]{2,10}[-_]?\d*$/i.test(p) && !/^(NOS|LOT|VFD|DOL|FEEDER)$/i.test(p)) || `F${rows.filter(r=>['VFD','MCC','PCC','APFC'].includes(r.cat)).length+1}`;
+        activeFeederRow = { tag: tagPart, desc: `${tagPart} — ${(parts[1] || clean).slice(0, 26)}`, make, model: partNo, qty, rating: kw, cat };
+        rows.push(activeFeederRow);
+        return;
+      }
+
+      // 5. Child component lines under an active Feeder (enrich model/make without duplicating feeders!)
+      if (activeFeederRow && (sec === 'VFD' || sec === 'DOL')) {
+        if (/VFD|DRIVE/i.test(clean) && make) activeFeederRow.make = make;
+        if (partNo && (/MPCB|MCCB|MCB|CONTACTOR|VFD/i.test(clean))) {
+          activeFeederRow.model = activeFeederRow.model ? `${activeFeederRow.model}, ${partNo}` : partNo;
+        }
+        return;
+      }
+
+      // 6. PLC Section Items (Auto-Sum Onboard + Expansion DI / DO / AI / AO!)
+      if (sec === 'PLC' || /\b(CPU|PLC|HMI|MTP|SMPS|LINE\s*FILTER|ANALOG\s*I\/O|SLIM\s*RELAY)\b/i.test(clean)) {
+        const dM = clean.match(/(\d+)\s*DI\b/i); if (dM) meta.di += Number(dM[1]) * qty;
+        const oM = clean.match(/(\d+)\s*DO\b/i); if (oM) meta.do += Number(oM[1]) * qty;
+        const aM = clean.match(/(\d+)\s*AI\b/i); if (aM) meta.ai += Number(aM[1]) * qty;
+        const aoM = clean.match(/(\d+)\s*,?\s*AO\b/i); if (aoM) meta.ao += Number(aoM[1]) * qty;
+        if (/HMI|MTP/i.test(clean)) meta.hmi = parts[1] || clean;
+        if (/CPU/i.test(clean)) meta.cpu = parts[1] || clean;
+        if (/\b(CPU|HMI|SMPS|LINE\s*FILTER|ANALOG|SLIM\s*RELAY|BUZZER|KEY\s*SELECTOR)\b/i.test(clean)) {
+          rows.push({ tag: /CPU/i.test(clean)?'A1':(/HMI/i.test(clean)?'HMI':(/SMPS/i.test(clean)?'PS':(/FILTER/i.test(clean)?'LF':'PLC'))), desc: (parts[1] || clean).slice(0, 48), make, model: partNo, qty, rating: 0, cat: 'PLC' });
+        }
+        return;
+      }
+
+      // 7. Flat BOM fallback (No A/B/C/D headers)
+      if (fdrKw) {
+        let kw = Number(fdrKw[1]); if (/HP/i.test(fdrKw[2])) kw = +(kw * 0.746).toFixed(1);
+        const cat = /VFD|DRIVE/i.test(clean) ? 'VFD' : (/APFC|KVAR/i.test(clean) ? 'APFC' : (/PCC|LIGHTING|SUB-MCC/i.test(clean) ? 'PCC' : 'MCC'));
+        rows.push({ tag: `F${rows.length+1}`, desc: (parts[1] || clean).slice(0, 32), make, model: partNo, qty, rating: kw, cat });
+      }
+    });
+
+    proState.parsedMeta = meta;
+    st.bomRows = rows;
+    if (meta.di || meta.do || meta.ai || meta.ao) {
+      st.io = { di: meta.di || 14, do: meta.do || 10, ai: meta.ai || 4, ao: meta.ao || 2 };
+      ['DI','DO','AI','AO'].forEach(k => { const el = document.getElementById('aaIo'+k); if (el) el.value = st.io[k.toLowerCase()]; });
+    }
+    AA_SLD._toast(`✅ Parsed ${rows.length} engineering items from ${sourceName}! ${meta.fabText ? 'Auto-detected Enclosure Size & SS 304!' : ''}`);
+  }
+
+  // =========================================================================
+  // 2. TAB 6: RHS & LHS SIDE DEPTH CUTAWAY VIEW (1:1 SCALED mm + DEPTH CLASH)
+  // =========================================================================
+  function buildSideDepthSvg(forExport = false) {
+    const st = AA_SLD._state;
+    const meta = AA_SLD._getTotals();
+    const esc = AA_SLD._escXml;
+    const H_mm = st.dims.curH || 1400;
+    const D_mm = st.dims.depth || 350;
+    const MM = 0.42;
+    const isBlue = st.theme === 'blueprint';
+    const isSS = proState.finish === 'SS_304';
+    const C = isBlue ? { bg:'#0a1f44', border:'#7dd3fc', ink:'#e0f2fe', muted:'#93c5fd', accent:'#38bdf8', metal:'#123368', dim:'#facc15', titleBg:'#0c2550' }
+                     : { bg:'#ffffff', border:'#0f172a', ink:'#0f172a', muted:'#475569', accent:'#0369a1', metal: isSS ? '#cbd5e1' : '#e2e8f0', dim:'#b91c1c', titleBg:'#f8fafc' };
+
+    const W = 1120, H = Math.max(760, Math.round(H_mm * MM + 260));
+    const pH = H_mm * MM, pD = D_mm * MM, plH = 100 * MM, busH = 200 * MM;
+    const topY = 125;
+    const rhsX = 160, lhsX = Math.max(rhsX + pD + 220, 620);
+
+    // Find deepest mounted component (VFD / Contactor / SMPS / PLC) to verify physical door clearance!
+    const innerItems = st.scenes.inner_ga?.items || [];
+    const hasVfd = innerItems.some(i => i.type === 'vfd');
+    const deepestComp = innerItems.reduce((mx, it) => (it.d || 70) > (mx.d || 0) ? it : mx, { label: 'Incomer MCCB', d: 97 });
+    const doorDepthMm = 60; // Pushbuttons / HMI / MFM protrusion inside front door
+    const plateOffsetMm = 30; // Back gap behind 2mm GI mounting plate
+    const clearGapMm = D_mm - (plateOffsetMm + (deepestComp.d || 97) + doorDepthMm);
+    const depthClash = clearGapMm < 15;
+
+    // Draw RHS Cutaway (Front Door on LEFT, Back Cover on RIGHT, Mounting Plate at back)
+    const plateX = rhsX + pD - plateOffsetMm * MM;
+    const compDpx = Math.min(pD - 25, (deepestComp.d || 97) * MM);
+
+    // Panel Sheet Metal Weight & Rough Fabrication Cost Estimator
+    const totalW_m = (st.scenes.inner_ga?.wMm || 700) / 1000;
+    const totalH_m = H_mm / 1000, totalD_m = D_mm / 1000;
+    const areaM2 = +(2 * (totalW_m * totalH_m) + 2 * (totalD_m * totalH_m) + 2 * (totalW_m * totalD_m) + totalW_m * totalH_m * 0.85).toFixed(2);
+    const steelKg = Math.round(areaM2 * (isSS ? 16.0 : 15.7)); // 2mm CRCA/SS304 ~15.7-16 kg/m²
+    const fabCost = Math.round(steelKg * (isSS ? 440 : 185));
+
+    const svg = `
+      <svg id="aaMasterSvg" xmlns="http://www.w3.org/2000/svg" width="${forExport ? W : Math.round(W * Math.min(1, st.zoom))}" height="${forExport ? H : Math.round(H * Math.min(1, st.zoom))}" viewBox="0 0 ${W} ${H}" style="font-family:Arial,sans-serif;background:${C.bg};">
+        <rect x="0" y="0" width="${W}" height="${H}" fill="${C.bg}"/>
+        <rect x="4" y="4" width="${W-8}" height="${H-8}" fill="none" stroke="${C.border}" stroke-width="2.2"/>
+        <rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${C.border}" stroke-width="1"/>
+        <text x="34" y="42" fill="${C.accent}" font-size="14" font-weight="900">ARYAVARTA AUTOMATION — RHS &amp; LHS SIDE DEPTH CUTAWAY VIEW (${H_mm}H × ${D_mm}D mm)</text>
+        <text x="34" y="58" fill="${C.muted}" font-size="9.5">Enclosure: ${isSS ? 'SS 304 Brushed 2mm Sheet (Food/Pharma Grade)' : 'MS CRCA 2mm RAL 7035 Powder Coated'} • Est. Steel: ${steelKg} kg (${areaM2} m²) • Est. Fab: ₹${fabCost.toLocaleString('en-IN')}</text>
+
+        <!-- ===== RHS CUTAWAY VIEW (INTERNAL DEPTH CLEARANCE CHECK) ===== -->
+        <text x="${rhsX + pD/2}" y="${topY - 36}" fill="${C.accent}" font-size="11.5" font-weight="900" text-anchor="middle">RHS SECTIONAL VIEW (DEPTH: ${D_mm} mm)</text>
+        <line x1="${rhsX}" y1="${topY - 18}" x2="${rhsX + pD}" y2="${topY - 18}" stroke="${C.dim}" stroke-width="1.5"/>
+        <text x="${rhsX + pD/2}" y="${topY - 22}" fill="${C.dim}" font-size="9.5" font-weight="800" text-anchor="middle">${D_mm} mm</text>
+
+        <!-- Eyebolt + Outer Frame + Plinth -->
+        <circle cx="${rhsX + pD/2}" cy="${topY - 8}" r="6" fill="none" stroke="${C.border}" stroke-width="2"/>
+        <rect x="${rhsX}" y="${topY}" width="${pD}" height="${pH - plH}" fill="${C.metal}" opacity="0.45" stroke="${C.border}" stroke-width="2"/>
+        <rect x="${rhsX}" y="${topY + pH - plH}" width="${pD}" height="${plH}" fill="#1e293b" stroke="${C.border}" stroke-width="2"/>
+        <text x="${rhsX + pD/2}" y="${topY + pH - plH/2 + 3}" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">100mm PLINTH</text>
+
+        <!-- Front Door (Left wall) + Back Mounting Plate (2mm GI) -->
+        <rect x="${rhsX}" y="${topY + 4}" width="6" height="${pH - plH - 8}" fill="#0369a1"/>
+        <text x="${rhsX - 10}" y="${topY + pH/2}" fill="${C.accent}" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-90,${rhsX-10},${topY+pH/2})">FRONT DOOR (HINGED)</text>
+        <rect x="${plateX}" y="${topY + busH + 10}" width="5" height="${pH - plH - busH - 30}" fill="#475569"/>
+
+        <!-- Top Horizontal Busbar R-Y-B-N Cross-Section -->
+        <rect x="${rhsX + 6}" y="${topY}" width="${pD - 10}" height="${busH}" fill="${C.bg}" opacity="0.7" stroke="${C.border}" stroke-dasharray="4,2"/>
+        <rect x="${rhsX + pD*0.25}" y="${topY + 26}" width="10" height="22" fill="#dc2626"/>
+        <rect x="${rhsX + pD*0.42}" y="${topY + 26}" width="10" height="22" fill="#eab308"/>
+        <rect x="${rhsX + pD*0.59}" y="${topY + 26}" width="10" height="22" fill="#2563eb"/>
+        <rect x="${rhsX + pD*0.76}" y="${topY + 30}" width="8"  height="16" fill="#111827"/>
+        <text x="${rhsX + pD/2}" y="${topY + 64}" fill="${C.ink}" font-size="7.5" font-weight="800" text-anchor="middle">R  Y  B  N BUSBARS</text>
+
+        <!-- Door-Mounted HMI / MFM / PB Depth Zone (60mm behind door) -->
+        <rect x="${rhsX + 6}" y="${topY + busH + 40}" width="${doorDepthMm * MM}" height="78" fill="#0f172a" stroke="#38bdf8" stroke-width="1.3"/>
+        <text x="${rhsX + 6 + (doorDepthMm*MM)/2}" y="${topY + busH + 82}" fill="#38bdf8" font-size="7" font-weight="800" text-anchor="middle" transform="rotate(-90,${rhsX+6+(doorDepthMm*MM)/2},${topY+busH+82})">HMI/PB 60mm</text>
+
+        <!-- Deepest Backplate Component (VFD / Contactor / MCCB) + Live Depth Clearance Check -->
+        <rect x="${plateX - compDpx}" y="${topY + busH + 55}" width="${compDpx}" height="125" rx="3" fill="${depthClash ? '#7f1d1d' : '#1e293b'}" stroke="${depthClash ? '#ef4444' : '#38bdf8'}" stroke-width="1.8"/>
+        <text x="${plateX - compDpx/2}" y="${topY + busH + 112}" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">${esc(deepestComp.label.slice(0,12))}</text>
+        <text x="${plateX - compDpx/2}" y="${topY + busH + 126}" fill="#facc15" font-size="7.5" font-weight="700" text-anchor="middle">D = ${deepestComp.d || 97} mm</text>
+
+        <!-- Bottom CBCT + Gland Entry + M12 Brass Earth Bolt -->
+        <rect x="${rhsX + pD*0.28}" y="${topY + pH - plH - 68}" width="${pD*0.44}" height="24" rx="3" fill="#334155" stroke="${C.border}"/>
+        <text x="${rhsX + pD/2}" y="${topY + pH - plH - 53}" fill="#fff" font-size="7.5" font-weight="800" text-anchor="middle">CBCT &amp; BOTTOM ENTRY</text>
+        <circle cx="${rhsX + pD/2}" cy="${topY + pH - plH - 18}" r="7" fill="#d97706" stroke="${C.border}"/>
+        <text x="${rhsX + pD/2 + 12}" y="${topY + pH - plH - 15}" fill="${C.ink}" font-size="7.5" font-weight="800">M12 EARTH</text>
+
+        <!-- Live Depth Clearance Verdict Pill -->
+        <rect x="${rhsX - 20}" y="${topY + pH + 16}" width="${Math.max(260, pD + 40)}" height="32" rx="5" fill="${depthClash ? '#450a0a' : '#052e16'}" stroke="${depthClash ? '#ef4444' : '#16a34a'}"/>
+        <text x="${rhsX + pD/2}" y="${topY + pH + 36}" fill="${depthClash ? '#fecaca' : '#86efac'}" font-size="9.5" font-weight="800" text-anchor="middle">${depthClash ? `⚠️ DEPTH CLASH! Only ${clearGapMm}mm gap — Increase Depth!` : `✅ CLEARANCE SAFE: ${clearGapMm} mm air gap to Front Door`}</text>
+
+        <!-- ===== LHS EXTERNAL SIDE ELEVATION (HOOTER / FAN / LOUVERS / EARTH) ===== -->
+        <text x="${lhsX + pD/2}" y="${topY - 36}" fill="${C.accent}" font-size="11.5" font-weight="900" text-anchor="middle">LHS EXTERNAL ELEVATION</text>
+        <rect x="${lhsX}" y="${topY}" width="${pD}" height="${pH - plH}" fill="${C.metal}" stroke="${C.border}" stroke-width="2"/>
+        <rect x="${lhsX}" y="${topY + pH - plH}" width="${pD}" height="${plH}" fill="#1e293b" stroke="${C.border}" stroke-width="2"/>
+        <!-- Side Hooter / Ventilation Filter Cutout -->
+        <rect x="${lhsX + pD/2 - 26}" y="${topY + 55}" width="52" height="52" rx="3" fill="#1e293b" stroke="${C.border}"/>
+        <text x="${lhsX + pD/2}" y="${topY + 84}" fill="#fff" font-size="8" font-weight="800" text-anchor="middle">HOOTER</text>
+        <rect x="${lhsX + pD/2 - 42}" y="${topY + pH - plH - 150}" width="84" height="84" rx="3" fill="${C.bg}" stroke="${C.border}" stroke-dasharray="3,2"/>
+        <text x="${lhsX + pD/2}" y="${topY + pH - plH - 104}" fill="${C.muted}" font-size="7.5" font-weight="700" text-anchor="middle">SIDE FILTER</text>
+        <circle cx="${lhsX + pD/2}" cy="${topY + pH - plH - 22}" r="7" fill="#d97706" stroke="${C.border}"/>
+        <text x="${lhsX + pD/2 + 12}" y="${topY + pH - plH - 19}" fill="${C.ink}" font-size="7.5" font-weight="800">M12 BRASS PE</text>
+
+        <!-- Height Dimension Line Between Views -->
+        <line x1="${lhsX - 40}" y1="${topY}" x2="${lhsX - 40}" y2="${topY + pH}" stroke="${C.dim}" stroke-width="1.5"/>
+        <text x="${lhsX - 50}" y="${topY + pH/2}" fill="${C.dim}" font-size="10.5" font-weight="800" text-anchor="middle" transform="rotate(-90,${lhsX-50},${topY+pH/2})">TOTAL HEIGHT: ${H_mm} mm (${H_mm - 100} + 100 PLINTH)</text>
+
+        <!-- Title Block -->
+        <g transform="translate(${W - 445}, ${H - 86})">
+          <rect x="0" y="0" width="415" height="60" fill="${C.titleBg}" stroke="${C.border}" stroke-width="1.5"/>
+          <line x1="0" y1="22" x2="415" y2="22" stroke="${C.border}"/>
+          <text x="10" y="15" fill="${C.accent}" font-size="11" font-weight="900">ARYAVARTA AUTOMATION • SIDE DEPTH &amp; CLEARANCE</text>
+          <text x="10" y="38" fill="${C.ink}" font-size="9" font-weight="700">FINISH: ${isSS ? 'SS 304 (2mm)' : 'MS CRCA RAL 7035'} | WEIGHT: ~${steelKg} kg</text>
+          <text x="10" y="53" fill="${C.muted}" font-size="8.2">CLIENT: ${esc(st.company.slice(0,26))} | DRG: ${esc(meta.drgNo)}-SIDE</text>
+        </g>
+      </svg>`;
+    return AA_SLD._sanitizeSvg(svg);
+  }
+
+  // =========================================================================
+  // 3. TAB 7: AUTO CROSS-FERRULE WIRE LIST & SHOP-FLOOR SHEET (IS 694:2010)
+  // =========================================================================
+  function generateFerruleRows() {
+    const st = AA_SLD._state, meta = AA_SLD._getTotals(), tb = AA_SLD._getTbStats();
+    const list = [];
+    const add = (ferrule, src, tgt, color, code, size, mtr) => list.push({ ferrule, src, tgt, color, code, size, mtr });
+
+    // Main Incomer Power & Metering Ferrules
+    const incW = AA_SLD._getPowerWireSize(meta.incomerAmps);
+    ['R','Y','B'].forEach((ph, i) => {
+      add(`46Q1:${2+i*2} / BUS:${ph}`, `46Q1:${2+i*2}`, `MAIN-BUS:${ph}`, ph==='R'?'Red':(ph==='Y'?'Yellow':'Blue'), ph, incW, 1.8);
+      add(`48T${i+1}:S1 / 48V2:I${i+1}+`, `48T${i+1}:S1`, `MFM:I${i+1}+`, 'Red', 'RD', '2.5 mm²', 2.2);
+    });
+    add('46K1:13 / 46Q1:SHUNT', '46K1:13 (EFR)', '46Q1:C1 (Shunt)', 'Red', 'RD', '0.75 mm²', 1.5);
+    add('46Q1:N / BUS:N', '46Q1:N', 'NEUTRAL-BUS', 'Black', 'LBU', incW, 1.8);
+
+    // Every Feeder Power + Control + PLC Feedback Cross-Ferrules
+    st.feeders.forEach((f, idx) => {
+      const wSz = AA_SLD._getPowerWireSize(f.amps);
+      const isVfd = /VFD/i.test(f.name + ' ' + f.type);
+      const dev = isVfd ? `${f.id}-U1` : `${f.id}-K1`;
+      add(`${f.id}-Q1:2 / ${dev}:L1`, `${f.id}-Q1:2`, `${dev}:L1`, 'Red', 'R', wSz, 1.4);
+      add(`${f.id}-Q1:4 / ${dev}:L2`, `${f.id}-Q1:4`, `${dev}:L2`, 'Yellow', 'Y', wSz, 1.4);
+      add(`${f.id}-Q1:6 / ${dev}:L3`, `${f.id}-Q1:6`, `${dev}:L3`, 'Blue', 'B', wSz, 1.4);
+      add(`${dev}:T1 / X2:${idx*3+1}`, `${dev}:T1`, `X2:${idx*3+1} (Motor U)`, 'Red', 'R', wSz, 2.0);
+      add(`${f.id}-S1:2 / ${f.id}-K1:A1`, `${f.id}-S1:2 (E-Stop)`, `${f.id}-K1:A1`, 'Red', 'RD', '0.75 mm²', 1.8);
+      if (isVfd) add(`X6.2:${idx*2+1} / ${dev}:AI1+`, `X6.2:${idx*2+1} (PLC AO)`, `${dev}:AI1+`, 'Shield Brn/Wht', 'SH', '0.5 mm²', 2.4);
+      add(`${f.id}-K1:14 / X7.1:${idx*3+1}`, `${f.id}-K1:14 (Run FB)`, `X7.1:${idx*3+1} (DI)`, 'Violet', 'VT', '0.75 mm²', 2.1);
+    });
+
+    // PLC Power, SMPS Line Filter & I/O Summary Ferrules
+    if (st.dims.includePlc || st.panelType.toUpperCase().includes('PLC')) {
+      add('350F4:2 / LF1:L', '350F4:2 (MCB)', 'LF1:L (SMPS Filter)', 'Red', 'RD', '1.5 mm²', 0.8);
+      add('LF1:L-OUT / PS1:L', 'LF1:LOAD', 'PS1:L (SMPS In)', 'Red', 'RD', '1.5 mm²', 0.6);
+      add('PS1:+24V / DBK+:1', 'PS1:+24V', 'DBK+:1 (24V Bus)', 'White', 'WH', '1.5 mm²', 0.9);
+      add('PS1:0V / DBK-:1', 'PS1:0V', 'DBK-:1 (0V Bus)', 'Grey', 'GR', '1.5 mm²', 0.9);
+      add(`DI1:0..${tb.di-1} / X7.1:1..${tb.diTb}`, 'PLC DI Cards', `X7.1 (500mA Fuse TB)`, 'Violet', 'VT', '0.75 mm²', +(tb.di * 1.1).toFixed(1));
+      add(`DO1:0..${tb.do-1} / KA:A1 / X7.2`, 'PLC DO Cards', `Slim Relays → X7.2 (1A)`, 'Dark Blue', 'BU', '0.75 mm²', +(tb.do * 1.1).toFixed(1));
+      add(`AI1:0..${tb.ai-1} / X6.1:1..${tb.aiTb}`, 'PLC AI Cards', `X6.1 (100mA Fuse TB)`, 'Pink', 'PK', '0.5 mm²', +(tb.ai * 1.2).toFixed(1));
+    }
+    return list;
+  }
+
+  function exportFerruleCSV() {
+    const rows = generateFerruleRows();
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '\uFEFF' + [
+      ['ARYAVARTA AUTOMATION — SHOP-FLOOR CROSS-FERRULE & WIRE SCHEDULE (IS 694:2010)'],
+      ['Ferrule Print Text (Arial 3mm)', 'Source Terminal', 'Target Terminal', 'Wire Colour', 'Code', 'Size (mm²)', 'Est. Length (m)'],
+      ...rows.map(r => [r.ferrule, r.src, r.tgt, r.color, r.code, r.size, r.mtr])
+    ].map(r => r.map(q).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = `Aryavarta_${AA_SLD._state.company.replace(/\W+/g,'_')}_Wire_Ferrules.csv`;
+    a.click();
+    AA_SLD._toast('🏷️ Ferrule Printer CSV exported!');
+  }
+
+  // =========================================================================
+  // 4. MASTERMIND FEATURE: 1-CLICK FAT & PRE-DISPATCH QC CHECKLIST (IS/IEC 61439)
+  // =========================================================================
+  function openFatChecklist() {
+    const st = AA_SLD._state, meta = AA_SLD._getTotals(), tb = AA_SLD._getTbStats();
+    const esc = AA_SLD._escXml;
+    const win = window.open('', '_blank', 'width=940,height=780');
+    win.document.write(`
+      <!DOCTYPE html><html><head><title>FAT Inspection Report | Aryavarta Automation</title>
+      <style>
+        body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;background:#f8fafc;}
+        .box{max-width:860px;margin:0 auto;background:#fff;border:2px solid #0f172a;padding:26px;}
+        h2{margin:0 0 6px;color:#0369a1;border-bottom:3px solid #0369a1;padding-bottom:8px;}
+        table{width:100%;border-collapse:collapse;font-size:11.5px;margin:12px 0;}
+        th,td{border:1px solid #64748b;padding:6px 8px;text-align:left;} th{background:#e2e8f0;}
+        .noprint{text-align:center;margin-bottom:12px;} .noprint button{background:#059669;color:#fff;border:none;padding:9px 18px;border-radius:7px;font-weight:700;cursor:pointer;}
+        @media print{.noprint{display:none;} body{background:#fff;padding:0;} .box{border:1.5px solid #000;}}
+      </style></head><body>
+      <div class="noprint"><button onclick="window.print()">🖨️ Print / Save FAT QC Sheet (PDF)</button></div>
+      <div class="box">
+        <h2>ARYAVARTA AUTOMATION — FACTORY ACCEPTANCE TEST (FAT) REPORT</h2>
+        <p style="font-size:12px;"><b>Client:</b> ${esc(st.company)} | <b>Panel:</b> ${esc(st.panelType)} | <b>Size:</b> ${st.scenes.inner_ga.wMm}W × ${st.scenes.inner_ga.hMm}H × ${st.dims.depth}D mm (${proState.finish === 'SS_304' ? 'SS 304' : 'MS RAL 7035'}) | <b>Date:</b> ${new Date().toLocaleDateString('en-IN')}</p>
+        <table>
+          <tr><th>Sr</th><th>IS/IEC 61439 Inspection Test</th><th>Acceptance Criteria</th><th>Measured / Status</th></tr>
+          <tr><td>1</td><td>Enclosure Dimensions &amp; Finish</td><td>${st.scenes.inner_ga.wMm}W × ${st.scenes.inner_ga.hMm}H × ${st.dims.depth}D mm • ${proState.finish==='SS_304'?'SS 304':'RAL 7035 70–90µm'}</td><td>[ &nbsp; ] OK &nbsp; [ &nbsp; ] Obs</td></tr>
+          <tr><td>2</td><td>HV Dielectric Test (1 Min)</td><td>2.5 kV AC for 60 sec (Control isolated) — Zero Flashover</td><td>[ &nbsp; ] PASS</td></tr>
+          <tr><td>3</td><td>Insulation Resistance (Megger 500V DC)</td><td>R-Y, Y-B, B-R, Ph-Earth &gt; 100 MΩ</td><td>_____ MΩ</td></tr>
+          <tr><td>4</td><td>Earth Continuity &amp; Torque Marking</td><td>&lt; 0.1 Ω to M12 Brass Stud • Busbar Bolts Torque Marked</td><td>[ &nbsp; ] OK</td></tr>
+          <tr><td>5</td><td>IS 694:2010 Wire Colour &amp; Cross-Ferruling</td><td>R/Y/B Power • WH/GR 24VDC • VT DI • BU DO • PK AI</td><td>[ &nbsp; ] OK</td></tr>
+          <tr><td>6</td><td>PLC I/O &amp; Terminal Fuse Verification</td><td>DI:${tb.di} (500mA) • DO:${tb.do} (1A) • AI:${tb.ai} / AO:${tb.ao} (100mA)</td><td>[ &nbsp; ] OK</td></tr>
+        </table>
+        <h4 style="margin:12px 0 4px;">Feeder Functional Trial Check (Auto / Manual / Trip / E-Stop)</h4>
+        <table>
+          <tr><th>Tag</th><th>Feeder Name</th><th>Rating</th><th>Breaker / Make</th><th>Start/Stop</th><th>Trip/FB</th></tr>
+          ${st.feeders.map(f => `<tr><td><b>${esc(f.id)}</b></td><td>${esc(f.name)}</td><td>${f.rating} ${f.unit}</td><td>${esc(f.breaker)} (${esc(st.make)})</td><td>[ &nbsp; ] OK</td><td>[ &nbsp; ] OK</td></tr>`).join('')}
+        </table>
+        <div style="display:flex;justify-content:space-between;margin-top:30px;font-size:11.5px;">
+          <div><b>Tested By (Aryavarta QC):</b> _____________________</div>
+          <div><b>Approved By (Client Engineer):</b> _____________________</div>
+        </div>
+      </div></body></html>`);
+    win.document.close();
+  }
+
+  // =========================================================================
+  // 5. UNIFIED VIEW RENDERER FOR BOM UPLOAD, SIDE DEPTH VIEW & FERRULE SHEET
+  // =========================================================================
+  function renderProView(viewName, host, forExport) {
+    const st = AA_SLD._state, esc = AA_SLD._escXml;
+    document.getElementById('aaMobileHud')?.classList.remove('show');
+
+    if (viewName === 'side_view') {
+      const svg = buildSideDepthSvg(forExport);
+      if (!forExport) host.innerHTML = svg;
+      return svg;
+    }
+
+    if (viewName === 'ferrule_sheet') {
+      const rows = generateFerruleRows();
+      const totalMtr = rows.reduce((s, r) => s + Number(r.mtr || 0), 0).toFixed(1);
+      host.innerHTML = `
+        <div class="aa-bom-zone">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;color:#38bdf8;">🏷️ Auto Cross-Ferrule &amp; Wireman Schedule (IS 694:2010)</h3>
+              <p style="margin:3px 0 0;font-size:11.5px;color:#94a3b8;">Ready for Ferrule Tube Printers (Arial Narrow 3mm) • Total Est. Internal Wire: <b>${totalMtr} mtr</b></p>
+            </div>
+            <button type="button" class="aa-sld-btn aa-btn-amber" onclick="AA_PRO.exportFerruleCSV()">📊 Export Ferrule Printer (.csv)</button>
+          </div>
+          <div class="aa-bom-table-wrap">
+            <table class="aa-std-table" style="margin:0;">
+              <tr><th>Ferrule Print String</th><th>Source</th><th>Target</th><th>IS 694 Colour</th><th>Size</th><th>Est. mtr</th></tr>
+              ${rows.map(r => `<tr><td><b style="color:#facc15;">${esc(r.ferrule)}</b></td><td>${esc(r.src)}</td><td>${esc(r.tgt)}</td><td>${esc(r.color)} (${esc(r.code)})</td><td>${esc(r.size)}</td><td>${r.mtr} m</td></tr>`).join('')}
+            </table>
+          </div>
+        </div>`;
+      return '';
+    }
+
+    if (viewName === 'bom_upload') {
+      const m = proState.parsedMeta;
+      host.innerHTML = `
+        <div class="aa-bom-zone">
+          <div class="aa-bom-drop">
+            <h3 style="margin:0 0 6px;color:#38bdf8;">📂 Universal BOM → Editable SLD, Outer GA, Inner GA &amp; Side View</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;">Upload <b>PDF (.pdf), Word (.docx), Excel (.xlsx/.xls), CSV (.csv), or Text (.txt)</b> — automatically reads Section A/B/C/D/E Aryavarta BOMs, PLC I/O, and Fabrication sizes (e.g. 1400H×700W×350D SS 304).</p>
+            <input type="file" id="aaUniBomIn" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" style="display:none;" onchange="AA_PRO.handleUniversalBom(this)" />
+            <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+              <button type="button" class="aa-sld-btn aa-sld-btn-primary" style="padding:9px 16px;font-size:13px;" onclick="document.getElementById('aaUniBomIn').click()">⬆️ Upload PDF / Word / Excel BOM</button>
+              <button type="button" class="aa-sld-btn" style="padding:9px 14px;" onclick="AA_PRO.togglePaste()">📋 Paste BOM Text</button>
+              <button type="button" class="aa-sld-btn" style="padding:9px 14px;" onclick="AA_SLD.downloadSampleBom()">📥 Sample CSV</button>
+              ${st.bomRows.length ? `<button type="button" class="aa-sld-btn aa-sld-btn-green" style="padding:9px 18px;font-size:13px;" onclick="AA_SLD.applyParsedBom()">⚡ Build SLD + Outer + Inner GA (${st.bomRows.length} Items)</button>` : ''}
+            </div>
+            ${proState.pasteMode ? `
+              <div style="margin-top:12px;text-align:left;">
+                <textarea id="aaBomPasteBox" rows="5" style="width:100%;background:#070d19;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:8px;font-size:11.5px;box-sizing:border-box;" placeholder="Paste BOM lines copied from WhatsApp, Email, PDF, or Excel here..."></textarea>
+                <button type="button" class="aa-sld-btn aa-sld-btn-primary" style="margin-top:6px;" onclick="AA_PRO.parsePastedBom()">🔍 Parse Pasted BOM</button>
+              </div>` : ''}
+            ${m.fabText ? `<div style="margin-top:10px;padding:6px 10px;background:#052e16;border:1px solid #16a34a;border-radius:6px;font-size:11.5px;color:#86efac;">✅ Auto-Detected Fabrication: <b>${esc(m.fabText)}</b> ${m.incomerA ? `| Incomer: <b>${m.incomerA}A</b>` : ''} ${m.di ? `| PLC I/O: <b>${m.di}DI / ${m.do}DO / ${m.ai}AI / ${m.ao}AO</b>` : ''}</div>` : ''}
+          </div>
+          ${st.bomRows.length ? `
+            <div class="aa-bom-table-wrap">
+              <table class="aa-std-table" style="margin:0;">
+                <tr><th>Tag</th><th>Description (Editable)</th><th>Make</th><th>Part No.</th><th>Qty</th><th>kW/A</th><th>Category</th><th>Del</th></tr>
+                ${st.bomRows.map((r, i) => `
+                  <tr>
+                    <td style="width:68px;"><input value="${esc(r.tag)}" oninput="AA_SLD.updateBomRow(${i},'tag',this.value)"/></td>
+                    <td><input value="${esc(r.desc)}" oninput="AA_SLD.updateBomRow(${i},'desc',this.value)"/></td>
+                    <td style="width:85px;"><input value="${esc(r.make||'')}" oninput="AA_SLD.updateBomRow(${i},'make',this.value)"/></td>
+                    <td style="width:130px;"><input value="${esc(r.model||'')}" oninput="AA_SLD.updateBomRow(${i},'model',this.value)"/></td>
+                    <td style="width:48px;"><input type="number" min="1" value="${r.qty}" oninput="AA_SLD.updateBomRow(${i},'qty',this.value)"/></td>
+                    <td style="width:65px;"><input type="number" step="0.5" value="${r.rating}" oninput="AA_SLD.updateBomRow(${i},'rating',this.value)"/></td>
+                    <td style="width:98px;"><select onchange="AA_SLD.updateBomRow(${i},'cat',this.value)">${['Incomer','VFD','MCC','PCC','APFC','PLC','Fabrication'].map(c=>`<option ${r.cat===c?'selected':''}>${c}</option>`).join('')}</select></td>
+                    <td style="width:38px;"><button type="button" class="aa-feeder-del" onclick="AA_SLD.deleteBomRow(${i})">×</button></td>
+                  </tr>`).join('')}
+              </table>
+            </div>` : ''}
+        </div>`;
+      return '';
+    }
+    return '';
+  }
+
+  function togglePaste() { proState.pasteMode = !proState.pasteMode; AA_SLD._render(); }
+
+  return { renderProView, handleUniversalBom, parsePastedBom, togglePaste, toggleFinish, exportFerruleCSV, openFatChecklist };
+})();
+</script>
 </body>
 </html>
