@@ -4557,7 +4557,7 @@ const AA_SLD = (() => {
     let hasPlc = false, di = 0, dO = 0, ai = 0, ao = 0;
 
     state.bomRows.forEach((r) => {
-      if (r.cat === 'Incomer') return;
+      if (r.cat === 'Incomer' || r.cat === 'Fabrication') return;
       if (r.cat === 'PLC') {
         hasPlc = true;
         const mDI = r.desc.match(/(\d+)\s*DI/i); if (mDI) di += Number(mDI[1]);
@@ -5345,13 +5345,13 @@ const AA_SLD = (() => {
   function deleteSelected() { const sc = state.scenes[state.view]; pushUndo(); if(state.selectedKind==='wire') sc.wires=sc.wires.filter(w=>w.id!==state.selectedId); else { sc.items=sc.items.filter(i=>i.id!==state.selectedId); sc.wires=sc.wires.filter(w=>w.fromId!==state.selectedId&&w.toId!==state.selectedId); } state.selectedId=null; state.selectedIds=[]; state.selectedKind=null; renderCanvas(); renderInspector(); }
 
   function downloadSVG() {
-    if (['standards','bom_upload'].includes(state.view)) return toast('Switch to a drawing tab first.');
+    if (['standards','bom_upload','ferrule_sheet'].includes(state.view)) return toast('Switch to a drawing tab first.');
     const svg = '<?xml version="1.0" encoding="UTF-8"?>\n' + renderCanvas(true);
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
     a.download = `Aryavarta_${state.panelType.replace(/\s+/g,'_')}_${state.view.toUpperCase()}.svg`; document.body.appendChild(a); a.click(); a.remove();
   }
   function downloadPNG() {
-    if (['standards','bom_upload'].includes(state.view)) return toast('Switch to a drawing tab first.');
+    if (['standards','bom_upload','ferrule_sheet'].includes(state.view)) return toast('Switch to a drawing tab first.');
     const svg = renderCanvas(true), el = new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement;
     const W = Number(el.getAttribute('width'))||1400, H = Number(el.getAttribute('height'))||900, scale = Math.min(2.2, 4096/Math.max(W,H));
     const img = new Image(); img.crossOrigin = 'anonymous';
@@ -5395,7 +5395,7 @@ const AA_SLD = (() => {
   </script>
 <script>
 /* === ARYAVARTA v6.5 MASTERMIND PRO SUITE (PDF/DOCX BOM + SIDE VIEW + FERRULES + FAT + COSTING) === */
-const AA_PRO = (() => {
+var AA_PRO = window.AA_PRO = (() => {
   if (window.pdfjsLib) {
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   }
@@ -5885,7 +5885,7 @@ const AA_PRO = (() => {
           <div class="aa-bom-drop">
             <h3 style="margin:0 0 6px;color:#38bdf8;">📂 Universal BOM → Editable SLD, Outer GA, Inner GA &amp; Side View</h3>
             <p style="margin:0 0 12px;font-size:12px;color:#94a3b8;">Upload <b>PDF (.pdf), Word (.docx), Excel (.xlsx/.xls), CSV (.csv), or Text (.txt)</b> — automatically reads Section A/B/C/D/E Aryavarta BOMs, PLC I/O, and Fabrication sizes (e.g. 1400H×700W×350D SS 304).</p>
-            <input type="file" id="aaUniBomIn" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt" style="display:none;" onchange="AA_PRO.handleUniversalBom(this)" />
+            <input type="file" id="aaUniBomIn" accept="application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,.xlsx,.xls,text/csv,.csv,text/plain,.txt" style="display:none;" onchange="AA_PRO.handleUniversalBom(this)" />
             <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
               <button type="button" class="aa-sld-btn aa-sld-btn-primary" style="padding:9px 16px;font-size:13px;" onclick="document.getElementById('aaUniBomIn').click()">⬆️ Upload PDF / Word / Excel BOM</button>
               <button type="button" class="aa-sld-btn" style="padding:9px 14px;" onclick="AA_PRO.togglePaste()">📋 Paste BOM Text</button>
