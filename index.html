@@ -1879,6 +1879,140 @@
   </main>
 
   <!-- ===================================================================== -->
+  <!-- MODAL A: SMART OUTREACH STUDIO, EMAIL PERMUTATOR & ACTIVITY TIMELINE  -->
+  <!-- ===================================================================== -->
+  <div id="aaOutreachModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full border border-slate-200 my-4 overflow-hidden">
+      <div class="bg-arya-navy text-white px-5 py-4 flex items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-mono text-[10px] font-extrabold uppercase">Outreach Studio</span>
+            <h3 id="aaOutTitle" class="font-bold text-sm sm:text-base">Smart Multi-Channel Client Reachout</h3>
+          </div>
+          <p id="aaOutSub" class="text-[11px] text-slate-300 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="AA_CRM_PRO.closeOutreachModal()" class="text-slate-400 hover:text-white text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <!-- 1. Deep 6-Channel OSINT Contact Hunter -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="font-bold text-slate-800 flex items-center justify-between flex-wrap gap-2">
+            <span><i class="fa-solid fa-radar text-sky-600 mr-1"></i>1. Find Verified Decision-Maker & Direct Contact (6 Free OSINT Tools)</span>
+            <button type="button" onclick="AA_CRM_PRO.jumpToPreFilledSldFromModal()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px]">
+              ⚡ Open Client's Live SLD
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="aaOutOsintBtns"></div>
+        </div>
+
+        <!-- 2. Corporate Email Permutator -->
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-bold text-sky-950"><i class="fa-solid fa-at text-sky-600 mr-1"></i>2. Smart Corporate Email Hunter (Click any email to compose in Gmail)</span>
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="aaOutDomainInput" oninput="AA_CRM_PRO.renderEmailPermutations()" placeholder="company.com" class="rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-mono w-44" />
+            </div>
+          </div>
+          <div id="aaOutEmailChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 3. Pitch Angle + Language Switcher (EN / मराठी / हिंदी) -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5" id="aaOutAngleTabs">
+              <button type="button" class="aa-pitch-tab active" data-angle="sld_hook" onclick="AA_CRM_PRO.setPitchAngle('sld_hook')">⚡ Personalized SLD Link</button>
+              <button type="button" class="aa-pitch-tab" data-angle="msedcl" onclick="AA_CRM_PRO.setPitchAngle('msedcl')">💰 MSEDCL Bill Penalty</button>
+              <button type="button" class="aa-pitch-tab" data-angle="expansion" onclick="AA_CRM_PRO.setPitchAngle('expansion')">🏗️ Expansion / Tender</button>
+              <button type="button" class="aa-pitch-tab" data-angle="breakdown" onclick="AA_CRM_PRO.setPitchAngle('breakdown')">🚨 Urgent Breakdown</button>
+              <button type="button" class="aa-pitch-tab" data-angle="followup" onclick="AA_CRM_PRO.setPitchAngle('followup')">🔁 Polite Follow-Up</button>
+            </div>
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
+              <button type="button" class="aa-pitch-tab active" data-olang="en" onclick="AA_CRM_PRO.setOutreachLang('en')">EN</button>
+              <button type="button" class="aa-pitch-tab" data-olang="mr" onclick="AA_CRM_PRO.setOutreachLang('mr')">मराठी</button>
+              <button type="button" class="aa-pitch-tab" data-olang="hi" onclick="AA_CRM_PRO.setOutreachLang('hi')">हिंदी</button>
+            </div>
+          </div>
+
+          <textarea id="aaOutMessageBox" rows="6" class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs font-sans leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+
+          <!-- 1-Click Multi-Channel Dispatch Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="AA_CRM_PRO.dispatchOutreach('whatsapp')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl shadow flex items-center justify-center gap-1.5">
+              <i class="fa-brands fa-whatsapp text-base"></i> Send WhatsApp &amp; Log
+            </button>
+            <button type="button" onclick="AA_CRM_PRO.dispatchOutreach('gmail')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-3.5 rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-envelope"></i> Compose Gmail
+            </button>
+            <button type="button" onclick="AA_CRM_PRO.dispatchOutreach('call')" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-3.5 rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-solid fa-phone"></i> Direct Call
+            </button>
+            <button type="button" onclick="AA_CRM_PRO.dispatchOutreach('linkedin')" class="bg-[#0A66C2] hover:opacity-90 text-white font-bold py-2.5 px-3.5 rounded-xl shadow flex items-center gap-1.5">
+              <i class="fa-brands fa-linkedin"></i> Copy LinkedIn DM
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Follow-Up Scheduler + Google Calendar + Touchpoint History -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+            <div class="font-bold text-amber-950"><i class="fa-solid fa-calendar-check text-amber-600 mr-1"></i>Schedule Next Follow-Up</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <input type="date" id="aaOutFollowUpDate" onchange="AA_CRM_PRO.saveFollowUpDate(this.value)" class="rounded-lg border border-amber-300 bg-white px-2 py-1 text-xs font-mono" />
+              <button type="button" onclick="AA_CRM_PRO.quickSnooze(1)" class="px-2 py-1 rounded bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100">+1d</button>
+              <button type="button" onclick="AA_CRM_PRO.quickSnooze(3)" class="px-2 py-1 rounded bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100">+3d</button>
+              <button type="button" onclick="AA_CRM_PRO.quickSnooze(7)" class="px-2 py-1 rounded bg-white border border-amber-300 font-bold text-amber-900 hover:bg-amber-100">+7d</button>
+            </div>
+            <button type="button" onclick="AA_CRM_PRO.addToGoogleCalendar()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-1.5 px-3 rounded-lg text-[11px] flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-calendar-plus text-sky-400"></i> Add Reminder to Google Calendar
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+            <div class="font-bold text-slate-800 flex items-center justify-between">
+              <span><i class="fa-solid fa-clock-rotate-left text-slate-500 mr-1"></i>Touchpoint Activity Log</span>
+              <button type="button" onclick="AA_CRM_PRO.addManualNoteLog()" class="text-sky-600 hover:underline font-bold text-[11px]">+ Log Call Note</button>
+            </div>
+            <div id="aaOutTimeline" class="max-h-28 overflow-y-auto space-y-1 text-[11px] text-slate-600"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL B: BULK REAL-LEAD IMPORTER (EXCEL / CSV / INDIAMART / PASTE)    -->
+  <!-- ===================================================================== -->
+  <div id="aaBulkImportModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200 my-8 overflow-hidden">
+      <div class="bg-arya-navy text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Bulk Import Real Leads (Zero Duplicates)</h3>
+          <p class="text-[11px] text-slate-400">Upload IndiaMART / MIDC Directory (.xlsx / .csv) or paste real factory contacts</p>
+        </div>
+        <button type="button" onclick="AA_CRM_PRO.closeBulkImportModal()" class="text-slate-400 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="border-2 border-dashed border-sky-400 bg-sky-50/50 rounded-xl p-4 text-center space-y-2">
+          <input type="file" id="aaBulkLeadFile" accept=".xlsx,.xls,.csv" style="display:none;" onchange="AA_CRM_PRO.handleBulkFile(this)" />
+          <button type="button" onclick="document.getElementById('aaBulkLeadFile').click()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-xl shadow">
+            <i class="fa-solid fa-upload mr-1.5"></i>Upload Excel / CSV Contact List
+          </button>
+          <p class="text-[11px] text-slate-500">Auto-detects columns: Company, Name/Contact, Phone/Mobile, Email, City/MIDC, Industry, Requirement</p>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Or Quick-Paste Lines (Format: Company, Location, Contact Name, Phone, Requirement)</label>
+          <textarea id="aaBulkPasteText" rows="5" class="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs" placeholder="Example:&#10;Sahyadri Sugar Mills, Kolhapur, Rajesh Patil, 9822012345, 250kVAR APFC Panel&#10;Chakan Dairy Plant, Chakan MIDC, Sunil Deshmukh, 9850054321, PLC SCADA Upgrade"></textarea>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="AA_CRM_PRO.closeBulkImportModal()" class="px-4 py-2 rounded-xl border border-slate-300 font-semibold text-slate-600">Cancel</button>
+          <button type="button" onclick="AA_CRM_PRO.importFromPasteBox()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow">Import &amp; Deduplicate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- MODAL 1: ADD / ENRICH REAL LEAD MODAL (WITH BUILT-IN OSINT BAR)       -->
   <!-- ===================================================================== -->
   <div id="realLeadModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center no-print">
@@ -5763,6 +5897,703 @@ var AA_PRO = window.AA_PRO = (() => {
   function togglePaste() { proState.pasteMode = !proState.pasteMode; AA_SLD._render(); }
 
   return { renderProView, handleUniversalBom, parsePastedBom, togglePaste, toggleFinish, exportFerruleCSV, openFatChecklist };
+})();
+</script>
+<script>
+/* === ARYAVARTA v7.0 MASTERMIND LIVE RADAR & REAL CRM PRO SUITE === */
+var AA_CRM_PRO = window.AA_CRM_PRO = (() => {
+  const proCfg = {
+    layout: 'list',      // 'list' | 'kanban'
+    onlyDue: false,
+    onlyHot: false,
+    activeLeadId: null,
+    pitchAngle: 'sld_hook',
+    outreachLang: 'en'
+  };
+
+  const todayISO = () => new Date().toISOString().slice(0, 10);
+  const addDaysISO = (days) => {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().slice(0, 10);
+  };
+
+  // =========================================================================
+  // 1. AUTO LEAD HOTNESS SCORE (0-100) FOR ARYAVARTA'S HIGH-MARGIN SEGMENTS
+  // =========================================================================
+  function calcLeadScore(lead) {
+    let score = 20;
+    const ind = (lead.industry || '').toLowerCase();
+    const req = (lead.requirement || '').toLowerCase();
+    if (/sugar|ethanol|dairy|brewery|edible oil|evaporation/.test(ind)) score += 22;
+    else if (/food|water|etp|stp/.test(ind)) score += 16;
+    else score += 10;
+
+    const val = Number(lead.estimatedValue) || 0;
+    if (val >= 1000000) score += 20;
+    else if (val >= 500000) score += 14;
+    else if (val >= 200000) score += 8;
+
+    if (hasVerifiedPhone(lead.phone)) score += 18;
+    if ((lead.contactName || '').trim().length > 2) score += 10;
+    if (/fire|breakdown|urgent|shutdown|plc|scada|apfc/.test(req)) score += 10;
+    if (lead.stage === 'Proposal Sent' || lead.stage === 'Site Visit / E-Plan') score += 10;
+    if (lead.stage === 'Won') return 100;
+    if (lead.stage === 'Lost') return 0;
+    return Math.min(99, score);
+  }
+
+  function isLeadDue(lead) {
+    if (lead.stage === 'Won' || lead.stage === 'Lost') return false;
+    return Boolean(lead.nextFollowUp && lead.nextFollowUp <= todayISO());
+  }
+
+  // =========================================================================
+  // 2. CUSTOM KEYWORD LIVE RADAR SNIPER + MIDC DIRECTORY HUNTER
+  // =========================================================================
+  async function runCustomRadarSearch() {
+    const kw = (document.getElementById('aaCustomRadarInput')?.value || '').trim();
+    if (!kw) return showToast('Enter a target keyword (e.g. "evaporation" or "distillery" or "boiler").', 'info');
+
+    const regionKey = document.getElementById('radarRegionSelect')?.value || 'PUNE_PCMC';
+    const reg = REGION_CONFIG[regionKey] || REGION_CONFIG.PUNE_PCMC;
+    const loadingEl = document.getElementById('radarLoadingState');
+    const sourceBadge = document.getElementById('radarFeedSourceBadge');
+    if (loadingEl) loadingEl.classList.remove('hidden');
+
+    const fullQuery = `(${kw}) AND ${reg.query}`;
+    const googleRssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(fullQuery)}&hl=en-IN&gl=IN&ceid=IN:en`;
+    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(googleRssUrl)}`;
+
+    let found = [];
+    try {
+      const r = await fetch(apiUrl);
+      if (r.ok) {
+        const json = await r.json();
+        if (json.status === 'ok' && Array.isArray(json.items)) {
+          found = json.items.slice(0, 8).map(it => {
+            const parts = (it.title || '').split(' - ');
+            const outlet = parts.length > 1 ? parts.pop().trim() : 'Indian News';
+            const cleanTitle = parts.join(' - ').trim() || it.title;
+            const dateStr = it.pubDate
+              ? new Date(it.pubDate.replace(' ', 'T') + 'Z').toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+              : 'Recent';
+            return {
+              id: 'SNIPE-' + Math.random().toString(36).slice(2, 9),
+              pubDate: dateStr,
+              source: `🎯 Sniper: ${outlet}`,
+              headline: cleanTitle,
+              link: it.link,
+              categoryKey: detectCategoryFromText(cleanTitle + ' ' + kw),
+              regionHint: reg.cityHint
+            };
+          });
+        }
+      }
+    } catch (_) {}
+
+    if (loadingEl) loadingEl.classList.add('hidden');
+    if (found.length > 0) {
+      liveRadarSignals.unshift(...found);
+      activeRadarCategory = 'ALL';
+      if (sourceBadge) sourceBadge.textContent = `🎯 Sniper Found ${found.length} Live Signals for "${kw}"`;
+      renderRadarSignalsGrid();
+      showToast(`🎯 Sniped ${found.length} fresh real signals for "${kw}"!`, 'success');
+    } else {
+      showToast(`Opening direct Google News live scan for "${kw}"...`, 'info');
+      window.open(`https://www.google.com/search?q=${encodeURIComponent(fullQuery)}&tbm=nws&tbs=qdr:m`, '_blank');
+    }
+  }
+
+  function openMidcDirectoryHunt() {
+    const regionKey = document.getElementById('radarRegionSelect')?.value || 'PUNE_PCMC';
+    const reg = REGION_CONFIG[regionKey] || REGION_CONFIG.PUNE_PCMC;
+    const kw = (document.getElementById('aaCustomRadarInput')?.value || '').trim();
+    const q = kw
+      ? `(${kw}) ${reg.query} ("factory" OR "manufacturing" OR "plant") ("contact" OR "phone" OR "MIDC")`
+      : `("dairy" OR "distillery" OR "sugar" OR "food processing" OR "edible oil" OR "brewery") ${reg.query} ("MIDC" OR "plant") ("contact" OR "phone")`;
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(q)}`, '_blank');
+  }
+
+  // =========================================================================
+  // 3. DEEP 6-CHANNEL OSINT & CORPORATE EMAIL PERMUTATOR
+  // =========================================================================
+  function getDeepOsintLinks(company, location) {
+    const c = (company || '').replace(/"/g, '').trim();
+    const loc = (location || 'Maharashtra').replace(/"/g, '').trim();
+    return [
+      { label: 'LinkedIn Decision-Makers', icon: 'fa-brands fa-linkedin', cls: 'bg-[#0A66C2] text-white', url: `https://www.google.com/search?q=${encodeURIComponent(`site:linkedin.com/in ("Plant Manager" OR "Maintenance" OR "Electrical" OR "Purchase" OR "Projects") "${c}"`)}` },
+      { label: 'Phone / Google Maps',      icon: 'fa-solid fa-map-location-dot', cls: 'bg-slate-800 text-white', url: `https://www.google.com/maps/search/${encodeURIComponent(`${c} ${loc}`)}` },
+      { label: 'ZaubaCorp / Directors',    icon: 'fa-solid fa-building-user', cls: 'bg-amber-600 text-white', url: `https://www.google.com/search?q=${encodeURIComponent(`site:zaubacorp.com "${c}"`)}` },
+      { label: 'IndiaMART Profile',        icon: 'fa-solid fa-store', cls: 'bg-indigo-600 text-white', url: `https://www.google.com/search?q=${encodeURIComponent(`site:indiamart.com "${c}"`)}` },
+      { label: 'GSTIN / Company Info',     icon: 'fa-solid fa-file-invoice', cls: 'bg-emerald-700 text-white', url: `https://www.google.com/search?q=${encodeURIComponent(`"${c}" GSTIN OR CIN address`)}` },
+      { label: 'Google Email Hunter',      icon: 'fa-solid fa-envelope-open-text', cls: 'bg-rose-600 text-white', url: `https://www.google.com/search?q=${encodeURIComponent(`"${c}" ("@gmail.com" OR "purchase@" OR "projects@" OR "info@" OR "maintenance@")`)}` }
+    ];
+  }
+
+  function buildPersonalizedSldUrl(lead) {
+    const base = `${location.origin}${location.pathname}`;
+    const kwMatch = String(lead.requirement || '').match(/(\d+)\s*(kW|kVAR)/i);
+    const loadKw = kwMatch ? Number(kwMatch[1]) : 160;
+    const isApfc = /apfc|kvar/i.test(lead.requirement || '');
+    const isVfd  = /vfd|drive/i.test(lead.requirement || '');
+    const isPlc  = /plc|scada/i.test(lead.requirement || '');
+    const pType  = isApfc ? 'APFC Panel' : (isVfd ? 'VFD Panel' : (isPlc ? 'PLC & SCADA Panel' : 'MCC Panel'));
+    const payload = {
+      p: pType,
+      c: (lead.company || 'VALUED CLIENT').toUpperCase(),
+      dims: { maxH: 2100, curH: 1600, bayW: 700, depth: 450, maxBays: 0, includePlc: isPlc, autoCompact: true },
+      io: { di: 16, do: 16, ai: 8, ao: 4 },
+      f: [
+        { id: 'F1', name: isApfc ? 'Step-1 Cap Bank' : 'Main Process Pump', rating: Math.round(loadKw * 0.35), unit: isApfc ? 'kVAR' : 'kW', amps: Math.round(loadKw * 0.6), breaker: '160A MCCB', type: isVfd ? 'VFD Drive' : (isApfc ? '7% Detuned' : 'Star-Delta') },
+        { id: 'F2', name: isApfc ? 'Step-2 Cap Bank' : 'Secondary Drive',   rating: Math.round(loadKw * 0.25), unit: isApfc ? 'kVAR' : 'kW', amps: Math.round(loadKw * 0.4), breaker: '100A MCCB', type: isVfd ? 'VFD Drive' : (isApfc ? '7% Detuned' : 'Star-Delta') },
+        { id: 'F3', name: isApfc ? 'Step-3 Cap Bank' : 'Utility / Fan',     rating: Math.round(loadKw * 0.20), unit: isApfc ? 'kVAR' : 'kW', amps: Math.round(loadKw * 0.3), breaker: '63A MCCB',  type: isApfc ? '7% Detuned' : 'DOL' },
+        { id: 'F4', name: 'SPARE FEEDER',                                   rating: Math.round(loadKw * 0.15), unit: isApfc ? 'kVAR' : 'kW', amps: Math.round(loadKw * 0.2), breaker: '40A MPCB',  type: 'SPARE' }
+      ]
+    };
+    try {
+      return `${base}?aa_v6=${encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(payload)))))}`;
+    } catch (_) {
+      return 'https://www.aryavartaautomation.in/';
+    }
+  }
+
+  function jumpToPreFilledSld(leadId) {
+    const lead = realCrmLeads.find(l => l.id === leadId);
+    if (!lead) return;
+    closeOutreachModal();
+    if (document.getElementById('leadCompany'))  document.getElementById('leadCompany').value = lead.company || '';
+    if (document.getElementById('leadLocation')) document.getElementById('leadLocation').value = lead.location || '';
+    if (document.getElementById('leadName'))     document.getElementById('leadName').value = lead.contactName || '';
+    if (document.getElementById('leadPhone'))    document.getElementById('leadPhone').value = lead.phone || '';
+    if (document.getElementById('leadEmail'))    document.getElementById('leadEmail').value = lead.email || '';
+    const indEl = document.getElementById('cfgIndustry');
+    if (indEl && lead.industry) indEl.value = lead.industry;
+
+    const r = (lead.requirement || '').toLowerCase();
+    if (r.includes('apfc')) selectPanelType('APFC Panel');
+    else if (r.includes('vfd')) selectPanelType('VFD Panel');
+    else if (r.includes('plc') || r.includes('scada')) selectPanelType('PLC & SCADA Panel');
+    else if (r.includes('pcc')) selectPanelType('PCC Panel');
+    else selectPanelType('MCC Panel');
+
+    switchTab('tab-configurator');
+    if (window.AA_SLD) AA_SLD.autoGenerateFeeders();
+    showToast(`⚡ Loaded Tab 1 SLD & GA Studio for ${lead.company}!`, 'success');
+  }
+
+  function jumpToPreFilledSldFromModal() {
+    if (proCfg.activeLeadId) jumpToPreFilledSld(proCfg.activeLeadId);
+  }
+
+  // =========================================================================
+  // 4. SMART OUTREACH STUDIO MODAL (TRILINGUAL EN / MR / HI + 5 ANGLES)
+  // =========================================================================
+  function openOutreachModal(leadId) {
+    const lead = realCrmLeads.find(l => l.id === leadId);
+    if (!lead) return;
+    proCfg.activeLeadId = leadId;
+
+    document.getElementById('aaOutTitle').textContent = `${lead.company} — Outreach Studio`;
+    document.getElementById('aaOutSub').textContent =
+      `${lead.contactName || 'Contact Unverified'} • ${lead.phone || 'No Phone'} • ${lead.location || 'Maharashtra'} • Est: ${formatInrShort(lead.estimatedValue)}`;
+
+    // Guess domain from email or company name
+    let guessDomain = '';
+    if (lead.email && lead.email.includes('@')) guessDomain = lead.email.split('@')[1].trim();
+    else guessDomain = (lead.company || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 18) + '.com';
+    document.getElementById('aaOutDomainInput').value = guessDomain;
+
+    // Render 6 OSINT buttons
+    document.getElementById('aaOutOsintBtns').innerHTML = getDeepOsintLinks(lead.company, lead.location).map(b =>
+      `<a href="${b.url}" target="_blank" class="px-2.5 py-1.5 rounded-lg font-bold text-[11px] inline-flex items-center gap-1.5 hover:opacity-90 transition ${b.cls}"><i class="${b.icon}"></i>${b.label}</a>`
+    ).join('');
+
+    document.getElementById('aaOutFollowUpDate').value = lead.nextFollowUp || addDaysISO(3);
+    renderEmailPermutations();
+    renderPitchText();
+    renderTimeline(lead);
+    document.getElementById('aaOutreachModal').classList.remove('hidden');
+  }
+
+  function closeOutreachModal() {
+    document.getElementById('aaOutreachModal')?.classList.add('hidden');
+  }
+
+  function renderEmailPermutations() {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    const domain = (document.getElementById('aaOutDomainInput')?.value || '').trim().replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+    const host = document.getElementById('aaOutEmailChips');
+    if (!host || !domain || !domain.includes('.')) { if (host) host.innerHTML = ''; return; }
+
+    const nm = (lead?.contactName || '').toLowerCase().replace(/[^a-z\s]/g, '').trim().split(/\s+/).filter(Boolean);
+    const list = [];
+    if (lead?.email) list.push(lead.email);
+    if (nm.length >= 2) {
+      list.push(`${nm[0]}.${nm[nm.length - 1]}@${domain}`, `${nm[0][0]}.${nm[nm.length - 1]}@${domain}`, `${nm[0]}@${domain}`);
+    } else if (nm.length === 1) {
+      list.push(`${nm[0]}@${domain}`);
+    }
+    list.push(`projects@${domain}`, `purchase@${domain}`, `maintenance@${domain}`, `electrical@${domain}`, `info@${domain}`);
+    const unique = [...new Set(list)];
+
+    host.innerHTML = unique.map(em => `
+      <span class="aa-email-chip" onclick="AA_CRM_PRO.useEmailInGmail('${escapeHtml(em)}')" title="Click to compose Gmail to ${escapeHtml(em)}">
+        <i class="fa-regular fa-envelope text-sky-600"></i> ${escapeHtml(em)}
+      </span>
+    `).join('');
+  }
+
+  function useEmailInGmail(emailAddr) {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (lead && !lead.email) { lead.email = emailAddr; persistCrmLeads(); }
+    dispatchOutreach('gmail', emailAddr);
+  }
+
+  function setPitchAngle(angle) {
+    proCfg.pitchAngle = angle;
+    document.querySelectorAll('[data-angle]').forEach(b => b.classList.toggle('active', b.getAttribute('data-angle') === angle));
+    renderPitchText();
+  }
+
+  function setOutreachLang(lang) {
+    proCfg.outreachLang = lang;
+    document.querySelectorAll('[data-olang]').forEach(b => b.classList.toggle('active', b.getAttribute('data-olang') === lang));
+    renderPitchText();
+  }
+
+  function renderPitchText() {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (!lead) return;
+    const name = lead.contactName ? `${lead.contactName} ji` : 'Sir / Madam';
+    const comp = lead.company || 'your plant';
+    const req  = lead.requirement || 'Electrical Control & Automation Panel';
+    const sldUrl = buildPersonalizedSldUrl(lead);
+    const L = proCfg.outreachLang;
+    const A = proCfg.pitchAngle;
+
+    let msg = '';
+    if (L === 'mr') {
+      if (A === 'sld_hook') msg = `नमस्कार ${name}, मी *आर्यवर्त ऑटोमेशन (चिखली, पुणे — ISO 9001:2015)* मधून बोलत आहे.\n\n*${comp}* साठी *${req}* चे प्राथमिक SLD आणि GA ड्रॉइंग आम्ही खास तयार केले आहे. कृपया खालील लिंकवर क्लिक करून पहा:\n${sldUrl}\n\nया प्रोजेक्टसाठी आज E-Plan ड्रॉइंग व अधिकृत कोटेशन पाठवू का?\nसंपर्क: +91 9766037466 | www.aryavartaautomation.in`;
+      else if (A === 'msedcl') msg = `नमस्कार ${name}, अनेक MIDC प्लांट्सना MSEDCL च्या kVAh / Power Factor मुळे दरमहा ₹35,000 ते ₹1.5 लाख दंड भरावा लागतो.\n\n*आर्यवर्त ऑटोमेशन, पुणे* चे 7% Detuned APFC आणि VFD पॅनेल्स अवघ्या 4–6 महिन्यांत पैसे वसूल करून देतात. *${comp}* साठी फ्री पॉवर-बिल ऑडिट करायचे का?\nसंपर्क: +91 9766037466`;
+      else if (A === 'breakdown') msg = `नमस्कार ${name}, *${comp}* मधील इलेक्ट्रिकल किंवा पॅनेल मेंटेनन्ससाठी *आर्यवर्त ऑटोमेशन (पुणे)* फास्ट-ट्रॅक रिप्लेसमेंट PCC/MCC पॅनेल, E-Plan डिझाइन आणि साईट कमिशनिंग सेवा देते. तातडीच्या मदतीसाठी कॉल करा: +91 9766037466`;
+      else if (A === 'followup') msg = `नमस्कार ${name}, *${comp}* च्या *${req}* बद्दल आपण चर्चा केली होती. या आठवड्यात साईट व्हिजिट किंवा फायनल कोटेशनसाठी वेळ मिळेल का? — *आर्यवर्त ऑटोमेशन, पुणे* (+91 9766037466)`;
+      else msg = `नमस्कार ${name}, *आर्यवर्त ऑटोमेशन, चिखली, पुणे* (150+ इंडस्ट्रियल प्रोजेक्ट्स). *${comp}* च्या नवीन *${req}* प्रोजेक्टसाठी आम्ही MCC, PCC, APFC, VFD आणि PLC/SCADA टर्नकी सोल्युशन्स देतो. आज लोड लिस्ट शेअर कराल का? (+91 9766037466)`;
+    } else if (L === 'hi') {
+      if (A === 'sld_hook') msg = `नमस्ते ${name}, *आर्यवर्त ऑटोमेशन (पुणे — ISO 9001:2015)* की ओर से सादर प्रणाम।\n\nहमने *${comp}* के *${req}* के लिए एक प्रारंभिक SLD और पैनल लेआउट तैयार किया है। कृपया इस लिंक पर देखें:\n${sldUrl}\n\nक्या हम आज इसका विस्तृत E-Plan GA और कमर्शियल ऑफर भेज सकते हैं?\nमोबाइल: +91 9766037466 | www.aryavartaautomation.in`;
+      else if (A === 'msedcl') msg = `नमस्ते ${name}, कई इंडस्ट्रियल प्लांट्स में कम Power Factor के कारण हर महीने ₹35,000 से ₹1.5 लाख तक का बिजली बिल नुकसान होता है।\n\n*आर्यवर्त ऑटोमेशन, पुणे* के 7% Detuned APFC और VFD पैनल 4–6 महीने में पूरा निवेश वापस कर देते हैं। क्या हम *${comp}* के लिए फ्री ऑडिट शेयर करें?\nसंपर्क: +91 9766037466`;
+      else if (A === 'breakdown') msg = `नमस्ते ${name}, *${comp}* में किसी भी इलेक्ट्रिकल ब्रेकडॉउन या पैनल अपग्रेड के लिए *आर्यवर्त ऑटोमेशन (पुणे)* फास्ट-ट्रैक MCC/PCC पैनल और साइट सपोर्ट प्रदान करती है। तुरंत संपर्क करें: +91 9766037466`;
+      else if (A === 'followup') msg = `नमस्ते ${name}, *${comp}* की *${req}* आवश्यकता के संबंध में एक छोटा फॉलो-अप। क्या हम इस सप्ताह टेक्निकल चर्चा या फाइनल ऑफर पर बात कर सकते हैं? — *आर्यवर्त ऑटोमेशन, पुणे* (+91 9766037466)`;
+      else msg = `नमस्ते ${name}, *आर्यवर्त ऑटोमेशन, पुणे* (150+ प्रोजेक्ट्स)। *${comp}* के *${req}* प्रोजेक्ट के लिए हम कस्टम MCC, PCC, APFC, VFD और PLC/SCADA पैनल E-Plan डिज़ाइन के साथ बनाते हैं। कृपया अपनी लोड लिस्ट शेयर करें। (+91 9766037466)`;
+    } else {
+      if (A === 'sld_hook') msg = `Hello ${name}, Greetings from *Aryavarta Automation, Chikhali, Pune* (ISO 9001:2015 & 14001:2015 Certified).\n\nWe prepared a quick preliminary Single Line Diagram (SLD) & panel layout specifically for *${comp}* (${req}). You can preview & customize it here:\n${sldUrl}\n\nShall our E-Plan P8 engineering team share a formal budgetary offer & GA drawing today?\nMob: +91 9766037466 | Web: https://www.aryavartaautomation.in/`;
+      else if (A === 'msedcl') msg = `Hello ${name}, Greetings from *Aryavarta Automation, Pune*.\n\nUnder kVAh billing, plants running below 0.99 PF silently lose ₹35,000 to ₹2 Lakh/month. For *${comp}*, our 7% / 14% Detuned Harmonic APFC & VFD Panels typically achieve full ROI payback in 4–6 months.\n\nMay we prepare a complimentary 1-page Power-Penalty & Payback Audit Certificate for your plant?\nCall/WhatsApp: +91 9766037466`;
+      else if (A === 'breakdown') msg = `Hello ${name}, Greetings from *Aryavarta Automation, Chikhali, Pune*.\n\nIf *${comp}* requires fast-track electrical rehabilitation, replacement PCC/MCC panels, or on-site EIA troubleshooting & cabling, our engineering team can mobilize immediately with E-Plan re-engineering.\n\nUrgent Engineering Desk: +91 9766037466 / +91 7028962982`;
+      else if (A === 'followup') msg = `Hello ${name}, Quick polite follow-up regarding *${req}* for *${comp}*.\n\nWe have our E-Plan design & fabrication slots open at our Chikhali, Pune works. Would a 5-minute call tomorrow work to review your load list or commercial terms?\nRegards, *Aryavarta Automation* (+91 9766037466)`;
+      else msg = `Hello ${name}, Greetings from *Aryavarta Automation, Pune* (150+ Industrial Projects across Sugar, Ethanol, Dairy, Brewery, Edible Oil & MIDC plants).\n\nRegarding *${comp}* (${lead.location || 'Maharashtra'}) — for your *${req}* project, we deliver turnkey MCC, PCC, Detuned APFC, VFD & PLC/SCADA panels with complete E-Plan P8 documentation & FAT testing.\n\nMay we share our technical credentials & budgetary quote?\nMob: +91 9766037466 | https://www.aryavartaautomation.in/`;
+    }
+    document.getElementById('aaOutMessageBox').value = msg;
+  }
+
+  async function logTouchpoint(lead, channel, note) {
+    if (!Array.isArray(lead.touchLog)) lead.touchLog = [];
+    const stamp = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    lead.touchLog.unshift({ date: stamp, channel, note });
+    lead.lastContacted = stamp;
+    if (!lead.nextFollowUp || lead.nextFollowUp <= todayISO()) {
+      lead.nextFollowUp = addDaysISO(3);
+    }
+    lead.notes = `[F/U: ${lead.nextFollowUp}] Last: ${channel} (${stamp}) | ${(lead.notes || '').replace(/^\[F\/U:[^\]]+\]\s*Last:[^|]+\|\s*/, '')}`.slice(0, 220);
+    persistCrmLeads();
+    renderTimeline(lead);
+    if (document.getElementById('aaOutFollowUpDate')) document.getElementById('aaOutFollowUpDate').value = lead.nextFollowUp;
+    renderCrmPipeline();
+    await postToGoogleSheet({ action: 'save_crm_lead', lead });
+  }
+
+  function dispatchOutreach(channel, overrideEmail = '') {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (!lead) return;
+    const msg = document.getElementById('aaOutMessageBox')?.value || '';
+    const digits = String(lead.phone || '').replace(/\D/g, '').slice(-10);
+
+    if (channel === 'whatsapp') {
+      if (digits.length < 10) {
+        copyTextToClipboard(msg, 'No verified phone yet — message copied! Add phone or paste manually.');
+        return;
+      }
+      window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(msg)}`, '_blank');
+      logTouchpoint(lead, 'WhatsApp', `Sent ${proCfg.pitchAngle} pitch (${proCfg.outreachLang.toUpperCase()})`);
+    } else if (channel === 'gmail') {
+      const to = overrideEmail || lead.email || '';
+      const subj = `Proposal & Preliminary SLD: ${lead.requirement} for ${lead.company} | Aryavarta Automation`;
+      const plainBody = msg.replace(/\*/g, '');
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(plainBody)}`, '_blank');
+      logTouchpoint(lead, 'Email', `Opened Gmail draft${to ? ' to ' + to : ''}`);
+    } else if (channel === 'call') {
+      if (digits.length < 10) return showToast('Add a verified 10-digit phone number first.', 'info');
+      window.location.href = `tel:+91${digits}`;
+      logTouchpoint(lead, 'Phone Call', `Dialed +91 ${digits}`);
+    } else if (channel === 'linkedin') {
+      copyTextToClipboard(msg.replace(/\*/g, ''), 'Clean LinkedIn DM copied! Opening LinkedIn search...');
+      window.open(getDeepOsintLinks(lead.company, lead.location)[0].url, '_blank');
+      logTouchpoint(lead, 'LinkedIn DM', 'Copied outreach message for LinkedIn');
+    }
+  }
+
+  function renderTimeline(lead) {
+    const host = document.getElementById('aaOutTimeline');
+    if (!host) return;
+    const logs = Array.isArray(lead.touchLog) ? lead.touchLog : [];
+    if (!logs.length) {
+      host.innerHTML = `<div class="text-slate-400 italic">No outreach logged yet. Click WhatsApp, Gmail, or Call above to auto-track!</div>`;
+      return;
+    }
+    host.innerHTML = logs.map(t => `
+      <div class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 flex justify-between gap-2">
+        <span><b class="text-sky-700">${escapeHtml(t.channel)}:</b> ${escapeHtml(t.note)}</span>
+        <span class="font-mono text-[10px] text-slate-400 whitespace-nowrap">${escapeHtml(t.date)}</span>
+      </div>
+    `).join('');
+  }
+
+  function addManualNoteLog() {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (!lead) return;
+    const note = prompt('Enter call / meeting outcome note:');
+    if (note && note.trim()) logTouchpoint(lead, 'Call Note', note.trim());
+  }
+
+  function saveFollowUpDate(dateVal) {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (!lead) return;
+    lead.nextFollowUp = dateVal;
+    persistCrmLeads();
+    renderCrmPipeline();
+    showToast(`🔔 Follow-up set for ${dateVal}`, 'success');
+  }
+
+  function quickSnooze(days) {
+    const dt = addDaysISO(days);
+    const el = document.getElementById('aaOutFollowUpDate');
+    if (el) el.value = dt;
+    saveFollowUpDate(dt);
+  }
+
+  function addToGoogleCalendar() {
+    const lead = realCrmLeads.find(l => l.id === proCfg.activeLeadId);
+    if (!lead) return;
+    const dt = (lead.nextFollowUp || addDaysISO(2)).replace(/-/g, '');
+    const title = `Aryavarta Follow-Up: ${lead.company} (${lead.contactName || 'Client'})`;
+    const details = `Requirement: ${lead.requirement}\nPhone: ${lead.phone || 'Verify'}\nEst. Value: ${formatInrShort(lead.estimatedValue)}\nNotes: ${lead.notes || ''}`;
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${dt}T050000Z/${dt}T053000Z&details=${encodeURIComponent(details)}&location=${encodeURIComponent(lead.location || 'Pune')}`;
+    window.open(url, '_blank');
+  }
+
+  // =========================================================================
+  // 5. BULK REAL-LEAD IMPORTER (.XLSX / .CSV / PASTE — ZERO DUPLICATES)
+  // =========================================================================
+  function openBulkImportModal()  { document.getElementById('aaBulkImportModal')?.classList.remove('hidden'); }
+  function closeBulkImportModal() { document.getElementById('aaBulkImportModal')?.classList.add('hidden'); }
+
+  function ingestBulkRecords(records, srcLabel) {
+    const existingKeys = new Set(realCrmLeads.map(l => `${(l.company||'').toLowerCase().trim()}|${String(l.phone||'').replace(/\D/g,'').slice(-10)}`));
+    let added = 0, skipped = 0;
+    records.forEach(r => {
+      if (!r.company || r.company.length < 2) return;
+      const key = `${r.company.toLowerCase().trim()}|${String(r.phone||'').replace(/\D/g,'').slice(-10)}`;
+      if (existingKeys.has(key)) { skipped++; return; }
+      existingKeys.add(key);
+      realCrmLeads.unshift({
+        id: 'IMP-' + Date.now() + '-' + added,
+        createdAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        source: 'Manual Entry',
+        company: r.company,
+        location: r.location || 'Maharashtra',
+        industry: r.industry || 'MIDC Factory',
+        requirement: r.requirement || 'MCC / PCC / APFC Panel Inquiry',
+        estimatedValue: Number(r.estimatedValue) || 500000,
+        contactName: r.contactName || '',
+        designation: r.designation || '',
+        phone: r.phone || '',
+        email: r.email || '',
+        sourceUrl: '',
+        stage: (r.contactName && hasVerifiedPhone(r.phone)) ? 'Contact Enriched' : 'New Signal',
+        nextFollowUp: addDaysISO(1),
+        notes: `Imported via ${srcLabel}`,
+        touchLog: []
+      });
+      added++;
+    });
+    persistCrmLeads();
+    renderCrmPipeline();
+    closeBulkImportModal();
+    showToast(`✅ Imported ${added} real leads (${skipped} duplicates skipped)!`, 'success');
+  }
+
+  function handleBulkFile(inputEl) {
+    const file = inputEl.files?.[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        let rows = [];
+        if (window.XLSX) {
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+          rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+        }
+        const mapped = rows.map(r => {
+          const ks = Object.keys(r);
+          const pick = (re) => { const k = ks.find(x => re.test(x)); return k ? String(r[k]).trim() : ''; };
+          return {
+            company: pick(/company|plant|factory|firm|org/i) || Object.values(r)[0],
+            location: pick(/city|loc|midc|addr|state/i),
+            contactName: pick(/contact|name|person|manager|buyer/i),
+            phone: pick(/phone|mobile|whatsapp|tel|cell/i),
+            email: pick(/email|mail/i),
+            industry: pick(/ind|sector/i) || 'MIDC Factory',
+            requirement: pick(/req|product|panel|desc|item/i)
+          };
+        });
+        ingestBulkRecords(mapped, file.name);
+      } catch (err) {
+        showToast('Could not parse file. Use .xlsx or .csv format.', 'error');
+      }
+    };
+    reader.readAsArrayBuffer(file);
+    inputEl.value = '';
+  }
+
+  function importFromPasteBox() {
+    const txt = (document.getElementById('aaBulkPasteText')?.value || '').trim();
+    if (!txt) return showToast('Paste at least one line first.', 'info');
+    const records = txt.split(/\r?\n/).filter(Boolean).map(line => {
+      const p = line.split(/[,\t|]/).map(s => s.trim());
+      return { company: p[0] || '', location: p[1] || 'Maharashtra', contactName: p[2] || '', phone: p[3] || '', requirement: p[4] || 'Panel Requirement' };
+    });
+    ingestBulkRecords(records, 'Quick Paste');
+    document.getElementById('aaBulkPasteText').value = '';
+  }
+
+  // =========================================================================
+  // 6. EXECUTIVE DAILY WHATSAPP PIPELINE SUMMARY REPORT
+  // =========================================================================
+  function sendDailyWhatsAppReport() {
+    const total = realCrmLeads.length;
+    const due = realCrmLeads.filter(isLeadDue).length;
+    const hot = realCrmLeads.filter(l => calcLeadScore(l) >= 70).length;
+    const proposals = realCrmLeads.filter(l => l.stage === 'Proposal Sent' || l.stage === 'Site Visit / E-Plan');
+    const won = realCrmLeads.filter(l => l.stage === 'Won');
+    const activeVal = realCrmLeads.filter(l => l.stage !== 'Lost').reduce((s, l) => s + (Number(l.estimatedValue) || 0), 0);
+    const wonVal = won.reduce((s, l) => s + (Number(l.estimatedValue) || 0), 0);
+
+    const topHot = realCrmLeads
+      .filter(l => l.stage !== 'Lost' && l.stage !== 'Won')
+      .sort((a, b) => calcLeadScore(b) - calcLeadScore(a))
+      .slice(0, 5)
+      .map((l, i) => `${i + 1}. *${l.company}* (${l.location || 'MH'}) — ${formatInrShort(l.estimatedValue)} [${l.stage}]`)
+      .join('\n');
+
+    const report =
+      `*ARYAVARTA AUTOMATION — DAILY SALES & LEAD REPORT*\n` +
+      `Date: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}\n\n` +
+      `📊 *Total Verified Real Leads:* ${total}\n` +
+      `🔥 *Hot Priority Leads (70+):* ${hot}\n` +
+      `🔔 *Follow-Ups Due Today:* ${due}\n` +
+      `📄 *Active Proposals / E-Plan:* ${proposals.length}\n` +
+      `💰 *Active Pipeline Value:* ${formatInrShort(activeVal)}\n` +
+      `🏆 *Orders Won:* ${won.length} (${formatInrShort(wonVal)})\n\n` +
+      (topHot ? `*Top Active Prospects:*\n${topHot}\n\n` : '') +
+      `Sent via Aryavarta Smart Lead & CRM Engine`;
+
+    window.open(`https://wa.me/?text=${encodeURIComponent(report)}`, '_blank');
+  }
+
+  // =========================================================================
+  // 7. ENHANCED CRM RENDERER (HOTNESS SCORES + KANBAN BOARD + FOLLOW-UP BADGES)
+  // =========================================================================
+  function setCrmLayout(mode) {
+    proCfg.layout = mode;
+    document.getElementById('aaBtnViewList')?.classList.toggle('active', mode === 'list');
+    document.getElementById('aaBtnViewKanban')?.classList.toggle('active', mode === 'kanban');
+    renderCrmPipeline();
+  }
+  function toggleDueFilter() {
+    proCfg.onlyDue = !proCfg.onlyDue;
+    document.getElementById('aaBtnDueFilter')?.classList.toggle('aa-cmd-btn-due', proCfg.onlyDue);
+    renderCrmPipeline();
+  }
+  function toggleHotFilter() {
+    proCfg.onlyHot = !proCfg.onlyHot;
+    document.getElementById('aaBtnHotFilter')?.classList.toggle('active', proCfg.onlyHot);
+    renderCrmPipeline();
+  }
+
+  function advanceStage(leadId) {
+    const order = ['New Signal', 'Contact Enriched', 'Proposal Sent', 'Site Visit / E-Plan', 'Won'];
+    const lead = realCrmLeads.find(l => l.id === leadId);
+    if (!lead) return;
+    const idx = order.indexOf(lead.stage);
+    if (idx >= 0 && idx < order.length - 1) updateLeadStage(leadId, order[idx + 1]);
+  }
+
+  // Upgrade global renderCrmPipeline cleanly while keeping 100% compatibility
+  const _origRenderCrm = window.renderCrmPipeline;
+  window.renderCrmPipeline = function () {
+    const dueCount = realCrmLeads.filter(isLeadDue).length;
+    const hotCount = realCrmLeads.filter(l => calcLeadScore(l) >= 70 && l.stage !== 'Lost').length;
+    const dBadge = document.getElementById('aaDueCountBadge');
+    const hBadge = document.getElementById('aaHotCountBadge');
+    if (dBadge) dBadge.textContent = dueCount;
+    if (hBadge) hBadge.textContent = hotCount;
+    if (dueCount > 0 && !proCfg.onlyDue) document.getElementById('aaBtnDueFilter')?.classList.add('aa-cmd-btn-due');
+
+    // Run original KPI & Empty-State logic first
+    if (typeof _origRenderCrm === 'function') _origRenderCrm();
+    if (realCrmLeads.length === 0) return;
+
+    const search = (document.getElementById('crmSearchInput')?.value || '').toLowerCase();
+    const sourceFilter = document.getElementById('crmFilterSource')?.value || 'ALL';
+    const stageFilter = document.getElementById('crmFilterStage')?.value || 'ALL';
+
+    const filtered = realCrmLeads.filter(l => {
+      const matchSource = sourceFilter === 'ALL' || l.source === sourceFilter;
+      const matchStage = stageFilter === 'ALL' || l.stage === stageFilter;
+      const matchDue = !proCfg.onlyDue || isLeadDue(l);
+      const matchHot = !proCfg.onlyHot || calcLeadScore(l) >= 70;
+      const blob = `${l.company} ${l.location} ${l.contactName} ${l.designation} ${l.requirement} ${l.industry} ${l.notes}`.toLowerCase();
+      return matchSource && matchStage && matchDue && matchHot && (!search || blob.includes(search));
+    }).sort((a, b) => calcLeadScore(b) - calcLeadScore(a));
+
+    const contentEl = document.getElementById('crmContentArea');
+    if (!contentEl) return;
+
+    if (filtered.length === 0) {
+      contentEl.innerHTML = `<div class="py-10 text-center text-slate-500 text-xs font-mono">No leads match active filters (Due Today / Hot / Search). Clear filters to view all ${realCrmLeads.length} leads.</div>`;
+      return;
+    }
+
+    // --- KANBAN BOARD VIEW ---
+    if (proCfg.layout === 'kanban') {
+      const cols = ['New Signal', 'Contact Enriched', 'Proposal Sent', 'Site Visit / E-Plan', 'Won'];
+      contentEl.innerHTML = `<div class="aa-kanban-grid">` + cols.map(stage => {
+        const items = filtered.filter(l => l.stage === stage);
+        const colVal = items.reduce((s, l) => s + (Number(l.estimatedValue) || 0), 0);
+        return `
+          <div class="aa-kanban-col">
+            <div class="aa-kanban-hdr">
+              <span>${stage} (${items.length})</span>
+              <span class="font-mono text-sky-700">${formatInrShort(colVal)}</span>
+            </div>
+            ${items.map(l => {
+              const sc = calcLeadScore(l);
+              const sCls = sc >= 70 ? 'aa-score-hot' : (sc >= 45 ? 'aa-score-warm' : 'aa-score-cold');
+              const due = isLeadDue(l);
+              return `
+                <div class="aa-kanban-card">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="aa-score-badge ${sCls}">🔥 ${sc}</span>
+                    ${due ? `<span class="text-[10px] font-mono font-bold text-rose-600">🔔 DUE</span>` : `<span class="text-[10px] font-mono text-slate-400">${escapeHtml(l.nextFollowUp || '')}</span>`}
+                  </div>
+                  <div class="font-extrabold text-slate-900 text-xs leading-snug">${escapeHtml(l.company)}</div>
+                  <div class="text-[11px] text-slate-600">${escapeHtml(l.requirement.slice(0, 55))}</div>
+                  <div class="text-xs font-mono font-bold text-sky-700">${formatInrShort(l.estimatedValue)}</div>
+                  <div class="flex flex-wrap gap-1 pt-1 border-t border-slate-100">
+                    <button type="button" onclick="AA_CRM_PRO.openOutreachModal('${l.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] py-1 px-2 rounded-lg">🚀 Reachout</button>
+                    <button type="button" onclick="AA_CRM_PRO.jumpToPreFilledSld('${l.id}')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-[10px] py-1 px-2 rounded-lg" title="Build Live SLD">⚡ SLD</button>
+                    ${stage !== 'Won' ? `<button type="button" onclick="AA_CRM_PRO.advanceStage('${l.id}')" class="bg-slate-800 hover:bg-slate-900 text-white font-bold text-[10px] py-1 px-2 rounded-lg" title="Advance to Next Stage">→</button>` : ''}
+                  </div>
+                </div>`;
+            }).join('') || `<div class="text-[11px] text-slate-400 text-center py-6 italic">No deals here</div>`}
+          </div>`;
+      }).join('') + `</div>`;
+      return;
+    }
+
+    // --- ENHANCED MASTERMIND CARD LIST VIEW ---
+    const stages = ['New Signal', 'Contact Enriched', 'Proposal Sent', 'Site Visit / E-Plan', 'Won', 'Lost'];
+    contentEl.innerHTML = `<div class="space-y-3">` + filtered.map(lead => {
+      const score = calcLeadScore(lead);
+      const sCls = score >= 70 ? 'aa-score-hot' : (score >= 45 ? 'aa-score-warm' : 'aa-score-cold');
+      const phoneValid = hasVerifiedPhone(lead.phone);
+      const isNeedsVerify = !(lead.contactName || '').trim() || !phoneValid;
+      const due = isLeadDue(lead);
+      const touches = Array.isArray(lead.touchLog) ? lead.touchLog.length : 0;
+
+      return `
+        <div class="border ${due ? 'border-rose-300 bg-rose-50/20' : 'border-slate-200 bg-white'} hover:border-sky-400 rounded-2xl p-4 shadow-sm transition space-y-3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-4 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="aa-score-badge ${sCls}">🔥 Score ${score}/100</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-100 text-sky-800">${escapeHtml(lead.source)}</span>
+                ${due ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-rose-600 text-white">🔔 FOLLOW-UP DUE</span>` : (lead.nextFollowUp ? `<span class="text-[10px] font-mono text-slate-500">F/U: ${escapeHtml(lead.nextFollowUp)}</span>` : '')}
+              </div>
+              <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(lead.company)}</div>
+              <div class="text-xs text-slate-600 flex items-center gap-2 flex-wrap">
+                <span><i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>${escapeHtml(lead.location || 'Location Pending')}</span>
+                ${lead.sourceUrl ? `<a href="${escapeHtml(lead.sourceUrl)}" target="_blank" class="text-sky-600 hover:underline font-medium"><i class="fa-solid fa-link mr-0.5"></i>Source</a>` : ''}
+              </div>
+            </div>
+
+            <div class="lg:col-span-3 space-y-1">
+              ${isNeedsVerify
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-800 border border-amber-300"><i class="fa-solid fa-triangle-exclamation"></i> Needs Verification</span>`
+                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check"></i> Verified</span>`
+              }
+              <div class="font-bold text-slate-800 text-xs sm:text-sm">${escapeHtml(lead.contactName || 'Contact Person Pending')}</div>
+              <div class="text-xs font-mono ${phoneValid ? 'text-emerald-700 font-semibold' : 'text-slate-400'}"><i class="fa-solid fa-phone mr-1"></i>${phoneValid ? escapeHtml(lead.phone) : 'No Phone Yet'}</div>
+              ${touches ? `<div class="text-[10px] font-mono text-sky-700">✓ ${touches} touchpoint${touches > 1 ? 's' : ''} logged</div>` : ''}
+            </div>
+
+            <div class="lg:col-span-3 space-y-1">
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold">${escapeHtml(lead.industry)}</span>
+              <div class="text-xs font-semibold text-slate-800">${escapeHtml(lead.requirement)}</div>
+              <div class="text-xs font-mono font-extrabold text-sky-700">Est. Value: ${formatInrShort(lead.estimatedValue)}</div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-1.5">
+              <label class="block text-[10px] font-mono uppercase text-slate-400 font-bold">Stage</label>
+              <select onchange="updateLeadStage('${lead.id}', this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                ${stages.map(st => `<option value="${st}" ${lead.stage === st ? 'selected' : ''}>${st}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${getDeepOsintLinks(lead.company, lead.location).slice(0, 4).map(b =>
+                `<a href="${b.url}" target="_blank" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[10.5px] inline-flex items-center gap-1 transition"><i class="${b.icon}"></i>${b.label.split(' ')[0]}</a>`
+              ).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="AA_CRM_PRO.jumpToPreFilledSld('${lead.id}')" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs inline-flex items-center gap-1 transition">
+                <i class="fa-solid fa-bolt"></i> Build Live SLD
+              </button>
+              <button type="button" onclick="openEditLeadModal('${lead.id}')" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 font-bold text-xs inline-flex items-center gap-1 transition">
+                <i class="fa-solid fa-user-pen"></i> Edit
+              </button>
+              <button type="button" onclick="AA_CRM_PRO.openOutreachModal('${lead.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-paper-plane"></i> Smart Outreach Studio
+              </button>
+              <button type="button" onclick="requestDeleteRealLead('${lead.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs transition">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('') + `</div>`;
+  };
+
+  setTimeout(() => { if (typeof window.renderCrmPipeline === 'function') window.renderCrmPipeline(); }, 450);
+
+  return {
+    runCustomRadarSearch, openMidcDirectoryHunt, openOutreachModal, closeOutreachModal,
+    renderEmailPermutations, useEmailInGmail, setPitchAngle, setOutreachLang, dispatchOutreach,
+    addManualNoteLog, saveFollowUpDate, quickSnooze, addToGoogleCalendar, jumpToPreFilledSld,
+    jumpToPreFilledSldFromModal, openBulkImportModal, closeBulkImportModal, handleBulkFile,
+    importFromPasteBox, sendDailyWhatsAppReport, setCrmLayout, toggleDueFilter, toggleHotFilter, advanceStage
+  };
 })();
 </script>
 </body>
