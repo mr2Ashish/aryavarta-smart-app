@@ -684,6 +684,130 @@
   box-sizing: border-box;
 }
 .aa-svg-locked { touch-action: none !important; }
+/* === ARYAVARTA v7.0 MASTERMIND LIVE RADAR & REAL CRM PRO STYLES === */
+.aa-sniper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #1e293b;
+}
+.aa-sniper-input {
+  flex: 1;
+  min-width: 220px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.aa-sniper-input:focus { outline: none; border-color: #38bdf8; }
+.aa-crm-cmd-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, #0b1324, #16233b);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 12px 16px;
+}
+.aa-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.aa-cmd-btn:hover { border-color: #38bdf8; color: #fff; background: #0f172a; }
+.aa-cmd-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+.aa-cmd-btn-due { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+.aa-cmd-btn-wa  { background: #059669; border-color: #34d399; color: #ffffff; }
+.aa-score-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+.aa-score-hot  { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.aa-score-warm { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+.aa-score-cold { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+.aa-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(230px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.aa-kanban-col {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 10px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.aa-kanban-hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.aa-kanban-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.aa-email-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: #0f172a;
+  cursor: pointer;
+}
+.aa-email-chip:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+.aa-pitch-tab {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+}
+.aa-pitch-tab.active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1433,6 +1557,17 @@
             </div>
           </div>
 
+          <!-- Custom Keyword Live Radar Sniper -->
+          <div class="aa-sniper-bar">
+            <input type="text" id="aaCustomRadarInput" class="aa-sniper-input" placeholder='🎯 Custom Radar Sniper: e.g. "evaporation" OR "distillery" OR "cold storage" OR "transformer"' onkeydown="if(event.key==='Enter'){event.preventDefault();AA_CRM_PRO.runCustomRadarSearch();}" />
+            <button type="button" onclick="AA_CRM_PRO.runCustomRadarSearch()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow transition flex items-center gap-1.5">
+              <i class="fa-solid fa-crosshairs"></i> Snipe Live Signals
+            </button>
+            <button type="button" onclick="AA_CRM_PRO.openMidcDirectoryHunt()" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-600 font-bold text-xs px-3 py-2 rounded-xl transition flex items-center gap-1.5" title="Search MIDC factories & industrial directories for the selected region">
+              <i class="fa-solid fa-industry"></i> MIDC Factory Directory Hunt
+            </button>
+          </div>
+
           <!-- Category Filter Chips -->
           <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800" id="radarCategoryChips">
             <button onclick="selectRadarCategory('ALL')" data-cat="ALL" class="radar-cat-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-500 text-slate-950 transition">All Signals</button>
@@ -1488,6 +1623,33 @@
       <!-- SECTION B: ACTIVE INDUSTRIAL LEAD & OUTBOUND CRM PIPELINE       -->
       <!-- =============================================================== -->
       <div class="space-y-4" id="activeCrmSection">
+        <!-- MASTERMIND CRM COMMAND STRIP -->
+        <div class="aa-crm-cmd-strip">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono font-bold text-sky-400 uppercase tracking-wider"><i class="fa-solid fa-chess-king mr-1 text-amber-400"></i>Mastermind CRM:</span>
+            <button type="button" id="aaBtnDueFilter" class="aa-cmd-btn" onclick="AA_CRM_PRO.toggleDueFilter()">
+              🔔 Due Today: <span id="aaDueCountBadge">0</span>
+            </button>
+            <button type="button" id="aaBtnHotFilter" class="aa-cmd-btn" onclick="AA_CRM_PRO.toggleHotFilter()">
+              🔥 Hot Leads (70+): <span id="aaHotCountBadge">0</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="aaBtnViewList" class="aa-cmd-btn active" onclick="AA_CRM_PRO.setCrmLayout('list')">
+              <i class="fa-solid fa-list"></i> Cards
+            </button>
+            <button type="button" id="aaBtnViewKanban" class="aa-cmd-btn" onclick="AA_CRM_PRO.setCrmLayout('kanban')">
+              <i class="fa-solid fa-table-columns"></i> Kanban Board
+            </button>
+            <button type="button" class="aa-cmd-btn" onclick="AA_CRM_PRO.openBulkImportModal()">
+              <i class="fa-solid fa-file-import text-sky-400"></i> Bulk Import (.xlsx/.csv)
+            </button>
+            <button type="button" class="aa-cmd-btn aa-cmd-btn-wa" onclick="AA_CRM_PRO.sendDailyWhatsAppReport()">
+              <i class="fa-brands fa-whatsapp"></i> Daily WhatsApp Report
+            </button>
+          </div>
+        </div>
+
         <!-- Top Pipeline KPI Bar -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
