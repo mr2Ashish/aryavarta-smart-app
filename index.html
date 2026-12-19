@@ -2552,6 +2552,83 @@
       showToast('Panel configurator reset to 250 kW MCC defaults.');
     }
 
+    function updateConfiguration() {
+      const industry = document.getElementById('cfgIndustry').value;
+      const panelType = document.getElementById('cfgPanelType').value;
+      const loadKw = Math.min(2000, Math.max(15, parseFloat(document.getElementById('cfgLoadInput').value) || 250));
+      const make = document.getElementById('cfgMake').value;
+      const busbarMat = document.getElementById('cfgBusbar').value;
+      const ipRating = document.getElementById('cfgEnclosure').value;
+      const feeders = parseInt(document.getElementById('cfgFeeders').value, 10) || 12;
+
+      document.getElementById('valFeederCount').textContent =
+        panelType === 'APFC Panel' ? `${feeders} Steps` :
+        panelType === 'PLC & SCADA Panel' ? `${feeders} Modules` : `${feeders} Nos`;
+
+      const ampFactor = panelType === 'APFC Panel' ? 1.39 : 1.64;
+      const fullLoadAmps = Math.round(loadKw * ampFactor);
+      const designAmps = Math.round(fullLoadAmps * 1.25);
+
+      const stdRatings = [63, 100, 160, 250, 400, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000];
+      const breakerRating = stdRatings.find(r => r >= designAmps) || 4000;
+      const breakerType = breakerRating >= 630 ? 'ACB (4P, 50kA, Microprocessor)' : 'MCCB (4P, 36kA, TMD)';
+      const shortBreakerLabel = `${breakerRating}A ${breakerRating >= 630 ? 'ACB' : 'MCCB'}`;
+
+      const density = busbarMat.includes('Copper') ? 1.4 : 0.85;
+      const reqMm2 = Math.ceil(breakerRating / density);
+      let busbarSizeStr = '1Rx25x6 mm';
+      if (reqMm2 <= 150) busbarSizeStr = '1Rx25x6 mm';
+      else if (reqMm2 <= 250) busbarSizeStr = '1Rx40x6 mm';
+      else if (reqMm2 <= 400) busbarSizeStr = '1Rx40x10 mm';
+      else if (reqMm2 <= 600) busbarSizeStr = '1Rx60x10 mm';
+      else if (reqMm2 <= 1000) busbarSizeStr = '2Rx50x10 mm';
+      else if (reqMm2 <= 1600) busbarSizeStr = '2Rx80x10 mm';
+      else busbarSizeStr = '3Rx100x10 mm';
+
+      const numBays = Math.max(2, Math.min(8, Math.ceil(feeders / 8) + (breakerRating >= 800 ? 1 : 0)));
+      const widthMm = numBays * 700;
+      const heightMm = 2100;
+      const depthMm = breakerRating >= 800 || panelType === 'PCC Panel' ? 600 : 450;
+
+      let ratePerUnit = 2650;
+      if (panelType === 'PCC Panel') ratePerUnit = 2400;
+      if (panelType === 'APFC Panel') ratePerUnit = 1480;
+      if (panelType === 'VFD Panel') ratePerUnit = 5400;
+      if (panelType === 'PLC & SCADA Panel') ratePerUnit = 4200;
+
+      let feederCost = feeders * (panelType === 'VFD Panel' ? 18500 : 8200);
+      let baseCost = (loadKw * ratePerUnit) + feederCost + 45000;
+      if (make === 'Siemens' || make === 'Schneider') baseCost *= 1.12;
+      if (make === 'ABB') baseCost *= 1.10;
+      if (busbarMat.includes('Aluminium')) baseCost *= 0.88;
+      if (ipRating === 'IP65') baseCost *= 1.15;
+      else if (ipRating === 'IP55') baseCost *= 1.07;
+
+      const lowEst = Math.round(baseCost * 0.94 / 5000) * 5000;
+      const highEst = Math.round(baseCost * 1.08 / 5000) * 5000;
+      const midEst = Math.round((lowEst + highEst) / 2);
+      const budgetRangeStr = `${formatInrShort(lowEst)} – ${formatInrShort(highEst)}`;
+
+      document.getElementById('specCurrent').textContent = `${fullLoadAmps} A`;
+      document.getElementById('specIncomer').textContent = `Incomer: ${shortBreakerLabel}`;
+      document.getElementById('specBusbarSize').textContent = busbarSizeStr;
+      document.getElementById('specBusbarMat').textContent = `${busbarMat} • ${breakerRating}A`;
+      document.getElementById('specFootprint').textContent = `${widthMm}×${heightMm}×${depthMm}`;
+      document.getElementById('specBays').textContent = `W×H×D (mm) • ${ipRating}`;
+      document.getElementById('specBudgetRange').textContent = budgetRangeStr;
+      document.getElementById('bomMakeBadge').textContent = make;
+
+      currentCalculatedSpecs = {
+        industry, panelType, loadKw,
+        unit: panelType === 'APFC Panel' ? 'kVAR' : 'kW',
+        make, busbarMat, busbarSizeStr, ipRating, feeders,
+        fullLoadAmps, breakerRating, breakerType, shortBreakerLabel,
+        widthMm, heightMm, depthMm, numBays, lowEst, highEst, midEst, budgetRangeStr
+      };
+
+      renderBomTable();
+    }
+
     function renderBomTable() {
       const s = currentCalculatedSpecs;
       const bomItems = [
@@ -3003,9 +3080,11 @@
 
     function renderRadarSignalsGrid() {
       const gridEl = document.getElementById('radarSignalsGrid');
+      const NOISE_RE = /\b(bail|scam|court|accused|arrested|cbi|ed probe|police|murder|suicide|railway station|train|school|hospital|election|minister|mla|mp|cricket)\b/i;
+      const cleanSignals = liveRadarSignals.filter(s => !NOISE_RE.test(s.headline || ''));
       const filtered = activeRadarCategory === 'ALL'
-        ? liveRadarSignals
-        : liveRadarSignals.filter(s => s.categoryKey === activeRadarCategory);
+        ? cleanSignals
+        : cleanSignals.filter(s => s.categoryKey === activeRadarCategory);
 
       if (liveRadarSignals.length === 0) return;
 
